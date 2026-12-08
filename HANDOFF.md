@@ -72,3 +72,10 @@ Preview build only. The live domain has not been replaced.
 - Mobile navigation supports Escape and closes on route changes. The bottom call/estimate bar accounts for device safe areas, and the header avoids crowding phone controls on narrow screens.
 - Form integration and legacy routes are preserved. No live domain or CRM settings were changed.
 - Build, TypeScript, lint, form tests and SSR route tests are checked. Browser visual verification could not be completed because the browser URL policy blocked the local preview; review desktop and mobile in GHL before publication.
+
+## Friendlier brand color refinement
+
+- Added pale blue, soft green and warm cream section backgrounds with a restrained orange detail palette drawn from IGK's logo.
+- Updated the hero and service pages, colored trust icons, secondary service tiles, blue call buttons, and the shared call-to-action band.
+- Changed the homepage headline and call labels to a more welcoming local-service tone. Content, CRM behavior, URLs and tracking remain unchanged.
+- Code checks are performed; rendered desktop/mobile appearance still requires review in GHL because the local browser preview was blocked.

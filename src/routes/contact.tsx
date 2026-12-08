@@ -81,7 +81,7 @@ function ContactPage() {
         </ul>
       </div>
 
-      <div id="estimate" className="scroll-mt-32 surface-panel p-6 sm:p-9">
+      <div id="estimate" className="scroll-mt-32 surface-panel friendly-panel p-6 sm:p-9">
         <h2 className="font-display text-xl font-semibold text-primary">Estimate request</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Estimates are free. We'll review your request and contact you.

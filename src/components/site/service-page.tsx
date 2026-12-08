@@ -11,7 +11,7 @@ export function ServicePage({ service }: { service: Service }) {
   const Icon = ICONS[service.icon];
   return (
     <>
-      <section className="border-b border-border bg-secondary/55">
+      <section className="friendly-hero border-b border-border">
         <div className="site-container grid gap-10 py-10 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <Link
@@ -31,7 +31,7 @@ export function ServicePage({ service }: { service: Service }) {
               {service.intro}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CallButton source={`${service.slug}_hero`} label="Speak with IGK" />
+              <CallButton source={`${service.slug}_hero`} label="Talk to our local team" />
               <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
                 Free estimate <ArrowUpRight size={16} />
               </Link>
@@ -87,7 +87,7 @@ export function ServicePage({ service }: { service: Service }) {
           ))}
         </ul>
       </section>
-      <section className="border-y border-border bg-secondary/50">
+      <section className="warm-section border-y border-border">
         <div className="site-container section-space grid gap-10 lg:grid-cols-[1.4fr_0.8fr] lg:gap-20">
           <div>
             <p className="eyebrow">An informed approach</p>
@@ -127,7 +127,7 @@ export function ServicePage({ service }: { service: Service }) {
           ))}
         </ol>
       </section>
-      <section className="border-t border-border bg-secondary/40">
+      <section className="calm-section border-t border-border">
         <div className="site-container section-space grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20">
           <div>
             <p className="eyebrow">Helpful answers</p>

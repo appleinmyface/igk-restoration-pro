@@ -82,25 +82,23 @@ const homeFaqs = [
 function HomePage() {
   return (
     <>
-      <section className="overflow-hidden bg-secondary/60">
+      <section className="friendly-hero overflow-hidden">
         <div className="site-container grid gap-10 py-10 md:py-14 lg:min-h-[640px] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
           <div className="py-3 lg:py-10">
             <p className="eyebrow flex items-center gap-2">
               <span className="h-px w-7 bg-accent" /> Huntingdon, PA · Central Pennsylvania
             </p>
             <h1 className="mt-6 max-w-xl text-[clamp(2.6rem,4.6vw,4.5rem)] font-semibold leading-[1.06] tracking-[-0.055em] text-primary">
-              Your property.
+              When damage happens,
               <br />
-              Our expertise.
-              <br />
-              <span className="text-muted-foreground">A way forward.</span>
+              <span className="text-accent">we’re here to help.</span>
             </h1>
             <p className="mt-6 max-w-md text-base leading-[1.8] text-muted-foreground">
               Water damage, mold, and property restoration handled with experience and personal
               care. Local help when you need it most.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <CallButton source="home_hero" label="Call for restoration help" />
+              <CallButton source="home_hero" label="Talk to our local team" />
               <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
                 Free estimate <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
@@ -143,10 +141,10 @@ function HomePage() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-primary">
-                  Certified expertise. Local commitment.
+                  Local people. Experienced hands.
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Owner-led care from the first conversation.
+                  Speak with a team that cares about your property.
                 </p>
               </div>
             </div>
@@ -162,14 +160,11 @@ function HomePage() {
           {trustItems.map((item) => (
             <li
               key={item.label}
-              className="flex items-center gap-3 text-xs font-medium text-primary sm:text-sm"
+              className="trust-item flex items-center gap-3 text-xs font-medium text-primary sm:text-sm"
             >
-              <item.icon
-                size={19}
-                strokeWidth={1.5}
-                className="shrink-0 text-accent"
-                aria-hidden="true"
-              />
+              <span className="trust-icon shrink-0">
+                <item.icon size={19} strokeWidth={1.6} aria-hidden="true" />
+              </span>
               {item.label}
             </li>
           ))}
@@ -243,10 +238,10 @@ function HomePage() {
             {secondaryServices.map((service) => {
               const Icon = ICONS[service.icon];
               return (
-                <li key={service.slug}>
+                <li key={service.slug} className="service-tile rounded-xl">
                   <Link
                     to={service.path}
-                    className="group flex h-full items-center gap-3 rounded-xl bg-secondary/65 p-4 text-sm font-medium text-primary transition-colors hover:bg-secondary"
+                    className="group flex h-full items-center gap-3 rounded-xl p-4 text-sm font-medium text-primary transition-colors hover:bg-white/30"
                   >
                     <Icon size={20} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
                     <span className="flex-1">{service.name}</span>
@@ -262,7 +257,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="bg-secondary/65" aria-labelledby="about-heading">
+      <section className="warm-section" aria-labelledby="about-heading">
         <div className="site-container section-space grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
           <div>
             <p className="eyebrow">Experience you can speak to</p>
@@ -382,7 +377,7 @@ function HomePage() {
         </ul>
       </section>
 
-      <section className="border-y border-border bg-secondary/45" aria-labelledby="faq-heading">
+      <section className="calm-section border-y border-border" aria-labelledby="faq-heading">
         <div className="site-container section-space grid gap-9 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
           <div>
             <p className="eyebrow">A few helpful answers</p>
@@ -407,7 +402,7 @@ function HomePage() {
         <div className="lg:pt-5">
           <p className="eyebrow">Let’s talk about your property</p>
           <h2 id="contact-heading" className="section-heading mt-4">
-            A clearer path
+            A friendly conversation
             <br />
             starts here.
           </h2>
@@ -435,8 +430,8 @@ function HomePage() {
             <p>Sunday closed · Emergency services available 24/7</p>
           </div>
         </div>
-        <div className="surface-panel p-6 sm:p-9">
-          <p className="eyebrow">No-obligation inquiry</p>
+        <div className="surface-panel friendly-panel p-6 sm:p-9">
+          <p className="eyebrow">Tell us how we can help</p>
           <h3 className="mt-2 text-2xl font-semibold text-primary">Request a free estimate</h3>
           <p className="mt-2 text-sm text-muted-foreground">
             Share a few details. We’ll discuss the next steps.

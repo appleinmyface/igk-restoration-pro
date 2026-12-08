@@ -5,17 +5,17 @@ import { CallButton } from "./call-button";
 import { btnBase, btnOutlineOnDark } from "./button-styles";
 
 export function CtaBand({
-  title = "Let’s take the next step, together.",
+  title = "Let’s get your property back on track.",
   source = "cta_band",
 }: {
   title?: string;
   source?: string;
 }) {
   return (
-    <section className="bg-primary text-white">
+    <section className="friendly-cta text-white">
       <div className="site-container grid gap-8 py-14 md:grid-cols-[1.15fr_1fr] md:items-center md:py-20">
         <div>
-          <p className="eyebrow !text-sky-200">Here when you need us</p>
+          <p className="eyebrow !text-sky-200">Your local restoration team</p>
           <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">
             {title}
           </h2>

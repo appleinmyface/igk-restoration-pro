@@ -22,10 +22,8 @@ function ServiceAreasPage() {
     <>
       <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 md:py-20">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">
-            Service areas
-          </p>
-          <h1 className="mt-3 text-balance text-4xl font-extrabold leading-tight text-primary sm:text-5xl">
+          <p className="eyebrow">Service areas</p>
+          <h1 className="mt-3 text-balance text-4xl font-semibold leading-tight text-primary sm:text-5xl">
             Restoration service across central Pennsylvania
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
@@ -41,7 +39,7 @@ function ServiceAreasPage() {
           {LOCATIONS.map((area) => (
             <li
               key={area.slug}
-              className="flex items-center gap-3 rounded-md border border-border bg-card px-5 py-4 font-semibold text-primary"
+              className="flex items-center gap-3 surface-panel px-5 py-4 font-semibold text-primary"
             >
               <MapPin className="size-5 shrink-0 text-accent" aria-hidden="true" />
               <Link to="/$area" params={{ area: area.slug }} className="hover:underline">
@@ -52,10 +50,12 @@ function ServiceAreasPage() {
         </ul>
       </section>
 
-      <section className="border-t border-border bg-secondary/60">
+      <section className="border-t border-border bg-secondary/50">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-primary sm:text-3xl">Don't see your town?</h2>
+            <h2 className="text-2xl font-semibold text-primary sm:text-3xl">
+              Don't see your town?
+            </h2>
             <p className="mt-3 max-w-xl text-muted-foreground">
               Call us. We'll tell you whether we can help with your property.
             </p>

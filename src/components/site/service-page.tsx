@@ -1,147 +1,148 @@
 import { Link } from "@tanstack/react-router";
-import { CheckCircle2, MapPin } from "lucide-react";
-import { BUSINESS } from "@/lib/business";
+import { ArrowRight, ArrowUpRight, Check, MapPin, ShieldCheck } from "lucide-react";
 import type { Service } from "@/lib/services";
 import { CallButton } from "./call-button";
 import { FaqList } from "./faq-list";
 import { ICONS } from "./service-icons";
-import { btnBase, btnOutline, btnOutlineOnDark } from "./button-styles";
-
-const sectionTitle = "text-2xl font-bold text-primary sm:text-3xl";
-const eyebrowClass = "text-sm font-semibold uppercase tracking-wider text-accent";
+import { CtaBand } from "./cta-band";
+import { btnBase, btnOutline } from "./button-styles";
 
 export function ServicePage({ service }: { service: Service }) {
   const Icon = ICONS[service.icon];
-
   return (
     <>
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-2 lg:items-center">
+      <section className="border-b border-border bg-secondary/55">
+        <div className="site-container grid gap-10 py-10 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
-            <p className={`${eyebrowClass} inline-flex items-center gap-2`}>
-              <Icon className="size-4" aria-hidden="true" />
+            <Link
+              to="/"
+              className="mb-8 inline-block text-xs text-muted-foreground hover:text-primary"
+            >
+              Home <span className="mx-2">/</span> Restoration services
+            </Link>
+            <p className="eyebrow flex items-center gap-2">
+              <Icon size={15} />
               {service.eyebrow}
             </p>
-            <h1 className="mt-3 text-balance text-4xl font-extrabold leading-tight text-primary sm:text-5xl">
+            <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.12] text-primary sm:text-5xl lg:text-[3.4rem]">
               {service.h1}
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
               {service.intro}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CallButton source={`${service.slug}_hero`} label={`Call ${BUSINESS.phoneDisplay}`} />
+              <CallButton source={`${service.slug}_hero`} label="Speak with IGK" />
               <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
-                Request a Free Estimate
+                Free estimate <ArrowUpRight size={16} />
               </Link>
             </div>
-            {service.emergency && (
-              <p className="mt-4 text-sm font-semibold text-foreground">
-                Emergency? Call now. Emergency services are available 24/7.
+            <p className="mt-5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <ShieldCheck size={15} className="text-accent" />
+              {service.emergency
+                ? "24/7 emergency services available by phone"
+                : "Local service · Clear communication · Free estimates"}
+            </p>
+          </div>
+          <div className="photo-frame relative">
+            <img
+              src={service.heroImage}
+              alt={service.heroAlt}
+              width={1200}
+              height={1000}
+              fetchPriority="high"
+              className="aspect-[5/4] w-full object-cover lg:aspect-[1/1]"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/75 to-transparent px-7 pb-7 pt-16">
+              <p className="text-xs font-medium tracking-wide text-white">
+                Care for your property. Clarity for you.
               </p>
-            )}
+            </div>
           </div>
-          <img
-            src={service.heroImage}
-            alt={service.heroAlt}
-            width={1200}
-            height={900}
-            fetchPriority="high"
-            className="aspect-[4/3] w-full rounded-md border border-border object-cover"
-          />
         </div>
       </section>
-
-      <section className="bg-secondary/60" aria-labelledby="situations-heading">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 id="situations-heading" className={sectionTitle}>
-            Common situations
-          </h2>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {service.situations.map((situation) => (
-              <li
-                key={situation}
-                className="flex gap-3 rounded-md border border-border bg-card p-4 text-foreground"
-              >
-                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
-                <span>{situation}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+      <section
+        className="site-container section-space grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20"
+        aria-labelledby="situations-heading"
+      >
         <div>
-          <h2 className={sectionTitle}>Service overview</h2>
-          <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground">
-            {service.overview.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-        <aside className="h-fit rounded-md border border-border bg-card p-6">
-          <p className="flex items-center gap-2 font-display text-lg font-semibold text-primary">
-            <MapPin className="size-5 text-accent" aria-hidden="true" />
-            Service area
-          </p>
-          <p className="mt-3 leading-relaxed text-muted-foreground">{service.areaNote}</p>
-          <Link
-            to="/service-areas"
-            className="mt-5 inline-flex font-semibold text-accent underline-offset-4 hover:underline"
-          >
-            View all service areas
-          </Link>
-        </aside>
-      </section>
-
-      <section className="border-y border-border bg-background" aria-labelledby="process-heading">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 id="process-heading" className={sectionTitle}>
-            How the process works
+          <p className="eyebrow">When to reach out</p>
+          <h2 id="situations-heading" className="section-heading mt-4">
+            Recognize
+            <br />
+            the situation?
           </h2>
-          <ol className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-5">
-            {service.process.map((step, index) => (
-              <li key={step.title} className="border-t-2 border-accent pt-5">
-                <span className="font-display text-sm font-bold text-accent">Step {index + 1}</span>
-                <h3 className="mt-2 text-lg font-bold text-primary">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
+            You don’t need all the answers before calling. Tell us what you’ve noticed.
+          </p>
+        </div>
+        <ul className="grid content-start gap-x-8 sm:grid-cols-2">
+          {service.situations.map((s) => (
+            <li
+              key={s}
+              className="flex gap-3 border-b border-border py-5 text-sm leading-relaxed text-foreground"
+            >
+              <Check size={16} className="mt-0.5 shrink-0 text-accent" />
+              {s}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="border-y border-border bg-secondary/50">
+        <div className="site-container section-space grid gap-10 lg:grid-cols-[1.4fr_0.8fr] lg:gap-20">
+          <div>
+            <p className="eyebrow">An informed approach</p>
+            <h2 className="section-heading mt-4">Understand the work ahead.</h2>
+            <div className="mt-6 max-w-2xl space-y-5 text-base leading-[1.8] text-muted-foreground">
+              {service.overview.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <aside className="surface-panel h-fit p-7">
+            <MapPin size={24} strokeWidth={1.5} className="text-accent" />
+            <h3 className="mt-5 text-xl font-semibold text-primary">Your local restoration team</h3>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{service.areaNote}</p>
+            <Link to="/service-areas" className="link-arrow mt-6">
+              View service areas <ArrowUpRight size={16} />
+            </Link>
+          </aside>
         </div>
       </section>
-
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" className={sectionTitle}>
-          Frequently asked questions
+      <section className="site-container section-space" aria-labelledby="process-heading">
+        <p className="eyebrow">A clear process</p>
+        <h2 id="process-heading" className="section-heading mt-4">
+          From the first call
+          <br />
+          to the next step.
         </h2>
-        <div className="mt-8">
+        <ol className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {service.process.map((step, index) => (
+            <li key={step.title} className="flex gap-4 border-t border-border pt-6">
+              <span className="font-display text-lg font-medium text-accent/70">0{index + 1}</span>
+              <div>
+                <h3 className="text-base font-semibold text-primary">{step.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="border-t border-border bg-secondary/40">
+        <div className="site-container section-space grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20">
+          <div>
+            <p className="eyebrow">Helpful answers</p>
+            <h2 className="section-heading mt-4">About this service.</h2>
+            <Link to="/contact" className="link-arrow mt-6">
+              Ask us a question <ArrowRight size={16} />
+            </Link>
+          </div>
           <FaqList items={service.faqs} idPrefix={service.slug} />
         </div>
       </section>
-
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">
-              Talk with IGK about your {service.name.toLowerCase()}
-            </h2>
-            <p className="mt-3 max-w-xl text-primary-foreground/85">
-              Call to describe the situation, or request a free estimate. Estimates are free.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <CallButton
-              source={`${service.slug}_footer_cta`}
-              variant="onDark"
-              label={`Call ${BUSINESS.phoneDisplay}`}
-            />
-            <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutlineOnDark}`}>
-              Request a Free Estimate
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaBand
+        source={`${service.slug}_footer_cta`}
+        title={`Let’s talk about your ${service.name.toLowerCase()}.`}
+      />
     </>
   );
 }

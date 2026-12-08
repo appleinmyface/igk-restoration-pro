@@ -1,6 +1,6 @@
 const MEDIA = "https://assets.cdn.filesafe.space/BMHjQ7CGtQe3MT4DLHuT/media/";
 
-export const HOME_HERO_IMAGE = `${MEDIA}69b2f610222c33e1e4145a18.jpg`;
+export const HOME_HERO_IMAGE = `${MEDIA}69e6be4e92b8c1ad7119ca16.jpeg`;
 
 export type ServicePath =
   | "/water-damage-restoration"
@@ -51,7 +51,7 @@ export const SERVICES: Service[] = [
     metaDescription:
       "Water damage restoration in Huntingdon, PA: extraction, moisture detection, and structural drying. Call (855) 770-6237 for emergencies or request a free estimate.",
     heroImage: `${MEDIA}69e6be4e92b8c1ad7119ca16.jpeg`,
-    heroAlt: "Restoration technician working in a water-affected room",
+    heroAlt: "Standing water inside a residential property",
     emergency: true,
     situations: [
       "Burst or frozen pipes",
@@ -131,7 +131,7 @@ export const SERVICES: Service[] = [
     metaDescription:
       "Mold remediation in Huntingdon, PA: moisture assessment, containment, removal, and cleanup. Call (855) 770-6237 or request a free estimate today.",
     heroImage: `${MEDIA}69e6be4ecc4d90735e032b35.jpeg`,
-    heroAlt: "Technician inspecting a room affected by mold growth",
+    heroAlt: "Mold growth and damaged ceiling materials inside a property",
     emergency: false,
     situations: [
       "Visible growth on walls, ceilings, or around windows",

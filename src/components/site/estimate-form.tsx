@@ -9,9 +9,9 @@ import { trackFormSuccess } from "@/lib/tracking";
 import { btnBase, btnPrimary } from "./button-styles";
 
 const fieldClass =
-  "mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:opacity-60";
-const labelClass = "block text-sm font-semibold text-foreground";
-const consentClass = "flex gap-3 text-sm leading-relaxed text-muted-foreground";
+  "mt-1.5 w-full rounded-lg border border-input bg-secondary/35 px-3.5 py-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:opacity-60";
+const labelClass = "block text-xs font-semibold text-primary";
+const consentClass = "flex gap-3 text-[11px] leading-relaxed text-muted-foreground";
 
 const MARKETING_CONSENT = `I consent to receive marketing text messages from ${BUSINESS.consentEntity} regarding special offers and discounts. Frequency may vary. Message & data rates may apply. Text HELP for assistance, reply STOP to opt out.`;
 const SERVICE_CONSENT = `I consent to receive non-marketing text messages from ${BUSINESS.consentEntity} regarding appointment confirmations and reminders, customer support updates, and service-related follow-ups. Message & data rates may apply. Text HELP for assistance, reply STOP to opt out.`;

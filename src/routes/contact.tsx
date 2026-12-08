@@ -18,13 +18,13 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1fr_1.2fr]">
+    <section className="mx-auto grid max-w-[1264px] gap-12 px-5 py-12 sm:px-8 md:py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-24">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wider text-accent">Contact</p>
-        <h1 className="mt-3 text-balance text-4xl font-extrabold leading-tight text-primary sm:text-5xl">
+        <p className="eyebrow">Contact</p>
+        <h1 className="mt-3 text-balance text-4xl font-semibold leading-tight text-primary sm:text-5xl">
           Request a free estimate
         </h1>
-        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
           For urgent damage, call first. Our emergency services are available 24/7. For non-urgent
           work, send the form and we'll follow up to schedule an estimate.
         </p>
@@ -81,10 +81,7 @@ function ContactPage() {
         </ul>
       </div>
 
-      <div
-        id="estimate"
-        className="scroll-mt-24 rounded-md border border-border bg-card p-6 sm:p-8"
-      >
+      <div id="estimate" className="scroll-mt-32 surface-panel p-6 sm:p-9">
         <h2 className="font-display text-xl font-semibold text-primary">Estimate request</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Estimates are free. We'll review your request and contact you.

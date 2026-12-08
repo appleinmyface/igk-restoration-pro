@@ -63,10 +63,10 @@ function LocationPage() {
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-3xl font-bold text-primary">Help for your home or business</h2>
+        <h2 className="text-3xl font-semibold text-primary">Help for your home or business</h2>
         <div className="mt-7 grid gap-5 md:grid-cols-2">
           {SERVICES.map((service) => (
-            <article key={service.slug} className="rounded-md border border-border p-6">
+            <article key={service.slug} className="surface-panel p-7">
               <h3 className="text-xl font-bold text-primary">
                 <Link to={service.path} className="hover:underline">
                   {service.name}
@@ -88,14 +88,14 @@ function LocationPage() {
         className="mx-auto grid max-w-6xl scroll-mt-24 gap-10 px-4 pb-16 sm:px-6 md:grid-cols-2"
       >
         <div>
-          <h2 className="text-3xl font-bold text-primary">Request help in {location.name}</h2>
+          <h2 className="text-3xl font-semibold text-primary">Request help in {location.name}</h2>
           <p className="mt-4 text-muted-foreground">
             Tell us what happened and where the property is located. We will discuss the appropriate
             assessment and recommended next steps. For urgent damage, call instead of waiting for a
             form response.
           </p>
         </div>
-        <div className="rounded-md border border-border bg-card p-6">
+        <div className="surface-panel p-6">
           <EstimateForm />
         </div>
       </section>

@@ -1,8 +1,10 @@
 export const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-export const btnPrimary = "bg-primary text-primary-foreground hover:bg-primary/90";
-export const btnAccent = "bg-accent text-accent-foreground hover:bg-accent/90";
-export const btnOutline = "border border-border bg-card text-foreground hover:bg-secondary";
-export const btnOnDark = "bg-background text-foreground hover:bg-background/90";
+  "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-5 py-3.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-wait disabled:opacity-60";
+export const btnPrimary =
+  "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 hover:shadow-md";
+export const btnAccent = "bg-accent text-accent-foreground shadow-sm hover:bg-accent/90";
+export const btnOutline =
+  "border border-border bg-card text-primary hover:border-primary/30 hover:bg-secondary";
+export const btnOnDark = "bg-white text-primary shadow-sm hover:bg-sky-50";
 export const btnOutlineOnDark =
-  "border border-primary-foreground/35 text-primary-foreground hover:bg-primary-foreground/10";
+  "border border-white/25 text-white hover:border-white/60 hover:bg-white/5";

@@ -1,9 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, HeartHandshake, MessageSquareText, ShieldCheck } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { BUSINESS } from "@/lib/business";
-import { CallButton } from "@/components/site/call-button";
-import { btnBase, btnOutline } from "@/components/site/button-styles";
+import { CtaBand } from "@/components/site/cta-band";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -37,12 +36,10 @@ const values = [
 function AboutPage() {
   return (
     <>
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 md:py-20">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">
-            About IGK Restoration Services
-          </p>
-          <h1 className="mt-3 text-balance text-4xl font-extrabold leading-tight text-primary sm:text-5xl">
+      <section className="border-b border-border bg-secondary/50">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
+          <p className="eyebrow">About IGK Restoration Services</p>
+          <h1 className="mt-3 text-balance text-4xl font-semibold leading-tight text-primary sm:text-5xl">
             Honest restoration help from a local owner
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
@@ -55,7 +52,7 @@ function AboutPage() {
 
       <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
-          <h2 className="text-3xl font-bold text-primary">Our story</h2>
+          <h2 className="text-3xl font-semibold text-primary">Our story</h2>
           <p>
             IGK Restoration Services was built on years of hands-on experience and a real commitment
             to helping people through difficult situations. Isaac Khallouf has over five years of
@@ -70,10 +67,7 @@ function AboutPage() {
             knowledge, professionalism, and care.
           </p>
         </div>
-        <aside
-          aria-label="Credentials"
-          className="h-fit rounded-md border border-border bg-card p-6"
-        >
+        <aside aria-label="Credentials" className="h-fit surface-panel p-6">
           <h2 className="font-display text-lg font-semibold text-primary">Credentials</h2>
           <ul className="mt-4 divide-y divide-border">
             {BUSINESS.certifications.map((item) => (
@@ -86,12 +80,12 @@ function AboutPage() {
         </aside>
       </section>
 
-      <section className="border-y border-border bg-secondary/60">
+      <section className="border-y border-border bg-secondary/50">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-3xl font-bold text-primary">How we work with you</h2>
+          <h2 className="text-3xl font-semibold text-primary">How we work with you</h2>
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {values.map((value) => (
-              <li key={value.title} className="rounded-md border border-border bg-card p-6">
+              <li key={value.title} className="surface-panel p-6">
                 <value.icon className="size-6 text-accent" aria-hidden="true" />
                 <h3 className="mt-4 text-xl font-bold text-primary">{value.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{value.body}</p>
@@ -101,27 +95,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">Have a problem now?</h2>
-            <p className="mt-3 max-w-xl text-primary-foreground/85">
-              Call to describe the situation. Emergency services are available 24/7, and estimates
-              are free.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <CallButton
-              source="about_cta"
-              variant="onDark"
-              label={`Call ${BUSINESS.phoneDisplay}`}
-            />
-            <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
-              Request a Free Estimate
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaBand source="about_cta" title="Local expertise. A conversation away." />
     </>
   );
 }

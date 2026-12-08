@@ -63,3 +63,12 @@ Preview build only. The live domain has not been replaced.
 - `npm test`: mocked form validation, payload, consent, upstream error/timeout and honeypot checks. No live leads are sent.
 - `npm run test:routes` after build: all 27 pages, five legacy redirects, phone links, removed street-address display and 404 behavior.
 - No production domain changes or tracking tags were installed. Real CRM receipt/notifications, phone routing, final business information and legal text remain launch checks. Mobile visual review remains pending.
+
+## Frontend refresh
+
+- Updated the shared identity, typography, navigation, buttons, footer, FAQs, form appearance, mobile action bar, and supporting page styling.
+- Rebuilt the homepage and all six service page layouts with navy/white foundations and restrained brand accents.
+- Homepage hero now uses the existing water-damage photograph. The original `HOME_HERO_IMAGE` was a logo graphic, not a restoration photo. Water and mold image descriptions were corrected to match their content.
+- Mobile navigation supports Escape and closes on route changes. The bottom call/estimate bar accounts for device safe areas, and the header avoids crowding phone controls on narrow screens.
+- Form integration and legacy routes are preserved. No live domain or CRM settings were changed.
+- Build, TypeScript, lint, form tests and SSR route tests are checked. Browser visual verification could not be completed because the browser URL policy blocked the local preview; review desktop and mobile in GHL before publication.

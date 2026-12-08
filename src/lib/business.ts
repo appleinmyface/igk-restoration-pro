@@ -9,6 +9,8 @@ export const LOGO_URL =
 export const BUSINESS = {
   name: "IGK Restoration Services",
   owner: "Isaac Khallouf",
+  consentEntity: "IGK Property Restoration LLC",
+  baseLocation: "Huntingdon, Pennsylvania",
   phoneDisplay: "(855) 770-6237",
   phoneTel: "+18557706237",
   email: "igkrestoration@gmail.com",

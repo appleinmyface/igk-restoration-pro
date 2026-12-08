@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AreaRouteImport } from './routes/$area'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
@@ -27,6 +28,11 @@ import { Route as WaterDamageRestorationRouteImport } from './routes/water-damag
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AreaRoute = AreaRouteImport.update({
+  id: '/$area',
+  path: '/$area',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -97,6 +103,7 @@ const WaterDamageRestorationRoute = WaterDamageRestorationRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$area': typeof AreaRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/contact-us': typeof ContactUsRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$area': typeof AreaRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/contact-us': typeof ContactUsRoute
@@ -130,6 +138,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$area': typeof AreaRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/contact-us': typeof ContactUsRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$area'
     | '/about'
     | '/contact'
     | '/contact-us'
@@ -164,6 +174,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$area'
     | '/about'
     | '/contact'
     | '/contact-us'
@@ -180,6 +191,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$area'
     | '/about'
     | '/contact'
     | '/contact-us'
@@ -197,6 +209,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AreaRoute: typeof AreaRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   ContactUsRoute: typeof ContactUsRoute
@@ -219,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$area': {
+      id: '/$area'
+      path: '/$area'
+      fullPath: '/$area'
+      preLoaderRoute: typeof AreaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -317,6 +337,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AreaRoute: AreaRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   ContactUsRoute: ContactUsRoute,

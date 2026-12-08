@@ -21,6 +21,8 @@ export type EstimateSubmitResult = { ok: true } | { ok: false; message: string }
 export async function sendEstimateToCrm(
   input: EstimateRequestInput,
 ): Promise<EstimateSubmitResult> {
+  // Reject automated submissions without reporting a lead or a success event.
+  if (input.website) return { ok: false, message: FAILURE_MESSAGE };
   const [firstName = "", ...restName] = input.fullName.split(/\s+/);
   const lastName = restName.join(" ");
   const isZip = /^\d{5}(-\d{4})?$/.test(input.cityOrZip);
@@ -54,7 +56,7 @@ export async function sendEstimateToCrm(
     formId: FORM_ID,
     formData,
     formLabels,
-    path: "/contact",
+    path: input.sourcePath,
     trackingId: TRACKING_ID,
     locationId: LOCATION_ID,
     projectId: PROJECT_ID,
@@ -76,6 +78,7 @@ export async function sendEstimateToCrm(
       method: "POST",
       headers: { version: "2021-07-28" },
       body,
+      signal: AbortSignal.timeout(15000),
     });
   } catch {
     return { ok: false, message: FAILURE_MESSAGE };

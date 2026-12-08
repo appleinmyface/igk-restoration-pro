@@ -27,7 +27,7 @@ export function SiteFooter() {
                 {BUSINESS.email}
               </a>
             </p>
-            <p className="text-primary-foreground/80">{BUSINESS.addressLine}</p>
+            <p className="text-primary-foreground/80">{BUSINESS.baseLocation}</p>
           </div>
         </div>
 

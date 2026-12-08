@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { seoHead } from "@/lib/seo";
-import { BUSINESS, SERVICE_AREAS } from "@/lib/business";
+import { BUSINESS } from "@/lib/business";
+import { LOCATIONS } from "@/lib/locations";
 import { CallButton } from "@/components/site/call-button";
 import { btnBase, btnOutline } from "@/components/site/button-styles";
 
@@ -37,15 +38,15 @@ function ServiceAreasPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-label="Communities served">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICE_AREAS.map((area) => (
+          {LOCATIONS.map((area) => (
             <li
-              key={area}
+              key={area.slug}
               className="flex items-center gap-3 rounded-md border border-border bg-card px-5 py-4 font-semibold text-primary"
             >
               <MapPin className="size-5 shrink-0 text-accent" aria-hidden="true" />
-              <span>
-                {area}, <span className="font-normal text-muted-foreground">PA</span>
-              </span>
+              <Link to="/$area" params={{ area: area.slug }} className="hover:underline">
+                {area.name}, <span className="font-normal text-muted-foreground">PA</span>
+              </Link>
             </li>
           ))}
         </ul>

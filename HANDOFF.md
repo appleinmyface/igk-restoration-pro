@@ -19,14 +19,15 @@ Preview build only. The live domain has not been replaced.
 
 ## Redirect plan (current site to new site)
 
-- The current site's location pages (`/huntingdon`, `/holidaysburg`, `/tyrone`, `/state-college`, `/bellefonte`, `/philipsburg`, `/johnstown`, `/ebensburg`, `/portage`, `/lewistown`, `/burnham`, `/altoona`, `/mount-union`, `/orbisonia`) were **not** recreated. Keep them live until the new site is approved. After launch, redirect each one to `/service-areas`, or build individual pages if they need their own SEO.
-- The current site uses `/holidaysburg`. Keep that slug in any redirect map; the community name is spelled "Hollidaysburg" in the brief.
-- `/contact-us` redirects to `/contact` in the app.
-- `/home` on the current site should redirect to `/`.
+- All 14 named communities now have individual pages at their existing town slugs; the service-area directory links to them, and they appear in the sitemap.
+- The legacy spelling `/holidaysburg` redirects permanently to `/hollidaysburg`.
+- `/home` redirects to `/`; `/contact-us` redirects to `/contact`; `/terms-and-conditions` redirects to `/terms`.
+- `/smoke-remediation` redirects to the mold page, matching the old site's mold navigation. `/smoke-restoration` remains the distinct smoke service.
+- Unknown town URLs return 404 instead of displaying a generic location page.
 
 ## Integrations
 
-- **Estimate form (connected).** Submissions go through `src/lib/estimate.functions.ts`, a server function that posts to the lead-capture endpoint from the server. Success is shown only when that endpoint returns a success status; otherwise the form shows an error with the phone number. Name splits into first/last, ZIP or city fill the location field, and service plus description plus SMS consent go into the notes field. Custom CRM fields for service and description were not registered, so they live in the notes. Confirm the endpoint receives submissions in the CRM before launch.
+- **Estimate form (connected).** Submissions go through `src/lib/estimate.functions.ts`, a server function that posts to the lead-capture endpoint from the server. Success is shown only when that endpoint returns a success status; otherwise the form shows an error with the phone number. Name splits into first/last, ZIP or city fill the location field, and service plus description plus SMS consent go into the notes field. Custom CRM fields for service and description were not registered, so they live in the notes. The actual originating page is included. Client and server validation reject unusable phone numbers; a hidden honeypot rejects basic spam; upstream requests time out after 15 seconds. An HTTP success indicates endpoint acceptance, not proof of CRM contact creation or notification delivery. Confirm those end to end before launch.
 - **Google reviews widget.** Omitted from the public page on purpose. Add a Reviews section and a header anchor once an accessible widget or authentic review feed is supplied.
 - **Tracking.** Phone clicks push a `phone_click` event to `window.dataLayer` (source-tagged). Successful form submissions push `form_submit_success`. No tags are installed. A phone click is not a completed call. Add one Tag Manager container if you want these collected.
 
@@ -38,9 +39,9 @@ Preview build only. The live domain has not been replaced.
 
 ## Unverified or needs confirmation
 
-- **Business address.** `304 Mifflin St #1, Huntingdon, PA 16652` comes from the existing site's Google listing. Confirm it is the public address before launch. It appears in the footer, contact page, and LocalBusiness data.
+- **Business address.** `304 Mifflin St #1, Huntingdon, PA 16652` comes from the existing site's Google listing. Confirm it is the public address before launch. It is retained for reference in business.ts but is NOT displayed as a public office or street address in schema until confirmed. Public contact details show Huntingdon, Pennsylvania.
 - **Phone number.** The brief lists `(855) 770-6237`. The Google listing on the current site shows `+1 814-635-5500`. Confirm which number should appear on Google and in schema.
-- **Consent language.** Copied from the existing form with the company name changed to "IGK Restoration Services." The existing text reads "IGK Property Restoration LLC." Have counsel confirm the correct legal entity name before launch.
+- **Consent language.** The original form entity name, "IGK Property Restoration LLC," is preserved in a centralized `consentEntity` setting. Confirm that it is still current before launch.
 - **Canonical domain.** Canonical tags, sitemap, and `robots.txt` point to `https://igkrestoration.com`. Change `SITE_URL` in `src/lib/business.ts` if the preview domain should be used during review.
 - **Credentials.** Listed as stated on the current site: IICRC Water Damage, Fire and Smoke, Odor Control, and Trauma and Crime Scene technician certifications, plus a Pennsylvania Bloodborne Pathogen license. The site does not claim mold-specific certification, and neither does this site.
 - **Response times, guarantees, insurance partnerships, and customer counts.** Not included. The current site's "Trusted by Hundreds" and "Satisfaction always guaranteed" claims were left out because they could not be verified.
@@ -53,3 +54,12 @@ Preview build only. The live domain has not been replaced.
 - Service pages include LocalBusiness-linked `Service` JSON-LD. The home page includes `LocalBusiness` JSON-LD with verified details only.
 - `public/sitemap.xml` and `public/robots.txt` are static files. Update the sitemap when pages are added.
 - Images below the fold use `loading="lazy"`. Hero images are marked `fetchPriority="high"`.
+
+## Verification after priority fixes
+
+- `npm run build`: production client/server compilation.
+- `npx tsc --noEmit`: TypeScript checks.
+- `npm run lint`: lint (existing UI fast-refresh warnings may remain).
+- `npm test`: mocked form validation, payload, consent, upstream error/timeout and honeypot checks. No live leads are sent.
+- `npm run test:routes` after build: all 27 pages, five legacy redirects, phone links, removed street-address display and 404 behavior.
+- No production domain changes or tracking tags were installed. Real CRM receipt/notifications, phone routing, final business information and legal text remain launch checks. Mobile visual review remains pending.

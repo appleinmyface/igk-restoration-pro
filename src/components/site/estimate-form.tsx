@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { LoaderCircle } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import { SERVICES } from "@/lib/services";
+import { estimateRequestSchema } from "@/lib/estimate-schema";
 import { submitEstimateRequest } from "@/lib/estimate.functions";
 import { trackFormSuccess } from "@/lib/tracking";
 import { btnBase, btnPrimary } from "./button-styles";
@@ -12,10 +13,8 @@ const fieldClass =
 const labelClass = "block text-sm font-semibold text-foreground";
 const consentClass = "flex gap-3 text-sm leading-relaxed text-muted-foreground";
 
-const MARKETING_CONSENT =
-  "I consent to receive marketing text messages from IGK Restoration Services regarding special offers and discounts. Frequency may vary. Message & data rates may apply. Text HELP for assistance, reply STOP to opt out.";
-const SERVICE_CONSENT =
-  "I consent to receive non-marketing text messages from IGK Restoration Services regarding appointment confirmations and reminders, customer support updates, and service-related follow-ups. Message & data rates may apply. Text HELP for assistance, reply STOP to opt out.";
+const MARKETING_CONSENT = `I consent to receive marketing text messages from ${BUSINESS.consentEntity} regarding special offers and discounts. Frequency may vary. Message & data rates may apply. Text HELP for assistance, reply STOP to opt out.`;
+const SERVICE_CONSENT = `I consent to receive non-marketing text messages from ${BUSINESS.consentEntity} regarding appointment confirmations and reminders, customer support updates, and service-related follow-ups. Message & data rates may apply. Text HELP for assistance, reply STOP to opt out.`;
 
 type FormStatus = "idle" | "submitting" | "error";
 
@@ -38,12 +37,20 @@ export function EstimateForm({ defaultService }: { defaultService?: string }) {
       description: String(data.get("description") ?? "").trim(),
       marketingSmsConsent: data.get("marketingSmsConsent") === "on",
       serviceSmsConsent: data.get("serviceSmsConsent") === "on",
+      website: String(data.get("website") ?? ""),
+      sourcePath: window.location.pathname,
     };
 
+    const parsed = estimateRequestSchema.safeParse(payload);
+    if (!parsed.success) {
+      setStatus("error");
+      setErrorMessage(parsed.error.issues[0]?.message ?? "Please check the form and try again.");
+      return;
+    }
     setStatus("submitting");
     setErrorMessage("");
     try {
-      const result = await submitEstimateRequest({ data: payload });
+      const result = await submitEstimateRequest({ data: parsed.data });
       if (!result.ok) {
         setStatus("error");
         setErrorMessage(result.message);
@@ -64,6 +71,10 @@ export function EstimateForm({ defaultService }: { defaultService?: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-5" aria-describedby={`${id}-status`}>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor={`${id}-website`}>Leave this field empty</label>
+        <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <p className="text-sm text-muted-foreground">
         <span className="text-accent" aria-hidden="true">
           *

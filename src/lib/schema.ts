@@ -16,10 +16,8 @@ export function localBusinessSchema() {
       "Locally owned property restoration in Huntingdon, Pennsylvania: water damage, mold remediation, fire, smoke, odor control, and crime scene restoration. Free estimates; emergency services available 24/7.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: BUSINESS.address.streetAddress,
       addressLocality: BUSINESS.address.addressLocality,
       addressRegion: BUSINESS.address.addressRegion,
-      postalCode: BUSINESS.address.postalCode,
       addressCountry: BUSINESS.address.addressCountry,
     },
     areaServed: SERVICE_AREAS.map((name) => ({
@@ -49,6 +47,6 @@ export function serviceSchema(service: Service) {
     description: service.metaDescription,
     url: `${SITE_URL}${service.path}`,
     provider: { "@id": `${SITE_URL}/#business` },
-    areaServed: { "@type": "State", name: "Pennsylvania" },
+    areaServed: SERVICE_AREAS.map((name) => ({ "@type": "City", name: `${name}, Pennsylvania` })),
   };
 }

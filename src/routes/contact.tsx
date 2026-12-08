@@ -61,8 +61,8 @@ function ContactPage() {
           <li className="flex gap-3">
             <MapPin className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
             <span>
-              <span className="block text-sm font-semibold">Office</span>
-              <span className="text-muted-foreground">{BUSINESS.addressLine}</span>
+              <span className="block text-sm font-semibold">Based in</span>
+              <span className="text-muted-foreground">{BUSINESS.baseLocation}</span>
             </span>
           </li>
           <li className="flex gap-3">

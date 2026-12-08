@@ -31,7 +31,9 @@ const trustItems = [
 ];
 
 const priorityServices = [getService("water-damage-restoration"), getService("mold-remediation")];
-const secondaryServices = SERVICES.filter((s) => !["water-damage-restoration", "mold-remediation"].includes(s.slug));
+const secondaryServices = SERVICES.filter(
+  (s) => !["water-damage-restoration", "mold-remediation"].includes(s.slug),
+);
 
 const processSteps = [
   {
@@ -55,7 +57,8 @@ const homeFaqs = [
   },
   {
     question: "Are estimates free?",
-    answer: "Yes. IGK offers free estimates. We'll assess the property and explain the recommended work before you decide.",
+    answer:
+      "Yes. IGK offers free estimates. We'll assess the property and explain the recommended work before you decide.",
   },
   {
     question: "Do you serve my community?",
@@ -88,11 +91,15 @@ function HomePage() {
               Water Damage & Mold Restoration in Huntingdon, PA
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground/85">
-              When water, mold, or fire damages your property, IGK helps you understand the next steps and begin the
-              restoration process.
+              When water, mold, or fire damages your property, IGK helps you understand the next
+              steps and begin the restoration process.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CallButton source="home_hero" variant="onDark" label={`Call ${BUSINESS.phoneDisplay}`} />
+              <CallButton
+                source="home_hero"
+                variant="onDark"
+                label={`Call ${BUSINESS.phoneDisplay}`}
+              />
               <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutlineOnDark}`}>
                 Request a Free Estimate
               </Link>
@@ -116,10 +123,16 @@ function HomePage() {
       </section>
 
       {/* Trust strip */}
-      <section aria-label="Why property owners choose IGK" className="border-b border-border bg-card">
+      <section
+        aria-label="Why property owners choose IGK"
+        className="border-b border-border bg-card"
+      >
         <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-4 px-4 py-6 sm:px-6 lg:grid-cols-4">
           {trustItems.map((item) => (
-            <li key={item.label} className="flex items-center gap-3 text-sm font-semibold text-foreground sm:text-base">
+            <li
+              key={item.label}
+              className="flex items-center gap-3 text-sm font-semibold text-foreground sm:text-base"
+            >
               <item.icon className="size-5 shrink-0 text-accent" aria-hidden="true" />
               {item.label}
             </li>
@@ -130,19 +143,25 @@ function HomePage() {
       {/* Priority services */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="priority-heading">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">Our priority services</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-accent">
+            Our priority services
+          </p>
           <h2 id="priority-heading" className="mt-2 text-3xl font-bold text-primary sm:text-4xl">
             Water damage and mold, handled with care
           </h2>
           <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
-            Both situations move quickly. Start with a call so we can help you decide what to do first.
+            Both situations move quickly. Start with a call so we can help you decide what to do
+            first.
           </p>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {priorityServices.map((service) => {
             const Icon = ICONS[service.icon];
             return (
-              <article key={service.slug} className="flex flex-col overflow-hidden rounded-md border border-border bg-card">
+              <article
+                key={service.slug}
+                className="flex flex-col overflow-hidden rounded-md border border-border bg-card"
+              >
                 <img
                   src={service.heroImage}
                   alt={service.heroAlt}
@@ -156,11 +175,16 @@ function HomePage() {
                     <Icon className="size-6 text-accent" aria-hidden="true" />
                     {service.name}
                   </h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{service.cardSummary}</p>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">
+                    {service.cardSummary}
+                  </p>
                   <ul className="mt-4 grid gap-2 text-sm text-foreground">
                     {service.situations.slice(0, 3).map((item) => (
                       <li key={item} className="flex gap-2">
-                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                        <span
+                          className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                          aria-hidden="true"
+                        />
                         {item}
                       </li>
                     ))}
@@ -180,7 +204,10 @@ function HomePage() {
       </section>
 
       {/* Additional services */}
-      <section className="border-y border-border bg-secondary/60" aria-labelledby="additional-heading">
+      <section
+        className="border-y border-border bg-secondary/60"
+        aria-labelledby="additional-heading"
+      >
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 id="additional-heading" className="text-2xl font-bold text-primary sm:text-3xl">
             Fire, smoke, odor, and crime scene restoration
@@ -201,7 +228,9 @@ function HomePage() {
                     <span className="mt-4 font-display text-lg font-semibold text-primary group-hover:underline underline-offset-4">
                       {service.name}
                     </span>
-                    <span className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.cardSummary}</span>
+                    <span className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {service.cardSummary}
+                    </span>
                   </Link>
                 </li>
               );
@@ -211,20 +240,26 @@ function HomePage() {
       </section>
 
       {/* About Isaac */}
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:items-start" aria-labelledby="about-heading">
+      <section
+        className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:items-start"
+        aria-labelledby="about-heading"
+      >
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">Meet the owner</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-accent">
+            Meet the owner
+          </p>
           <h2 id="about-heading" className="mt-2 text-3xl font-bold text-primary sm:text-4xl">
             Isaac Khallouf, owner and certified restoration professional
           </h2>
           <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground">
             <p>
-              Isaac has more than five years of hands-on restoration experience. He leads IGK with honest
-              communication, dependable service, and care for the people who own the property.
+              Isaac has more than five years of hands-on restoration experience. He leads IGK with
+              honest communication, dependable service, and care for the people who own the
+              property.
             </p>
             <p>
-              He'll explain what is happening, lay out your options in plain language, and take time to answer your
-              questions before any work begins.
+              He'll explain what is happening, lay out your options in plain language, and take time
+              to answer your questions before any work begins.
             </p>
           </div>
           <Link to="/about" className={`${btnBase} ${btnOutline} mt-8`}>
@@ -232,7 +267,9 @@ function HomePage() {
           </Link>
         </div>
         <aside aria-label="Certifications" className="rounded-md border border-border bg-card p-6">
-          <h3 className="font-display text-lg font-semibold text-primary">Certifications and licenses</h3>
+          <h3 className="font-display text-lg font-semibold text-primary">
+            Certifications and licenses
+          </h3>
           <ul className="mt-4 divide-y divide-border">
             {BUSINESS.certifications.map((item) => (
               <li key={item} className="flex gap-3 py-3 text-sm text-foreground">
@@ -253,7 +290,9 @@ function HomePage() {
           <ol className="mt-10 grid gap-8 md:grid-cols-3">
             {processSteps.map((step, index) => (
               <li key={step.title} className="border-t-2 border-accent bg-card p-6">
-                <span className="font-display text-3xl font-extrabold text-accent">0{index + 1}</span>
+                <span className="font-display text-3xl font-extrabold text-accent">
+                  0{index + 1}
+                </span>
                 <h3 className="mt-3 text-xl font-bold text-primary">{step.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{step.body}</p>
               </li>
@@ -263,8 +302,8 @@ function HomePage() {
             <div>
               <p className="font-display text-lg font-semibold text-primary">Urgent situation?</p>
               <p className="mt-1 text-muted-foreground">
-                Please handle urgent damage by phone rather than waiting on a form. Emergency services are available
-                24/7.
+                Please handle urgent damage by phone rather than waiting on a form. Emergency
+                services are available 24/7.
               </p>
             </div>
             <CallButton source="home_process_urgent" className="shrink-0" />
@@ -273,7 +312,10 @@ function HomePage() {
       </section>
 
       {/* Service areas */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]" aria-labelledby="areas-heading">
+      <section
+        className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]"
+        aria-labelledby="areas-heading"
+      >
         <div>
           <h2 id="areas-heading" className="text-3xl font-bold text-primary sm:text-4xl">
             Communities we serve
@@ -310,7 +352,11 @@ function HomePage() {
       </section>
 
       {/* Contact */}
-      <section id="estimate" className="scroll-mt-24 border-t border-border bg-secondary/60" aria-labelledby="contact-heading">
+      <section
+        id="estimate"
+        className="scroll-mt-24 border-t border-border bg-secondary/60"
+        aria-labelledby="contact-heading"
+      >
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 id="contact-heading" className="text-3xl font-bold text-primary sm:text-4xl">
@@ -326,14 +372,19 @@ function HomePage() {
               <div>
                 <dt className="font-semibold text-foreground">Email</dt>
                 <dd>
-                  <a href={`mailto:${BUSINESS.email}`} className="text-accent underline-offset-4 hover:underline">
+                  <a
+                    href={`mailto:${BUSINESS.email}`}
+                    className="text-accent underline-offset-4 hover:underline"
+                  >
                     {BUSINESS.email}
                   </a>
                 </dd>
               </div>
               <div>
                 <dt className="font-semibold text-foreground">Business hours</dt>
-                <dd className="text-muted-foreground">Monday–Saturday, 7:30 AM–5:00 PM. Sunday closed.</dd>
+                <dd className="text-muted-foreground">
+                  Monday–Saturday, 7:30 AM–5:00 PM. Sunday closed.
+                </dd>
               </div>
               <div>
                 <dt className="font-semibold text-foreground">Emergency services</dt>

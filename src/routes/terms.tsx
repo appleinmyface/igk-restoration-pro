@@ -17,16 +17,17 @@ function TermsPage() {
       <h1 className="text-4xl font-extrabold text-primary">Terms of Use</h1>
       <div className="mt-8 space-y-5 leading-relaxed text-muted-foreground">
         <p>
-          Information on this website describes IGK Restoration Services and its general services. It is provided for
-          general information and does not replace an on-site assessment or a written estimate.
+          Information on this website describes IGK Restoration Services and its general services.
+          It is provided for general information and does not replace an on-site assessment or a
+          written estimate.
         </p>
         <p>
-          Estimates are provided free of charge. Any work begins only after you review and approve the recommended
-          scope.
+          Estimates are provided free of charge. Any work begins only after you review and approve
+          the recommended scope.
         </p>
         <p>
-          Content on this site may be updated at any time. Please call us for current availability and service area
-          coverage.
+          Content on this site may be updated at any time. Please call us for current availability
+          and service area coverage.
         </p>
       </div>
     </section>

@@ -348,7 +348,8 @@ export const SERVICES: Service[] = [
       },
       {
         question: "Is the estimate free?",
-        answer: "Yes. Estimates are free, and we explain our recommendations before any work is approved.",
+        answer:
+          "Yes. Estimates are free, and we explain our recommendations before any work is approved.",
       },
     ],
     areaNote:
@@ -427,7 +428,8 @@ export const SERVICES: Service[] = [
       },
       {
         question: "Is the estimate free?",
-        answer: "Yes. We'll explain what we find and what we recommend before you approve any work.",
+        answer:
+          "Yes. We'll explain what we find and what we recommend before you approve any work.",
       },
     ],
     areaNote:
@@ -500,11 +502,13 @@ export const SERVICES: Service[] = [
       },
       {
         question: "Do you work with commercial property owners?",
-        answer: "Yes. We serve residential and commercial property owners, including landlords and businesses.",
+        answer:
+          "Yes. We serve residential and commercial property owners, including landlords and businesses.",
       },
       {
         question: "Is the estimate free?",
-        answer: "Yes. We'll talk through the scope and recommended work before any decisions are made.",
+        answer:
+          "Yes. We'll talk through the scope and recommended work before any decisions are made.",
       },
     ],
     areaNote:

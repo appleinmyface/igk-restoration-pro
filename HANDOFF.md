@@ -26,7 +26,7 @@ Preview build only. The live domain has not been replaced.
 
 ## Integrations
 
-- **Estimate form (not connected yet).** The form UI is built. Submissions must go through the existing lead-capture connection. Success is shown only after that system confirms receipt. Until it is connected, the form shows an error and does not pretend to succeed.
+- **Estimate form (connected).** Submissions go through `src/lib/estimate.functions.ts`, a server function that posts to the lead-capture endpoint from the server. Success is shown only when that endpoint returns a success status; otherwise the form shows an error with the phone number. Name splits into first/last, ZIP or city fill the location field, and service plus description plus SMS consent go into the notes field. Custom CRM fields for service and description were not registered, so they live in the notes. Confirm the endpoint receives submissions in the CRM before launch.
 - **Google reviews widget.** Omitted from the public page on purpose. Add a Reviews section and a header anchor once an accessible widget or authentic review feed is supplied.
 - **Tracking.** Phone clicks push a `phone_click` event to `window.dataLayer` (source-tagged). Successful form submissions push `form_submit_success`. No tags are installed. A phone click is not a completed call. Add one Tag Manager container if you want these collected.
 

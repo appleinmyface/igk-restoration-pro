@@ -10,33 +10,206 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as CrimeSceneRestorationRouteImport } from './routes/crime-scene-restoration'
+import { Route as FireDamageRestorationRouteImport } from './routes/fire-damage-restoration'
+import { Route as MoldRemediationRouteImport } from './routes/mold-remediation'
+import { Route as OdorControlRouteImport } from './routes/odor-control'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as ServiceAreasRouteImport } from './routes/service-areas'
+import { Route as SmokeRestorationRouteImport } from './routes/smoke-restoration'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as WaterDamageRestorationRouteImport } from './routes/water-damage-restoration'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactUsRoute = ContactUsRouteImport.update({
+  id: '/contact-us',
+  path: '/contact-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CrimeSceneRestorationRoute = CrimeSceneRestorationRouteImport.update({
+  id: '/crime-scene-restoration',
+  path: '/crime-scene-restoration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FireDamageRestorationRoute = FireDamageRestorationRouteImport.update({
+  id: '/fire-damage-restoration',
+  path: '/fire-damage-restoration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoldRemediationRoute = MoldRemediationRouteImport.update({
+  id: '/mold-remediation',
+  path: '/mold-remediation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OdorControlRoute = OdorControlRouteImport.update({
+  id: '/odor-control',
+  path: '/odor-control',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasRoute = ServiceAreasRouteImport.update({
+  id: '/service-areas',
+  path: '/service-areas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SmokeRestorationRoute = SmokeRestorationRouteImport.update({
+  id: '/smoke-restoration',
+  path: '/smoke-restoration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WaterDamageRestorationRoute = WaterDamageRestorationRouteImport.update({
+  id: '/water-damage-restoration',
+  path: '/water-damage-restoration',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/contact-us': typeof ContactUsRoute
+  '/crime-scene-restoration': typeof CrimeSceneRestorationRoute
+  '/fire-damage-restoration': typeof FireDamageRestorationRoute
+  '/mold-remediation': typeof MoldRemediationRoute
+  '/odor-control': typeof OdorControlRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/service-areas': typeof ServiceAreasRoute
+  '/smoke-restoration': typeof SmokeRestorationRoute
+  '/terms': typeof TermsRoute
+  '/thank-you': typeof ThankYouRoute
+  '/water-damage-restoration': typeof WaterDamageRestorationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/contact-us': typeof ContactUsRoute
+  '/crime-scene-restoration': typeof CrimeSceneRestorationRoute
+  '/fire-damage-restoration': typeof FireDamageRestorationRoute
+  '/mold-remediation': typeof MoldRemediationRoute
+  '/odor-control': typeof OdorControlRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/service-areas': typeof ServiceAreasRoute
+  '/smoke-restoration': typeof SmokeRestorationRoute
+  '/terms': typeof TermsRoute
+  '/thank-you': typeof ThankYouRoute
+  '/water-damage-restoration': typeof WaterDamageRestorationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/contact-us': typeof ContactUsRoute
+  '/crime-scene-restoration': typeof CrimeSceneRestorationRoute
+  '/fire-damage-restoration': typeof FireDamageRestorationRoute
+  '/mold-remediation': typeof MoldRemediationRoute
+  '/odor-control': typeof OdorControlRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/service-areas': typeof ServiceAreasRoute
+  '/smoke-restoration': typeof SmokeRestorationRoute
+  '/terms': typeof TermsRoute
+  '/thank-you': typeof ThankYouRoute
+  '/water-damage-restoration': typeof WaterDamageRestorationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/contact-us'
+    | '/crime-scene-restoration'
+    | '/fire-damage-restoration'
+    | '/mold-remediation'
+    | '/odor-control'
+    | '/privacy-policy'
+    | '/service-areas'
+    | '/smoke-restoration'
+    | '/terms'
+    | '/thank-you'
+    | '/water-damage-restoration'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/contact-us'
+    | '/crime-scene-restoration'
+    | '/fire-damage-restoration'
+    | '/mold-remediation'
+    | '/odor-control'
+    | '/privacy-policy'
+    | '/service-areas'
+    | '/smoke-restoration'
+    | '/terms'
+    | '/thank-you'
+    | '/water-damage-restoration'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/contact-us'
+    | '/crime-scene-restoration'
+    | '/fire-damage-restoration'
+    | '/mold-remediation'
+    | '/odor-control'
+    | '/privacy-policy'
+    | '/service-areas'
+    | '/smoke-restoration'
+    | '/terms'
+    | '/thank-you'
+    | '/water-damage-restoration'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  ContactUsRoute: typeof ContactUsRoute
+  CrimeSceneRestorationRoute: typeof CrimeSceneRestorationRoute
+  FireDamageRestorationRoute: typeof FireDamageRestorationRoute
+  MoldRemediationRoute: typeof MoldRemediationRoute
+  OdorControlRoute: typeof OdorControlRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ServiceAreasRoute: typeof ServiceAreasRoute
+  SmokeRestorationRoute: typeof SmokeRestorationRoute
+  TermsRoute: typeof TermsRoute
+  ThankYouRoute: typeof ThankYouRoute
+  WaterDamageRestorationRoute: typeof WaterDamageRestorationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +221,115 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact-us': {
+      id: '/contact-us'
+      path: '/contact-us'
+      fullPath: '/contact-us'
+      preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crime-scene-restoration': {
+      id: '/crime-scene-restoration'
+      path: '/crime-scene-restoration'
+      fullPath: '/crime-scene-restoration'
+      preLoaderRoute: typeof CrimeSceneRestorationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fire-damage-restoration': {
+      id: '/fire-damage-restoration'
+      path: '/fire-damage-restoration'
+      fullPath: '/fire-damage-restoration'
+      preLoaderRoute: typeof FireDamageRestorationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mold-remediation': {
+      id: '/mold-remediation'
+      path: '/mold-remediation'
+      fullPath: '/mold-remediation'
+      preLoaderRoute: typeof MoldRemediationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/odor-control': {
+      id: '/odor-control'
+      path: '/odor-control'
+      fullPath: '/odor-control'
+      preLoaderRoute: typeof OdorControlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas': {
+      id: '/service-areas'
+      path: '/service-areas'
+      fullPath: '/service-areas'
+      preLoaderRoute: typeof ServiceAreasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/smoke-restoration': {
+      id: '/smoke-restoration'
+      path: '/smoke-restoration'
+      fullPath: '/smoke-restoration'
+      preLoaderRoute: typeof SmokeRestorationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/water-damage-restoration': {
+      id: '/water-damage-restoration'
+      path: '/water-damage-restoration'
+      fullPath: '/water-damage-restoration'
+      preLoaderRoute: typeof WaterDamageRestorationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  ContactUsRoute: ContactUsRoute,
+  CrimeSceneRestorationRoute: CrimeSceneRestorationRoute,
+  FireDamageRestorationRoute: FireDamageRestorationRoute,
+  MoldRemediationRoute: MoldRemediationRoute,
+  OdorControlRoute: OdorControlRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ServiceAreasRoute: ServiceAreasRoute,
+  SmokeRestorationRoute: SmokeRestorationRoute,
+  TermsRoute: TermsRoute,
+  ThankYouRoute: ThankYouRoute,
+  WaterDamageRestorationRoute: WaterDamageRestorationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,4 +1,12 @@
-import { Biohazard, Cloud, Droplets, Flame, ShieldAlert, Wind, type LucideIcon } from "lucide-react";
+import {
+  Biohazard,
+  Cloud,
+  Droplets,
+  Flame,
+  ShieldAlert,
+  Wind,
+  type LucideIcon,
+} from "lucide-react";
 import type { ServiceIconKey } from "@/lib/services";
 
 export const ICONS: Record<ServiceIconKey, LucideIcon> = {

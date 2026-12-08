@@ -65,13 +65,19 @@ export function EstimateForm({ defaultService }: { defaultService?: string }) {
   return (
     <form onSubmit={handleSubmit} className="grid gap-5" aria-describedby={`${id}-status`}>
       <p className="text-sm text-muted-foreground">
-        <span className="text-accent" aria-hidden="true">*</span> Required
+        <span className="text-accent" aria-hidden="true">
+          *
+        </span>{" "}
+        Required
       </p>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-name`} className={labelClass}>
-            Full name <span className="text-accent" aria-hidden="true">*</span>
+            Full name{" "}
+            <span className="text-accent" aria-hidden="true">
+              *
+            </span>
           </label>
           <input
             id={`${id}-name`}
@@ -87,7 +93,10 @@ export function EstimateForm({ defaultService }: { defaultService?: string }) {
         </div>
         <div>
           <label htmlFor={`${id}-phone`} className={labelClass}>
-            Phone <span className="text-accent" aria-hidden="true">*</span>
+            Phone{" "}
+            <span className="text-accent" aria-hidden="true">
+              *
+            </span>
           </label>
           <input
             id={`${id}-phone`}
@@ -106,7 +115,10 @@ export function EstimateForm({ defaultService }: { defaultService?: string }) {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-service`} className={labelClass}>
-            Service needed <span className="text-accent" aria-hidden="true">*</span>
+            Service needed{" "}
+            <span className="text-accent" aria-hidden="true">
+              *
+            </span>
           </label>
           <select
             id={`${id}-service`}
@@ -129,7 +141,10 @@ export function EstimateForm({ defaultService }: { defaultService?: string }) {
         </div>
         <div>
           <label htmlFor={`${id}-location`} className={labelClass}>
-            City or ZIP code <span className="text-accent" aria-hidden="true">*</span>
+            City or ZIP code{" "}
+            <span className="text-accent" aria-hidden="true">
+              *
+            </span>
           </label>
           <input
             id={`${id}-location`}
@@ -146,7 +161,10 @@ export function EstimateForm({ defaultService }: { defaultService?: string }) {
 
       <div>
         <label htmlFor={`${id}-description`} className={labelClass}>
-          Brief description <span className="text-accent" aria-hidden="true">*</span>
+          Brief description{" "}
+          <span className="text-accent" aria-hidden="true">
+            *
+          </span>
         </label>
         <textarea
           id={`${id}-description`}
@@ -163,18 +181,31 @@ export function EstimateForm({ defaultService }: { defaultService?: string }) {
       <fieldset className="grid gap-3">
         <legend className="sr-only">Text message preferences (optional)</legend>
         <label className={consentClass}>
-          <input name="marketingSmsConsent" type="checkbox" disabled={submitting} className="mt-1 size-4 shrink-0 accent-primary" />
+          <input
+            name="marketingSmsConsent"
+            type="checkbox"
+            disabled={submitting}
+            className="mt-1 size-4 shrink-0 accent-primary"
+          />
           <span>{MARKETING_CONSENT}</span>
         </label>
         <label className={consentClass}>
-          <input name="serviceSmsConsent" type="checkbox" disabled={submitting} className="mt-1 size-4 shrink-0 accent-primary" />
+          <input
+            name="serviceSmsConsent"
+            type="checkbox"
+            disabled={submitting}
+            className="mt-1 size-4 shrink-0 accent-primary"
+          />
           <span>{SERVICE_CONSENT}</span>
         </label>
       </fieldset>
 
       <p className="text-sm text-muted-foreground">
         By submitting, you agree to our{" "}
-        <a href="/privacy-policy" className="font-semibold text-accent underline-offset-4 hover:underline">
+        <a
+          href="/privacy-policy"
+          className="font-semibold text-accent underline-offset-4 hover:underline"
+        >
           Privacy Policy
         </a>{" "}
         and{" "}
@@ -185,7 +216,11 @@ export function EstimateForm({ defaultService }: { defaultService?: string }) {
       </p>
 
       <div>
-        <button type="submit" disabled={submitting} className={`${btnBase} ${btnPrimary} w-full sm:w-auto`}>
+        <button
+          type="submit"
+          disabled={submitting}
+          className={`${btnBase} ${btnPrimary} w-full sm:w-auto`}
+        >
           {submitting ? (
             <>
               <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />

@@ -5,7 +5,7 @@ import type { Service } from "@/lib/services";
 import { CallButton } from "./call-button";
 import { FaqList } from "./faq-list";
 import { ICONS } from "./service-icons";
-import { btnBase, btnOutline, btnOnDark, btnOutlineOnDark } from "./button-styles";
+import { btnBase, btnOutline, btnOutlineOnDark } from "./button-styles";
 
 const sectionTitle = "text-2xl font-bold text-primary sm:text-3xl";
 const eyebrowClass = "text-sm font-semibold uppercase tracking-wider text-accent";
@@ -25,7 +25,9 @@ export function ServicePage({ service }: { service: Service }) {
             <h1 className="mt-3 text-balance text-4xl font-extrabold leading-tight text-primary sm:text-5xl">
               {service.h1}
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{service.intro}</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              {service.intro}
+            </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <CallButton source={`${service.slug}_hero`} label={`Call ${BUSINESS.phoneDisplay}`} />
               <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
@@ -121,13 +123,19 @@ export function ServicePage({ service }: { service: Service }) {
       <section className="bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">Talk with IGK about your {service.name.toLowerCase()}</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">
+              Talk with IGK about your {service.name.toLowerCase()}
+            </h2>
             <p className="mt-3 max-w-xl text-primary-foreground/85">
               Call to describe the situation, or request a free estimate. Estimates are free.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <CallButton source={`${service.slug}_footer_cta`} variant="onDark" label={`Call ${BUSINESS.phoneDisplay}`} />
+            <CallButton
+              source={`${service.slug}_footer_cta`}
+              variant="onDark"
+              label={`Call ${BUSINESS.phoneDisplay}`}
+            />
             <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutlineOnDark}`}>
               Request a Free Estimate
             </Link>

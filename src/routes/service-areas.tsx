@@ -21,13 +21,16 @@ function ServiceAreasPage() {
     <>
       <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 md:py-20">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">Service areas</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-accent">
+            Service areas
+          </p>
           <h1 className="mt-3 text-balance text-4xl font-extrabold leading-tight text-primary sm:text-5xl">
             Restoration service across central Pennsylvania
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            IGK Restoration Services is based in Huntingdon and serves property owners in the communities below. If
-            your town isn't listed, or you're unsure, call {BUSINESS.phoneDisplay} and we'll confirm coverage.
+            IGK Restoration Services is based in Huntingdon and serves property owners in the
+            communities below. If your town isn't listed, or you're unsure, call{" "}
+            {BUSINESS.phoneDisplay} and we'll confirm coverage.
           </p>
         </div>
       </section>

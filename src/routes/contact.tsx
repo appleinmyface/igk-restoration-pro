@@ -25,8 +25,8 @@ function ContactPage() {
           Request a free estimate
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-          For urgent damage, call first. Our emergency services are available 24/7. For non-urgent work, send the form
-          and we'll follow up to schedule an estimate.
+          For urgent damage, call first. Our emergency services are available 24/7. For non-urgent
+          work, send the form and we'll follow up to schedule an estimate.
         </p>
 
         <div className="mt-8">
@@ -38,7 +38,10 @@ function ContactPage() {
             <Phone className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
             <span>
               <span className="block text-sm font-semibold">Phone</span>
-              <a href={`tel:+${BUSINESS.phoneTel.replace("+", "")}`} className="text-lg font-semibold text-primary underline-offset-4 hover:underline">
+              <a
+                href={`tel:+${BUSINESS.phoneTel.replace("+", "")}`}
+                className="text-lg font-semibold text-primary underline-offset-4 hover:underline"
+              >
                 {BUSINESS.phoneDisplay}
               </a>
             </span>
@@ -47,7 +50,10 @@ function ContactPage() {
             <Mail className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
             <span>
               <span className="block text-sm font-semibold">Email</span>
-              <a href={`mailto:${BUSINESS.email}`} className="text-accent underline-offset-4 hover:underline">
+              <a
+                href={`mailto:${BUSINESS.email}`}
+                className="text-accent underline-offset-4 hover:underline"
+              >
                 {BUSINESS.email}
               </a>
             </span>
@@ -75,9 +81,14 @@ function ContactPage() {
         </ul>
       </div>
 
-      <div id="estimate" className="scroll-mt-24 rounded-md border border-border bg-card p-6 sm:p-8">
+      <div
+        id="estimate"
+        className="scroll-mt-24 rounded-md border border-border bg-card p-6 sm:p-8"
+      >
         <h2 className="font-display text-xl font-semibold text-primary">Estimate request</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Estimates are free. We'll review your request and contact you.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Estimates are free. We'll review your request and contact you.
+        </p>
         <div className="mt-6">
           <EstimateForm />
         </div>

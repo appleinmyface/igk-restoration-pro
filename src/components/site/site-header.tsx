@@ -20,7 +20,11 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link to="/" className="flex shrink-0 items-center" aria-label="IGK Restoration Services home">
+        <Link
+          to="/"
+          className="flex shrink-0 items-center"
+          aria-label="IGK Restoration Services home"
+        >
           <img src={LOGO_URL} alt="IGK Restoration Services" className="h-11 w-auto" />
         </Link>
 
@@ -60,7 +64,11 @@ export function SiteHeader() {
               </>
             }
           />
-          <Link to="/contact" hash="estimate" className={`${btnBase} ${btnAccent} hidden px-4 py-2 text-sm xl:inline-flex`}>
+          <Link
+            to="/contact"
+            hash="estimate"
+            className={`${btnBase} ${btnAccent} hidden px-4 py-2 text-sm xl:inline-flex`}
+          >
             Free Estimate
           </Link>
           <button
@@ -71,13 +79,21 @@ export function SiteHeader() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+            {menuOpen ? (
+              <X className="size-5" aria-hidden="true" />
+            ) : (
+              <Menu className="size-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-border bg-background lg:hidden">
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="border-t border-border bg-background lg:hidden"
+        >
           <div className="mx-auto grid max-w-6xl gap-1 px-4 py-4 sm:px-6">
             <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Services

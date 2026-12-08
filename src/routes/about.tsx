@@ -39,13 +39,16 @@ function AboutPage() {
     <>
       <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 md:py-20">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">About IGK Restoration Services</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-accent">
+            About IGK Restoration Services
+          </p>
           <h1 className="mt-3 text-balance text-4xl font-extrabold leading-tight text-primary sm:text-5xl">
             Honest restoration help from a local owner
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            IGK Restoration Services is locally owned and based in Huntingdon, Pennsylvania. We help residential and
-            commercial property owners through water damage, mold, fire, smoke, odor, and crime scene restoration.
+            IGK Restoration Services is locally owned and based in Huntingdon, Pennsylvania. We help
+            residential and commercial property owners through water damage, mold, fire, smoke,
+            odor, and crime scene restoration.
           </p>
         </div>
       </section>
@@ -54,18 +57,23 @@ function AboutPage() {
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
           <h2 className="text-3xl font-bold text-primary">Our story</h2>
           <p>
-            IGK Restoration Services was built on years of hands-on experience and a real commitment to helping people
-            through difficult situations. Isaac Khallouf has over five years of restoration experience, and he leads
-            with honest communication, dependable service, and quality workmanship from start to finish.
+            IGK Restoration Services was built on years of hands-on experience and a real commitment
+            to helping people through difficult situations. Isaac Khallouf has over five years of
+            restoration experience, and he leads with honest communication, dependable service, and
+            quality workmanship from start to finish.
           </p>
           <p>
-            Isaac is certified through the IICRC as a Water Damage Restoration Technician, Fire and Smoke Restoration
-            Technician, Odor Control Technician, and Trauma and Crime Scene Restoration Technician. He also holds a
-            Bloodborne Pathogen license with the Commonwealth of Pennsylvania. That training shapes how we approach
-            every project: with knowledge, professionalism, and care.
+            Isaac is certified through the IICRC as a Water Damage Restoration Technician, Fire and
+            Smoke Restoration Technician, Odor Control Technician, and Trauma and Crime Scene
+            Restoration Technician. He also holds a Bloodborne Pathogen license with the
+            Commonwealth of Pennsylvania. That training shapes how we approach every project: with
+            knowledge, professionalism, and care.
           </p>
         </div>
-        <aside aria-label="Credentials" className="h-fit rounded-md border border-border bg-card p-6">
+        <aside
+          aria-label="Credentials"
+          className="h-fit rounded-md border border-border bg-card p-6"
+        >
           <h2 className="font-display text-lg font-semibold text-primary">Credentials</h2>
           <ul className="mt-4 divide-y divide-border">
             {BUSINESS.certifications.map((item) => (
@@ -98,11 +106,16 @@ function AboutPage() {
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">Have a problem now?</h2>
             <p className="mt-3 max-w-xl text-primary-foreground/85">
-              Call to describe the situation. Emergency services are available 24/7, and estimates are free.
+              Call to describe the situation. Emergency services are available 24/7, and estimates
+              are free.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <CallButton source="about_cta" variant="onDark" label={`Call ${BUSINESS.phoneDisplay}`} />
+            <CallButton
+              source="about_cta"
+              variant="onDark"
+              label={`Call ${BUSINESS.phoneDisplay}`}
+            />
             <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
               Request a Free Estimate
             </Link>

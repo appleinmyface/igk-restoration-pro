@@ -3,7 +3,8 @@ import { BUSINESS, HOURS, LOGO_URL, SERVICE_AREAS } from "@/lib/business";
 import { SERVICES } from "@/lib/services";
 import { CallButton } from "./call-button";
 
-const footerLink = "text-primary-foreground/85 transition-colors hover:text-primary-foreground hover:underline underline-offset-4";
+const footerLink =
+  "text-primary-foreground/85 transition-colors hover:text-primary-foreground hover:underline underline-offset-4";
 const columnTitle = "text-sm font-semibold uppercase tracking-wider text-primary-foreground";
 
 export function SiteFooter() {
@@ -11,7 +12,11 @@ export function SiteFooter() {
     <footer className="bg-navy-deep text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
-          <img src={LOGO_URL} alt="IGK Restoration Services" className="h-12 w-auto rounded-sm bg-background p-1" />
+          <img
+            src={LOGO_URL}
+            alt="IGK Restoration Services"
+            className="h-12 w-auto rounded-sm bg-background p-1"
+          />
           <p className="text-sm leading-relaxed text-primary-foreground/80">
             Locally owned property restoration in Huntingdon, Pennsylvania. Owner: {BUSINESS.owner}.
           </p>
@@ -87,7 +92,9 @@ export function SiteFooter() {
       <div className="border-t border-primary-foreground/15">
         <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
           <h2 className={`${columnTitle} mb-3`}>Service Areas</h2>
-          <p className="text-sm leading-relaxed text-primary-foreground/80">{SERVICE_AREAS.join(" · ")}</p>
+          <p className="text-sm leading-relaxed text-primary-foreground/80">
+            {SERVICE_AREAS.join(" · ")}
+          </p>
         </div>
         <div className="border-t border-primary-foreground/15">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-primary-foreground/70 sm:flex-row sm:items-center sm:justify-between sm:px-6">

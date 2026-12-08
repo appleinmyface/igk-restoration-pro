@@ -23,8 +23,8 @@ function ThankYouPage() {
         Thank you. Your estimate request is in.
       </h1>
       <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-        IGK will review your request and reach out to arrange next steps. If the damage is urgent, please call now
-        rather than waiting for a reply.
+        IGK will review your request and reach out to arrange next steps. If the damage is urgent,
+        please call now rather than waiting for a reply.
       </p>
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <CallButton source="thank_you" label={`Call ${BUSINESS.phoneDisplay}`} />

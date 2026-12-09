@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import { CallButton } from "./call-button";
@@ -11,6 +11,11 @@ export function CtaBand({
   title?: string;
   source?: string;
 }) {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const estimatePath =
+    pathname === "/" || pathname === "/water-damage-restoration" || pathname === "/mold-remediation"
+      ? pathname
+      : "/contact";
   return (
     <section className="friendly-cta text-white">
       <div className="site-container grid gap-8 py-14 md:grid-cols-[1.15fr_1fr] md:items-center md:py-20">
@@ -26,7 +31,7 @@ export function CtaBand({
         </div>
         <div className="flex flex-col gap-3 md:items-start lg:flex-row lg:justify-end">
           <CallButton source={source} variant="onDark" label={BUSINESS.phoneDisplay} />
-          <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutlineOnDark}`}>
+          <Link to={estimatePath} hash="estimate" className={`${btnBase} ${btnOutlineOnDark}`}>
             Free estimate <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </div>

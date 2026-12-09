@@ -5,7 +5,7 @@ import { localBusinessSchema } from "@/lib/schema";
 import { BUSINESS } from "@/lib/business";
 import { HOME_HERO_IMAGE, getService, SERVICES } from "@/lib/services";
 import { CallButton } from "@/components/site/call-button";
-import { EstimateForm } from "@/components/site/estimate-form";
+import { EstimateSection } from "@/components/site/estimate-section";
 import { FaqList } from "@/components/site/faq-list";
 import { LOCATIONS } from "@/lib/locations";
 import { CtaBand } from "@/components/site/cta-band";
@@ -89,18 +89,21 @@ function HomePage() {
               <span className="h-px w-7 bg-accent" /> Huntingdon, PA · Central Pennsylvania
             </p>
             <h1 className="mt-6 max-w-xl text-[clamp(2.6rem,4.6vw,4.5rem)] font-semibold leading-[1.06] tracking-[-0.055em] text-primary">
-              When damage happens,
+              Water Damage &amp;
               <br />
-              <span className="text-accent">we’re here to help.</span>
+              <span className="text-accent">Mold Restoration</span>
+              <span className="mt-3 block text-[0.6em] leading-tight tracking-tight">
+                in Huntingdon, PA.
+              </span>
             </h1>
             <p className="mt-6 max-w-md text-base leading-[1.8] text-muted-foreground">
-              Water damage, mold, and property restoration handled with experience and personal
-              care. Local help when you need it most.
+              When damage happens, you need a clear next step. Get local help with water removal,
+              structural drying, and mold remediation for your home or business.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <CallButton source="home_hero" label="Talk to our local team" />
-              <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
-                Free estimate <ArrowUpRight size={16} aria-hidden="true" />
+              <CallButton source="home_hero" />
+              <Link to="/" hash="estimate" className={`${btnBase} ${btnOutline}`}>
+                Request a free estimate <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
@@ -141,10 +144,10 @@ function HomePage() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-primary">
-                  Local people. Experienced hands.
+                  Locally owned. Personally accountable.
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Speak with a team that cares about your property.
+                  Led by Isaac Khallouf, an IICRC-certified restoration professional.
                 </p>
               </div>
             </div>
@@ -170,6 +173,8 @@ function HomePage() {
           ))}
         </ul>
       </section>
+
+      <EstimateSection />
 
       <section className="site-container section-space" aria-labelledby="priority-heading">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
@@ -391,54 +396,6 @@ function HomePage() {
             </p>
           </div>
           <FaqList items={homeFaqs} idPrefix="home" />
-        </div>
-      </section>
-
-      <section
-        id="estimate"
-        className="site-container section-space grid scroll-mt-32 gap-10 lg:grid-cols-[0.9fr_1.15fr] lg:gap-24"
-        aria-labelledby="contact-heading"
-      >
-        <div className="lg:pt-5">
-          <p className="eyebrow">Let’s talk about your property</p>
-          <h2 id="contact-heading" className="section-heading mt-4">
-            A friendly conversation
-            <br />
-            starts here.
-          </h2>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Tell us what happened and where you need help. For urgent damage, call first rather than
-            waiting for a form response.
-          </p>
-          <div className="mt-8">
-            <CallButton
-              source="home_contact"
-              variant="text"
-              className="font-display text-xl text-primary"
-              label={BUSINESS.phoneDisplay}
-            />
-          </div>
-          <a
-            href={`mailto:${BUSINESS.email}`}
-            className="mt-3 inline-block text-sm text-muted-foreground hover:text-accent"
-          >
-            {BUSINESS.email}
-          </a>
-          <div className="mt-9 max-w-sm border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
-            <p className="font-semibold text-primary">Regular hours</p>
-            <p className="mt-1">Monday–Saturday · 7:30 AM–5:00 PM</p>
-            <p>Sunday closed · Emergency services available 24/7</p>
-          </div>
-        </div>
-        <div className="surface-panel friendly-panel p-6 sm:p-9">
-          <p className="eyebrow">Tell us how we can help</p>
-          <h3 className="mt-2 text-2xl font-semibold text-primary">Request a free estimate</h3>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Share a few details. We’ll discuss the next steps.
-          </p>
-          <div className="mt-7">
-            <EstimateForm />
-          </div>
         </div>
       </section>
     </>

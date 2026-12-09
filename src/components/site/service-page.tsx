@@ -5,10 +5,22 @@ import { CallButton } from "./call-button";
 import { FaqList } from "./faq-list";
 import { ICONS } from "./service-icons";
 import { CtaBand } from "./cta-band";
-import { btnBase, btnOutline } from "./button-styles";
+import { EstimateSection } from "./estimate-section";
+import { BUSINESS } from "@/lib/business";
+import { btnBase, btnOutline, btnPrimary } from "./button-styles";
 
 export function ServicePage({ service }: { service: Service }) {
   const Icon = ICONS[service.icon];
+  const hasEstimate = ["water-damage-restoration", "mold-remediation"].includes(service.slug);
+  const estimateLink = (
+    <Link
+      to={hasEstimate ? service.path : "/contact"}
+      hash="estimate"
+      className={`${btnBase} ${service.emergency ? btnOutline : btnPrimary}`}
+    >
+      Request a free estimate <ArrowUpRight size={16} aria-hidden="true" />
+    </Link>
+  );
   return (
     <>
       <section className="friendly-hero border-b border-border">
@@ -31,11 +43,19 @@ export function ServicePage({ service }: { service: Service }) {
               {service.intro}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CallButton source={`${service.slug}_hero`} label="Talk to our local team" />
-              <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
-                Free estimate <ArrowUpRight size={16} />
-              </Link>
+              {!service.emergency && estimateLink}
+              <CallButton
+                source={`${service.slug}_hero`}
+                variant={service.emergency ? "primary" : "outline"}
+                label={
+                  service.emergency ? "Call for emergency help" : `Call ${BUSINESS.phoneDisplay}`
+                }
+              />
+              {service.emergency && estimateLink}
             </div>
+            {service.emergency && (
+              <p className="mt-3 text-sm font-semibold text-primary">{BUSINESS.phoneDisplay}</p>
+            )}
             <p className="mt-5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <ShieldCheck size={15} className="text-accent" />
               {service.emergency
@@ -60,6 +80,7 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
         </div>
       </section>
+      {hasEstimate && <EstimateSection service={service.name} />}
       <section
         className="site-container section-space grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20"
         aria-labelledby="situations-heading"

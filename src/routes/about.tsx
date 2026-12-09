@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, HeartHandshake, MessageSquareText, ShieldCheck } from "lucide-react";
 import { seoHead } from "@/lib/seo";
-import { BUSINESS } from "@/lib/business";
+import { BUSINESS, ISAAC_PHOTO_URL } from "@/lib/business";
 import { CtaBand } from "@/components/site/cta-band";
 
 export const Route = createFileRoute("/about")({
@@ -11,6 +11,7 @@ export const Route = createFileRoute("/about")({
       description:
         "Meet Isaac Khallouf, owner of IGK Restoration Services in Huntingdon, PA. Over five years of restoration experience and IICRC certifications.",
       path: "/about",
+      image: { url: ISAAC_PHOTO_URL },
     }),
   component: AboutPage,
 });
@@ -67,16 +68,27 @@ function AboutPage() {
             knowledge, professionalism, and care.
           </p>
         </div>
-        <aside aria-label="Credentials" className="h-fit surface-panel p-6">
-          <h2 className="font-display text-lg font-semibold text-primary">Credentials</h2>
-          <ul className="mt-4 divide-y divide-border">
-            {BUSINESS.certifications.map((item) => (
-              <li key={item} className="flex gap-3 py-3 text-sm text-foreground">
-                <BadgeCheck className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+        <aside aria-label="Credentials" className="h-fit space-y-6">
+          <div className="overflow-hidden rounded-2xl border border-border shadow-md">
+            <img
+              src={ISAAC_PHOTO_URL}
+              alt="Isaac Khallouf, owner of IGK Restoration Services"
+              width={600}
+              height={400}
+              className="aspect-[4/3] w-full object-cover object-[center_18%]"
+            />
+          </div>
+          <div className="surface-panel p-6">
+            <h2 className="font-display text-lg font-semibold text-primary">Credentials</h2>
+            <ul className="mt-4 divide-y divide-border">
+              {BUSINESS.certifications.map((item) => (
+                <li key={item} className="flex gap-3 py-3 text-sm text-foreground">
+                  <BadgeCheck className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </aside>
       </section>
 

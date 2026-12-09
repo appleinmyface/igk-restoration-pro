@@ -1,6 +1,9 @@
 const MEDIA = "https://assets.cdn.filesafe.space/BMHjQ7CGtQe3MT4DLHuT/media/";
 
-export const HOME_HERO_IMAGE = `${MEDIA}69e6be4e92b8c1ad7119ca16.jpeg`;
+export const ISAAC_PHOTO_URL =
+  "https://vibe.filesafe.space/1796748716171425753/attachments/0652c106-21e3-4c8e-8cf8-43f2ca4a7a81.png";
+
+export const HOME_HERO_IMAGE = ISAAC_PHOTO_URL;
 
 export type ServicePath =
   | "/water-damage-restoration"

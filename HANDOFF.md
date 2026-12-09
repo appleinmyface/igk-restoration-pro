@@ -34,7 +34,7 @@ Preview build only. The live domain has not been replaced.
 ## Missing photos and assets
 
 - **Logo.** Currently uses `69b2f85cbfc81f8274be30b3.png` from the existing site's media library. Confirm it is the correct full-color logo and that its proportions are unchanged (the header uses `h-11 w-auto`).
-- **Isaac's photo.** Not available in the source. The About section and home page use credentials instead of a portrait. Add his real photo when supplied. Do not use a generated photo.
+- **Isaac's photo.** Supplied by owner. High-resolution photo of Isaac Khallouf on site in Tyvek gear with moisture meter and IGK emblem is featured prominently in the Hero and About page.
 - **Service photos.** Six existing site photos are used. Their alt text is generic, so confirm each one shows a relevant scene. Replace with IGK project photos when available.
 
 ## Unverified or needs confirmation

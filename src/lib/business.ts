@@ -3,6 +3,9 @@
 
 export const SITE_URL = "https://igkrestoration.com";
 
+export const ISAAC_PHOTO_URL =
+  "https://vibe.filesafe.space/1796748716171425753/attachments/0652c106-21e3-4c8e-8cf8-43f2ca4a7a81.png";
+
 export const LOGO_URL =
   "https://assets.cdn.filesafe.space/BMHjQ7CGtQe3MT4DLHuT/media/69b2f85cbfc81f8274be30b3.png";
 

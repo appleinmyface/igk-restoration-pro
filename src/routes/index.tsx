@@ -188,11 +188,11 @@ function HomePage() {
             <div className="photo-frame relative aspect-[5/4] sm:aspect-[6/5] lg:aspect-[5/6]">
               <img
                 src={HOME_HERO_IMAGE}
-                alt="Water-affected residential interior"
+                alt="Isaac Khallouf, owner of IGK Restoration Services, on site in Huntingdon, Pennsylvania"
                 width={1200}
                 height={1200}
                 fetchPriority="high"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-[center_18%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 via-transparent to-transparent" />
               <div className="absolute bottom-7 left-7 right-7">

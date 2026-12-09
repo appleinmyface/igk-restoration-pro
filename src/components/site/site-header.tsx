@@ -29,8 +29,8 @@ export function SiteHeader() {
   }, []);
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl">
-      <div className="hidden border-b border-border bg-[#edf6f0] sm:block">
-        <div className="site-container flex items-center justify-between py-2 text-[10px] font-medium tracking-wide text-muted-foreground">
+      <div className="hidden border-b border-[#1b5271] bg-[#123b5d] sm:block">
+        <div className="site-container flex items-center justify-between py-2 text-[10px] font-medium tracking-wide text-[#e0f1fa]">
           <span>
             Huntingdon, PA <span className="mx-2 text-border">/</span> Serving Central Pennsylvania
           </span>

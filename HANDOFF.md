@@ -96,3 +96,11 @@ This replaces the earlier custom estimate form and supersedes its submission/val
 - The vendor form_embed.js script loads once on the client; all supplied data attributes are retained. Initial iframe height is 889px; the vendor script may resize it. A direct form link is available if the embed cannot load.
 - The public form no longer calls the custom LeadConnector tracking endpoint or emits the custom form_submit_success event. Legacy helper modules remain unused by the public form. Phone-click tracking is unchanged.
 - Check native form submission, confirmation behavior, CRM contact creation, workflow notifications, consent settings, and iframe resizing across client-side navigation in the GHL preview before launch. No live test lead was sent.
+
+## Color and contrast refresh — December 9, 2026
+
+- Homepage hero now uses deep blue/teal with white and cyan text; a warm orange primary action is shared across call/estimate buttons.
+- Review section uses a saturated blue/teal background with white cards. Service and problem cards use blue, green, and restrained orange accents; owner credentials and process steps have stronger visual markers.
+- Header utility bar is navy; shared service hero, FAQ, and CTA backgrounds have richer brand color. Form and reading surfaces remain white.
+- Native GHL iframe, script, consent attributes, form ID, and submission behavior remain unchanged. Cross-origin form internals are styled in GHL rather than by this site's CSS.
+- TypeScript, build, lint (six existing warnings), and route/native-form checks pass. Final rendered desktop/mobile review remains pending.

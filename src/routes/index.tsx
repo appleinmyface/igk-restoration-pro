@@ -131,10 +131,10 @@ const problemSolutions = [
 function HomePage() {
   return (
     <>
-      <section className="friendly-hero overflow-hidden">
+      <section className="hero-contrast overflow-hidden">
         <div className="site-container grid gap-10 py-10 md:py-14 lg:min-h-[640px] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
           <div className="py-3 lg:py-10">
-            <p className="eyebrow flex items-center gap-2">
+            <p className="hero-kicker eyebrow flex items-center gap-2">
               <span className="h-px w-7 bg-accent" /> Huntingdon, PA · Central Pennsylvania
             </p>
             <h1 className="mt-6 max-w-xl text-[clamp(2.6rem,4.6vw,4.5rem)] font-semibold leading-[1.06] tracking-[-0.055em] text-primary">
@@ -145,11 +145,11 @@ function HomePage() {
                 in Huntingdon, PA.
               </span>
             </h1>
-            <p className="mt-6 max-w-md text-base leading-[1.8] text-muted-foreground">
+            <p className="hero-copy mt-6 max-w-md text-base leading-[1.8] text-muted-foreground">
               When damage happens, you need a clear next step. Get local help with water removal,
               structural drying, and mold remediation for your home or business.
             </p>
-            <ul className="mt-6 grid gap-2 text-sm font-medium text-primary">
+            <ul className="hero-benefits mt-6 grid gap-2 text-sm font-medium text-primary">
               {[
                 "24/7 emergency help by phone",
                 "An experienced, IICRC-certified owner",
@@ -170,11 +170,11 @@ function HomePage() {
             <Link
               to="/"
               hash="reviews"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
+              className="hero-review-link mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
             >
               <Star size={15} aria-hidden="true" /> Read customer experiences
             </Link>
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
+            <div className="hero-meta mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
               <span className="inline-flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-[#73a533]" />
                 Request an estimate. Decide after discussing the work.
@@ -223,10 +223,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section
-        aria-label="Why property owners choose IGK"
-        className="border-b border-border bg-white"
-      >
+      <section aria-label="Why property owners choose IGK" className="trust-band">
         <ul className="site-container grid grid-cols-2 gap-5 py-7 lg:grid-cols-4">
           {trustItems.map((item) => (
             <li
@@ -263,7 +260,7 @@ function HomePage() {
             return (
               <article
                 key={service.slug}
-                className="group overflow-hidden rounded-2xl border border-border bg-white transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/5"
+                className="service-feature group overflow-hidden rounded-2xl border border-border transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/5"
               >
                 <Link
                   to={service.path}
@@ -304,11 +301,7 @@ function HomePage() {
           })}
         </div>
       </section>
-      <section
-        id="reviews"
-        className="calm-section border-y border-border scroll-mt-28"
-        aria-labelledby="reviews-heading"
-      >
+      <section id="reviews" className="review-band scroll-mt-28" aria-labelledby="reviews-heading">
         <div className="site-container section-space">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
@@ -332,7 +325,7 @@ function HomePage() {
             {customerReviews.map((review) => (
               <figure
                 key={review.name}
-                className="flex flex-col rounded-2xl border border-border bg-white p-6 sm:p-8"
+                className="review-card flex flex-col rounded-2xl border border-border bg-white p-6 sm:p-8"
               >
                 <div className="flex gap-1 text-[#9a6b13]" aria-label="5 out of 5 stars">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -352,7 +345,7 @@ function HomePage() {
               </figure>
             ))}
           </div>
-          <p className="mt-5 text-xs text-muted-foreground">
+          <p className="review-note mt-5 text-xs text-muted-foreground">
             Excerpts from customer reviews displayed on IGK’s existing website. Individual
             experiences vary.
           </p>
@@ -374,7 +367,7 @@ function HomePage() {
           {problemSolutions.map((item, index) => (
             <article
               key={item.problem}
-              className="rounded-2xl border border-border bg-secondary/30 p-6 sm:p-8"
+              className="problem-card rounded-2xl border border-border p-6 sm:p-8"
             >
               <span className="text-xs font-semibold tracking-widest text-accent">
                 0{index + 1}
@@ -411,7 +404,10 @@ function HomePage() {
             </Link>
             <div className="brand-line mt-8" />
           </div>
-          <aside className="surface-panel p-7 sm:p-9" aria-label="Professional credentials">
+          <aside
+            className="credential-card surface-panel p-7 sm:p-9"
+            aria-label="Professional credentials"
+          >
             <span className="mb-5 inline-flex size-12 items-center justify-center rounded-xl bg-secondary text-primary">
               <BadgeCheck size={26} strokeWidth={1.5} />
             </span>
@@ -455,7 +451,7 @@ function HomePage() {
             return (
               <article
                 key={service.slug}
-                className="group overflow-hidden rounded-2xl border border-border bg-white"
+                className="showcase-card group overflow-hidden rounded-2xl border border-border bg-white"
               >
                 <Link to={service.path} className="block h-full">
                   <img
@@ -518,7 +514,7 @@ function HomePage() {
           <ol className="divide-y divide-border">
             {processSteps.map((step, index) => (
               <li key={step.title} className="flex gap-5 py-7 first:pt-0">
-                <span className="pt-1 font-display text-xl font-medium text-accent/65">
+                <span className="process-step-number font-display text-base font-semibold">
                   0{index + 1}
                 </span>
                 <div>
@@ -533,7 +529,7 @@ function HomePage() {
         </div>
       </section>
       <section
-        className="site-container section-space grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20"
+        className="area-section site-container section-space grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20"
         aria-labelledby="areas-heading"
       >
         <div>

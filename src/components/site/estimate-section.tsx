@@ -58,7 +58,7 @@ export function EstimateSection({ service }: { service?: string }) {
           <p className="mb-6 mt-2 text-sm leading-relaxed text-muted-foreground">
             This starts a conversation with IGK. An appointment is confirmed separately.
           </p>
-          <EstimateForm {...(service ? { defaultService: service } : {})} />
+          <EstimateForm />
         </div>
       </div>
     </section>

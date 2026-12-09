@@ -87,3 +87,12 @@ Preview build only. The live domain has not been replaced.
 - Portfolio blocks are adapted as service imagery, not presented as verified IGK case studies or before/after results. Replace them with documented project stories when supplied.
 - No invented ratings, response guarantees, or owner portraits. No backend changes. The homepage form remains accessible through hero/mobile anchors and now follows the proof and FAQ sections.
 - Build, TypeScript, lint (six existing warnings), and SSR routes pass. Desktop/mobile visual review in GHL remains pending.
+
+## Native GHL form — current submission integration
+
+This replaces the earlier custom estimate form and supersedes its submission/validation/tracking notes above. Every estimate location (home, water/mold landing pages, Contact, and all town pages) now embeds the exact owner-supplied Website Form, ID Qz2uo54Os6ieFxPWa930, from https://link.marketingpioneers.com/widget/form/Qz2uo54Os6ieFxPWa930.
+
+- Native GHL controls fields, consent, validation, confirmation/redirects, and connected workflows. Change these in GHL's form settings. No custom field/service prefilling is assumed.
+- The vendor form_embed.js script loads once on the client; all supplied data attributes are retained. Initial iframe height is 889px; the vendor script may resize it. A direct form link is available if the embed cannot load.
+- The public form no longer calls the custom LeadConnector tracking endpoint or emits the custom form_submit_success event. Legacy helper modules remain unused by the public form. Phone-click tracking is unchanged.
+- Check native form submission, confirmation behavior, CRM contact creation, workflow notifications, consent settings, and iframe resizing across client-side navigation in the GHL preview before launch. No live test lead was sent.

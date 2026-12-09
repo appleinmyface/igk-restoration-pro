@@ -59,3 +59,24 @@ test("legacy links redirect permanently and unknown towns stay 404", async () =>
   const response = await server.fetch(new Request("https://igkrestoration.com/not-a-real-town"));
   assert.equal(response.status, 404);
 });
+
+test("estimate pages use the supplied native GHL form", async () => {
+  for (const path of [
+    "/",
+    "/contact",
+    "/water-damage-restoration",
+    "/mold-remediation",
+    "/huntingdon",
+  ]) {
+    const response = await server.fetch(new Request(`https://igkrestoration.com${path}`));
+    const html = await response.text();
+    assert.equal((html.match(/ id="inline-Qz2uo54Os6ieFxPWa930"/g) ?? []).length, 1, path);
+    assert.match(
+      html,
+      /src="https:\/\/link.marketingpioneers.com\/widget\/form\/Qz2uo54Os6ieFxPWa930"/,
+      path,
+    );
+    assert.match(html, /data-cookie-consent="true"/, path);
+    assert.doesNotMatch(html, /<form[ >]/, path);
+  }
+});

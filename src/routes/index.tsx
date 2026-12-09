@@ -1,15 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  BadgeCheck,
-  Building2,
-  ClipboardCheck,
-  MapPin,
-  Check,
-  Star,
-  Quote,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowUpRight, BadgeCheck, ClipboardCheck, MapPin, Check, Star } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
 import { BUSINESS } from "@/lib/business";
@@ -34,13 +24,6 @@ export const Route = createFileRoute("/")({
     }),
   component: HomePage,
 });
-
-const trustItems = [
-  { icon: MapPin, label: "Locally Owned" },
-  { icon: BadgeCheck, label: "IICRC-Certified Owner" },
-  { icon: ClipboardCheck, label: "Free Estimates" },
-  { icon: Building2, label: "Residential & Commercial" },
-];
 
 const priorityServices = [getService("water-damage-restoration"), getService("mold-remediation")];
 const secondaryServices = SERVICES.filter(
@@ -89,500 +72,335 @@ const homeFaqs = [
   },
 ];
 
-// Review excerpts checked against the widget embedded on igkrestoration.com, December 9, 2026.
-// No aggregate rating/count: the widget total has not been reconciled with the current listing.
+// Customer story source checked December 9, 2026; outcomes are attributed to the reviewer.
 const REVIEW_SOURCE =
   "https://backend.leadconnectorhq.com/appengine/reviews/get_widget/BMHjQ7CGtQe3MT4DLHuT";
-const customerReviews = [
-  {
-    name: "Sharon Benson",
-    context: "Basement cleanup",
-    quote: "explained everything that needed to be done",
-  },
-  {
-    name: "Kathryn Blake",
-    context: "Water cleanup",
-    quote: "They were very professional, communicating promptly",
-  },
-  {
-    name: "Sandy Newfield",
-    context: "Mold remediation",
-    quote: "explained the entire mold remediation process to me.",
-  },
-];
-const problemSolutions = [
-  {
-    problem: "Water is spreading.",
-    solution:
-      "From burst pipes to flooded basements, we assess affected areas, remove water, and plan structural drying. Call for urgent help.",
-  },
-  {
-    problem: "You’ve noticed mold.",
-    solution:
-      "We discuss the affected areas and the moisture behind the problem, then explain the recommended containment and remediation work.",
-  },
-  {
-    problem: "You’re unsure what comes next.",
-    solution:
-      "Start with a conversation and a free estimate. Understand the recommended work before deciding how to proceed.",
-  },
-];
 
 function HomePage() {
   return (
     <>
-      <section className="hero-contrast overflow-hidden">
-        <div className="site-container grid gap-10 py-10 md:py-14 lg:min-h-[640px] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
-          <div className="py-3 lg:py-10">
-            <p className="hero-kicker eyebrow flex items-center gap-2">
-              <span className="h-px w-7 bg-accent" /> Huntingdon, PA · Central Pennsylvania
-            </p>
-            <h1 className="mt-6 max-w-xl text-[clamp(2.6rem,4.6vw,4.5rem)] font-semibold leading-[1.06] tracking-[-0.055em] text-primary">
+      <section className="signature-hero" aria-labelledby="home-heading">
+        <div className="site-container signature-hero-grid">
+          <div className="signature-intro">
+            <p className="eyebrow !text-sky-200">Locally owned in Huntingdon, Pennsylvania</p>
+            <h1 id="home-heading">
               Water Damage &amp;
               <br />
-              <span className="text-accent">Mold Restoration</span>
-              <span className="mt-3 block text-[0.6em] leading-tight tracking-tight">
-                in Huntingdon, PA.
-              </span>
+              <span>Mold Restoration.</span>
+              <small className="signature-local">in Huntingdon, PA.</small>
             </h1>
-            <p className="hero-copy mt-6 max-w-md text-base leading-[1.8] text-muted-foreground">
-              When damage happens, you need a clear next step. Get local help with water removal,
-              structural drying, and mold remediation for your home or business.
+            <p className="signature-deck">
+              Your home needs help.
+              <br />
+              Start with someone local.
             </p>
-            <ul className="hero-benefits mt-6 grid gap-2 text-sm font-medium text-primary">
-              {[
-                "24/7 emergency help by phone",
-                "An experienced, IICRC-certified owner",
-                "Free estimates before you decide",
-              ].map((reason) => (
-                <li key={reason} className="flex items-center gap-2.5">
-                  <Check size={16} className="shrink-0 text-accent" aria-hidden="true" />
-                  {reason}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <p className="signature-copy">
+              Talk with Isaac and IGK about water damage, mold, and the work your property needs.
+              Serving homes and businesses across Central Pennsylvania.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <CallButton source="home_hero" />
               <Link to="/" hash="estimate" className={`${btnBase} ${btnOutline}`}>
                 Request a free estimate <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
+            <p className="mt-4 text-xs leading-relaxed text-sky-100">
+              24/7 emergency help by phone. Free estimates before you decide.
+            </p>
             <Link
               to="/"
               hash="reviews"
-              className="hero-review-link mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-sky-200 underline underline-offset-4"
             >
-              <Star size={15} aria-hidden="true" /> Read customer experiences
+              <Star size={15} aria-hidden="true" /> Read about a customer’s experience
             </Link>
-            <div className="hero-meta mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
-              <span className="inline-flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-[#73a533]" />
-                Request an estimate. Decide after discussing the work.
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Check size={14} className="text-accent" /> Free estimates
-              </span>
-            </div>
           </div>
-          <div className="relative pb-7 lg:pb-10">
-            <div className="photo-frame relative aspect-[5/4] sm:aspect-[6/5] lg:aspect-[5/6]">
-              <img
-                src={HOME_HERO_IMAGE}
-                alt="Isaac Khallouf, owner of IGK Restoration Services, on site in Huntingdon, Pennsylvania"
-                width={1200}
-                height={1200}
-                fetchPriority="high"
-                className="h-full w-full object-cover object-[center_18%]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 via-transparent to-transparent" />
-              <div className="absolute bottom-7 left-7 right-7">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75">
-                  IGK Restoration Services
-                </p>
-                <p className="mt-2 max-w-xs font-display text-2xl font-medium leading-tight tracking-tight text-white">
-                  Restoring the places
-                  <br />
-                  that matter to you.
-                </p>
-              </div>
-            </div>
-            <div className="absolute -bottom-0 left-4 right-4 flex items-center gap-4 rounded-xl border border-border bg-white px-5 py-5 shadow-[0_16px_40px_-20px_#15335d55] sm:left-7 sm:right-7">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                <BadgeCheck size={25} />
-              </span>
+          <figure className="signature-portrait">
+            <img
+              src={HOME_HERO_IMAGE}
+              alt="Isaac Khallouf, owner of IGK Restoration Services"
+              width={900}
+              height={1100}
+              fetchPriority="high"
+              className="signature-portrait-image"
+            />
+            <figcaption>
               <div>
-                <p className="text-sm font-semibold text-primary">
-                  Locally owned. Personally accountable.
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Led by Isaac Khallouf, an IICRC-certified restoration professional.
-                </p>
+                <span className="signature-name">Isaac Khallouf</span>
+                <span className="signature-role">Owner · IGK Restoration Services</span>
               </div>
-            </div>
-          </div>
+              <BadgeCheck size={30} aria-hidden="true" />
+            </figcaption>
+          </figure>
         </div>
-      </section>
-
-      <section aria-label="Why property owners choose IGK" className="trust-band">
-        <ul className="site-container grid grid-cols-2 gap-5 py-7 lg:grid-cols-4">
-          {trustItems.map((item) => (
-            <li
-              key={item.label}
-              className="trust-item flex items-center gap-3 text-xs font-medium text-primary sm:text-sm"
-            >
-              <span className="trust-icon shrink-0">
-                <item.icon size={19} strokeWidth={1.6} aria-hidden="true" />
-              </span>
-              {item.label}
+        <div className="signature-assurances">
+          <ul className="site-container grid gap-3 py-5 sm:grid-cols-3">
+            <li>
+              <MapPin size={18} aria-hidden="true" />
+              Huntingdon based. Central PA focused.
             </li>
-          ))}
-        </ul>
+            <li>
+              <BadgeCheck size={18} aria-hidden="true" />
+              IICRC-certified owner
+            </li>
+            <li>
+              <ClipboardCheck size={18} aria-hidden="true" />
+              Free estimates. An informed decision.
+            </li>
+          </ul>
+        </div>
       </section>
 
-      <section className="site-container section-space" aria-labelledby="priority-heading">
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <p className="eyebrow">Restoration for the problems you’re facing</p>
-            <h2 id="priority-heading" className="section-heading mt-4 max-w-xl">
-              Water where it shouldn’t be.
-              <br />
-              Mold you need help with.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-            From an unexpected leak to a lingering mold problem, we help you understand the damage
-            and the next steps.
-          </p>
+      <section className="site-container editorial-space" aria-labelledby="services-heading">
+        <div className="editorial-heading">
+          <p className="eyebrow">01 / What’s happening at your property?</p>
+          <h2 id="services-heading" className="section-heading">
+            The right help starts
+            <br />
+            with the actual problem.
+          </h2>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {priorityServices.map((service, index) => {
-            const Icon = ICONS[service.icon];
-            return (
-              <article
-                key={service.slug}
-                className="service-feature group overflow-hidden rounded-2xl border border-border transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/5"
+        <div className="service-editorials">
+          {priorityServices.map((service, index) => (
+            <article
+              key={service.slug}
+              className={`service-editorial ${index === 1 ? "service-editorial-mold" : ""}`}
+            >
+              <Link
+                to={service.path}
+                aria-label={`Explore ${service.name}`}
+                className="service-editorial-photo"
               >
-                <Link
-                  to={service.path}
-                  aria-label={`Explore ${service.name}`}
-                  className="block overflow-hidden"
-                >
-                  <img
-                    src={service.heroImage}
-                    alt={service.heroAlt}
-                    loading="lazy"
-                    width={1200}
-                    height={700}
-                    className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]"
-                  />
+                <img
+                  src={service.heroImage}
+                  alt={service.heroAlt}
+                  width={1000}
+                  height={750}
+                  loading="lazy"
+                />
+              </Link>
+              <div className="service-editorial-copy">
+                <span className="service-index">
+                  {index === 0 ? "Water / Extraction / Drying" : "Mold / Containment / Cleanup"}
+                </span>
+                <h3>
+                  {index === 0
+                    ? "Water is spreading. Let’s talk now."
+                    : "Noticed mold? Understand the next step."}
+                </h3>
+                <p>
+                  {index === 0
+                    ? "A burst pipe, a leaking appliance, or a flooded basement. IGK assesses the affected areas, removes standing water, and plans structural drying."
+                    : "Visible growth, damp materials, or a problem that keeps returning. We discuss the affected areas and explain the recommended remediation work."}
+                </p>
+                <Link to={service.path} className="link-arrow mt-6">
+                  {service.name} <ArrowUpRight size={17} aria-hidden="true" />
                 </Link>
-                <div className="p-6 sm:p-8">
-                  <div className="mb-5 flex items-center justify-between">
-                    <span
-                      className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider ${index === 0 ? "bg-sky-50 text-accent" : "bg-[#f1f6e9] text-[#42651d]"}`}
-                    >
-                      <Icon size={13} />
-                      {index === 0 ? "Water & moisture" : "Mold & containment"}
-                    </span>
-                    <span className="text-xs text-muted-foreground">0{index + 1}</span>
-                  </div>
-                  <h3 className="text-2xl font-semibold text-primary sm:text-3xl">
-                    {service.name}
-                  </h3>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                    {service.cardSummary}
-                  </p>
-                  <Link to={service.path} className="link-arrow mt-7">
-                    Explore service <ArrowUpRight size={17} />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+                {index === 0 && (
+                  <CallButton
+                    source="home_water_feature"
+                    variant="text"
+                    label="Need urgent help? Call IGK"
+                    className="mt-5 text-sm text-accent"
+                  />
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
-      <section id="reviews" className="review-band scroll-mt-28" aria-labelledby="reviews-heading">
-        <div className="site-container section-space">
-          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow">In our customers’ words</p>
-              <h2 id="reviews-heading" className="section-heading mt-4">
-                Clear communication.
-                <br />
-                Care that people notice.
-              </h2>
+
+      <section id="reviews" className="customer-story scroll-mt-28" aria-labelledby="story-heading">
+        <div className="site-container editorial-space grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+          <div>
+            <p className="eyebrow !text-sky-200">02 / A customer’s experience</p>
+            <h2 id="story-heading" className="section-heading !text-white mt-4">
+              An old basement.
+              <br />A sewage backup.
+              <br />
+              Help that followed through.
+            </h2>
+            <p className="mt-5 text-sm leading-relaxed text-sky-100">
+              Sharon Benson described hiring IGK to clean and disinfect a damp stone basement after
+              a sewage backup.
+            </p>
+            <p className="mt-5 text-xs text-sky-200">
+              Customer-reported experience · Basement cleanup
+            </p>
+          </div>
+          <div className="story-detail">
+            <div className="flex gap-1 text-[#ffbd70]" aria-label="5 out of 5 stars">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <Star key={star} size={18} fill="currentColor" aria-hidden="true" />
+              ))}
             </div>
+            <blockquote className="story-quote">
+              “He showed up when he said he would, explained everything that needed to be done”
+            </blockquote>
+            <p className="mt-5 text-sm font-semibold text-white">
+              Sharon Benson <span className="font-normal text-sky-200">/ Review excerpt</span>
+            </p>
+            <dl className="story-outcomes">
+              <div>
+                <dt>The situation</dt>
+                <dd>A sewage backup and mold in an older basement.</dd>
+              </div>
+              <div>
+                <dt>Her experience</dt>
+                <dd>
+                  She reported that the work matched Isaac’s explanation and left the basement
+                  cleaner and disinfected.
+                </dd>
+              </div>
+            </dl>
             <a
               href={REVIEW_SOURCE}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-arrow"
+              className="mt-6 inline-flex items-center gap-2 text-xs text-sky-200 underline underline-offset-4"
             >
-              Read customer reviews <ArrowUpRight size={17} aria-hidden="true" />
+              Read the original customer reviews <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           </div>
-          <div className="mt-9 grid gap-5 md:grid-cols-3">
-            {customerReviews.map((review) => (
-              <figure
-                key={review.name}
-                className="review-card flex flex-col rounded-2xl border border-border bg-white p-6 sm:p-8"
-              >
-                <div className="flex gap-1 text-[#9a6b13]" aria-label="5 out of 5 stars">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} size={16} fill="currentColor" aria-hidden="true" />
-                  ))}
-                </div>
-                <Quote size={26} className="mt-6 text-accent/30" aria-hidden="true" />
-                <blockquote className="my-4 flex-1 text-lg font-medium leading-relaxed text-primary">
-                  “{review.quote}”
-                </blockquote>
-                <figcaption className="border-t border-border pt-4">
-                  <span className="block text-sm font-semibold text-primary">{review.name}</span>
-                  <span className="mt-1 block text-xs text-muted-foreground">
-                    {review.context} · Review excerpt
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="review-note mt-5 text-xs text-muted-foreground">
-            Excerpts from customer reviews displayed on IGK’s existing website. Individual
-            experiences vary.
-          </p>
         </div>
       </section>
-      <section className="site-container section-space" aria-labelledby="problems-heading">
-        <div className="max-w-2xl">
-          <p className="eyebrow">From a stressful problem to a practical plan</p>
-          <h2 id="problems-heading" className="section-heading mt-4">
-            You don’t have to figure
-            <br />
-            the damage out alone.
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-            Tell us what you’ve noticed. We’ll explain the appropriate next steps for your property.
-          </p>
-        </div>
-        <div className="mt-9 grid gap-5 md:grid-cols-3">
-          {problemSolutions.map((item, index) => (
-            <article
-              key={item.problem}
-              className="problem-card rounded-2xl border border-border p-6 sm:p-8"
-            >
-              <span className="text-xs font-semibold tracking-widest text-accent">
-                0{index + 1}
-              </span>
-              <h3 className="mt-4 text-xl font-semibold text-primary">{item.problem}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.solution}</p>
-            </article>
-          ))}
-        </div>
-        <Link to="/" hash="estimate" className="link-arrow mt-7">
-          Talk through your situation <ArrowUpRight size={17} aria-hidden="true" />
-        </Link>
-      </section>
-      <section className="warm-section" aria-labelledby="about-heading">
-        <div className="site-container section-space grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
-          <div>
-            <p className="eyebrow">Meet your local restoration professional</p>
-            <h2 id="about-heading" className="section-heading mt-4">
-              Meet Isaac.
-              <br />
-              Your property matters to him.
-            </h2>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
-              When your property is damaged, you deserve clear answers. Owner Isaac Khallouf brings
-              over five years of hands-on restoration experience and a commitment to keeping you
-              informed.
-            </p>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
-              From explaining what we find to discussing the work ahead, we take the time to help
-              you make informed decisions.
-            </p>
-            <Link to="/about" className="link-arrow mt-7">
-              Meet Isaac & IGK <ArrowUpRight size={17} />
-            </Link>
-            <div className="brand-line mt-8" />
-          </div>
-          <aside
-            className="credential-card surface-panel p-7 sm:p-9"
-            aria-label="Professional credentials"
-          >
-            <span className="mb-5 inline-flex size-12 items-center justify-center rounded-xl bg-secondary text-primary">
-              <BadgeCheck size={26} strokeWidth={1.5} />
-            </span>
-            <h3 className="text-xl font-semibold text-primary">
-              Trained for the work.
-              <br />
-              Committed to your property.
-            </h3>
-            <ul className="mt-6 divide-y divide-border">
-              {BUSINESS.certifications.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 py-3 text-xs leading-relaxed text-muted-foreground"
-                >
-                  <Check size={15} className="mt-0.5 shrink-0 text-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        </div>
-      </section>
-      <section className="site-container section-space" aria-labelledby="more-services-heading">
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <p className="eyebrow">Help beyond water and mold</p>
-            <h2 id="more-services-heading" className="section-heading mt-4">
-              More ways to care
-              <br />
-              for your property.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Explore the service that fits your situation, then speak with IGK about the work
-            involved.
-          </p>
-        </div>
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {secondaryServices.map((service) => {
-            const Icon = ICONS[service.icon];
-            return (
-              <article
-                key={service.slug}
-                className="showcase-card group overflow-hidden rounded-2xl border border-border bg-white"
-              >
-                <Link to={service.path} className="block h-full">
-                  <img
-                    src={service.heroImage}
-                    alt={service.heroAlt}
-                    width={600}
-                    height={450}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                  <div className="p-5">
-                    <Icon size={22} className="text-accent" aria-hidden="true" />
-                    <h3 className="mt-3 text-lg font-semibold text-primary">{service.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {service.cardSummary}
-                    </p>
-                    <span className="link-arrow mt-5">
-                      View service <ArrowUpRight size={15} aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+
       <section
-        className="calm-section border-y border-border"
-        aria-label="Local, experienced restoration help"
-      >
-        <div className="site-container flex flex-col gap-6 py-9 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-4">
-            <ShieldCheck size={30} className="shrink-0 text-accent" aria-hidden="true" />
-            <div>
-              <h2 className="text-xl font-semibold text-primary">
-                A local owner. A clear conversation.
-              </h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Ask about your property, the recommended work, and what happens next before making a
-                decision.
-              </p>
-            </div>
-          </div>
-          <CallButton source="home_lower_proof" className="shrink-0" />
-        </div>
-      </section>
-      <section className="site-container section-space" aria-labelledby="process-heading">
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.5fr] lg:gap-20">
-          <div>
-            <p className="eyebrow">From uncertainty to a clear plan</p>
-            <h2 id="process-heading" className="section-heading mt-4">
-              Know what
-              <br />
-              happens next.
-            </h2>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Every property is different. Our first step is understanding yours.
-            </p>
-          </div>
-          <ol className="divide-y divide-border">
-            {processSteps.map((step, index) => (
-              <li key={step.title} className="flex gap-5 py-7 first:pt-0">
-                <span className="process-step-number font-display text-base font-semibold">
-                  0{index + 1}
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-primary">{step.title}</h3>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                    {step.body}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section
-        className="area-section site-container section-space grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20"
-        aria-labelledby="areas-heading"
+        className="site-container editorial-space owner-editorial"
+        aria-labelledby="owner-heading"
       >
         <div>
-          <p className="eyebrow">Rooted in Huntingdon</p>
-          <h2 id="areas-heading" className="section-heading mt-4">
-            Local to you.
+          <p className="eyebrow">03 / The person behind IGK</p>
+          <h2 id="owner-heading" className="section-heading mt-4">
+            A local owner.
             <br />
-            Here for your property.
+            Someone you can
+            <br />
+            <span className="text-accent">actually talk to.</span>
           </h2>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Serving homes and businesses throughout Central Pennsylvania. Call to confirm
-            availability for your property.
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
+            Isaac Khallouf brings over five years of restoration experience to IGK. He explains what
+            he finds, discusses the work involved, and helps you make an informed decision.
           </p>
-          <Link to="/service-areas" className="link-arrow mt-6">
-            Explore our service areas <ArrowUpRight size={17} />
+          <div className="owner-byline">
+            <span className="owner-monogram" aria-hidden="true">
+              IK
+            </span>
+            <div>
+              <p className="font-semibold text-primary">Isaac Khallouf</p>
+              <p className="mt-1 text-xs text-muted-foreground">Owner · Huntingdon, Pennsylvania</p>
+            </div>
+          </div>
+          <Link to="/about" className="link-arrow mt-6">
+            More about Isaac &amp; IGK <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </div>
-        <ul className="grid grid-cols-2 content-start gap-x-5 sm:grid-cols-3">
-          {LOCATIONS.map((area) => (
-            <li key={area.slug}>
-              <Link
-                to="/$area"
-                params={{ area: area.slug }}
-                className="group flex items-center justify-between gap-2 border-b border-border py-4 text-[13px] text-primary"
+        <div className="owner-training">
+          <BadgeCheck size={32} className="text-accent" aria-hidden="true" />
+          <h3 className="mt-5 text-xl font-semibold text-primary">
+            Experience backed by training.
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Isaac’s professional credentials include:
+          </p>
+          <ul className="mt-5 divide-y divide-border">
+            {BUSINESS.certifications.map((item) => (
+              <li
+                key={item}
+                className="flex gap-3 py-3 text-sm leading-relaxed text-muted-foreground"
               >
-                <span>{area.name}</span>
-                <ArrowUpRight
-                  size={13}
-                  className="shrink-0 text-muted-foreground group-hover:text-accent"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="calm-section border-y border-border" aria-labelledby="faq-heading">
-        <div className="site-container section-space grid gap-9 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
-          <div>
-            <p className="eyebrow">A few helpful answers</p>
-            <h2 id="faq-heading" className="section-heading mt-4">
-              Questions?
-              <br />
-              Start here.
-            </h2>
-            <p className="mt-5 text-sm text-muted-foreground">
-              For anything else, we’re a phone call away.
-            </p>
-          </div>
-          <FaqList items={homeFaqs} idPrefix="home" />
+                <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
+
+      <section className="additional-services" aria-labelledby="additional-heading">
+        <div className="site-container grid gap-8 py-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+          <div>
+            <p className="eyebrow">More ways we help</p>
+            <h2 id="additional-heading" className="mt-4 text-2xl font-semibold text-primary">
+              Damage takes different forms.
+              <br />
+              So does the work.
+            </h2>
+          </div>
+          <ul className="grid gap-x-8 sm:grid-cols-2">
+            {secondaryServices.map((service) => {
+              const Icon = ICONS[service.icon];
+              return (
+                <li key={service.slug}>
+                  <Link to={service.path} className="additional-service-link">
+                    <Icon size={20} aria-hidden="true" />
+                    <span>{service.name}</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="site-container editorial-space" aria-labelledby="process-heading">
+        <div className="editorial-heading">
+          <p className="eyebrow">04 / From the first conversation</p>
+          <h2 id="process-heading" className="section-heading">
+            Know what you’re agreeing to.
+          </h2>
+        </div>
+        <ol className="editorial-process">
+          {processSteps.map((step, index) => (
+            <li key={step.title}>
+              <span className="editorial-process-number">0{index + 1}</span>
+              <h3 className="mt-4 text-lg font-semibold text-primary">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="coverage-editorial" aria-labelledby="areas-heading">
+        <div className="site-container grid gap-8 py-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+          <div>
+            <MapPin size={24} className="text-accent" aria-hidden="true" />
+            <h2 id="areas-heading" className="mt-4 text-2xl font-semibold text-primary">
+              Huntingdon is home.
+              <br />
+              Central Pennsylvania is our community.
+            </h2>
+            <Link to="/service-areas" className="link-arrow mt-5">
+              Check service coverage <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className="flex flex-wrap content-start gap-2">
+            {LOCATIONS.map((area) => (
+              <li key={area.slug}>
+                <Link to="/$area" params={{ area: area.slug }} className="coverage-town">
+                  {area.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section
+        className="site-container editorial-space grid gap-9 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20"
+        aria-labelledby="faq-heading"
+      >
+        <div>
+          <p className="eyebrow">Before you reach out</p>
+          <h2 id="faq-heading" className="section-heading mt-4">
+            A few practical answers.
+          </h2>
+        </div>
+        <FaqList items={homeFaqs} idPrefix="home" />
+      </section>
       <EstimateSection />
-      <CtaBand source="home_final" title="Let’s get your property moving forward." />
+      <CtaBand source="home_final" title="Start with a conversation about your property." />
     </>
   );
 }

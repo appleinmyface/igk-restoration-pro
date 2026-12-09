@@ -104,3 +104,11 @@ This replaces the earlier custom estimate form and supersedes its submission/val
 - Header utility bar is navy; shared service hero, FAQ, and CTA backgrounds have richer brand color. Form and reading surfaces remain white.
 - Native GHL iframe, script, consent attributes, form ID, and submission behavior remain unchanged. Cross-origin form internals are styled in GHL rather than by this site's CSS.
 - TypeScript, build, lint (six existing warnings), and route/native-form checks pass. Final rendered desktop/mobile review remains pending.
+
+## Editorial homepage upgrade — December 9, 2026
+
+- Preserved GHL commit 127493a, including the newly supplied Isaac portrait. Homepage now centers the real owner photo with a separate, non-overlapping caption, explicit service heading, and local contact actions.
+- Replaced repeating cards with alternating water/mold editorial features, a customer-reported basement-cleanup story, owner/training columns, compact secondary-service rows, a three-step process, and coverage links. Removed redundant problem/reassurance sections and shortened repeated copy.
+- The customer story paraphrases Sharon Benson's account from the existing review widget, with one short attributed excerpt. It is not presented as an independently documented case study, and no unrelated photograph is labeled as that customer's job. Original review source remains a secondary citation, rather than the main review destination.
+- Native GHL form ID, script, attributes, and workflows remain unchanged. Wrapper spacing is improved. Internal theme and placeholder changes remain pending in GHL: see docs/GHL_FORM_FINISH.md and docs/ghl-form-theme.css. No signed-in form editor is available in the connected browser.
+- Dedicated project photography and before/after evidence still need to be supplied before adding a documented project feature.

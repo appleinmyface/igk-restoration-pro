@@ -14,13 +14,13 @@ export function EstimateSection({ service }: { service?: string }) {
         <div className="lg:pt-4">
           <p className="eyebrow">A clear next step</p>
           <h2 id="estimate-heading" className="section-heading mt-4">
-            Tell us what happened.
+            Request an estimate.
             <br />
-            We’ll talk through the next step.
+            Talk with IGK.
           </h2>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
             Request a free estimate for {service ? service.toLowerCase() : "your home or business"}.
-            Share your location and what you’ve noticed so we can discuss the help you need.
+            Tell us what you’ve noticed and where you need help.
           </p>
           <ul className="mt-7 space-y-4 text-sm text-primary">
             <li className="flex gap-3">
@@ -53,9 +53,9 @@ export function EstimateSection({ service }: { service?: string }) {
             available 24/7.
           </p>
         </div>
-        <div className="surface-panel friendly-panel p-6 sm:p-8">
-          <h3 className="text-2xl font-semibold text-primary">Request a free estimate</h3>
-          <p className="mb-6 mt-2 text-sm leading-relaxed text-muted-foreground">
+        <div className="native-form-panel surface-panel friendly-panel p-3 sm:p-6">
+          <h3 className="px-3 text-2xl font-semibold text-primary">Request a free estimate</h3>
+          <p className="mb-2 mt-2 px-3 text-sm leading-relaxed text-muted-foreground">
             This starts a conversation with IGK. An appointment is confirmed separately.
           </p>
           <EstimateForm />

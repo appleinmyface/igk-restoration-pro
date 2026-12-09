@@ -1,5 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, BadgeCheck, Building2, ClipboardCheck, MapPin, Check } from "lucide-react";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Building2,
+  ClipboardCheck,
+  MapPin,
+  Check,
+  Star,
+  Quote,
+  ShieldCheck,
+} from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
 import { BUSINESS } from "@/lib/business";
@@ -79,6 +89,45 @@ const homeFaqs = [
   },
 ];
 
+// Review excerpts checked against the widget embedded on igkrestoration.com, December 9, 2026.
+// No aggregate rating/count: the widget total has not been reconciled with the current listing.
+const REVIEW_SOURCE =
+  "https://backend.leadconnectorhq.com/appengine/reviews/get_widget/BMHjQ7CGtQe3MT4DLHuT";
+const customerReviews = [
+  {
+    name: "Sharon Benson",
+    context: "Basement cleanup",
+    quote: "explained everything that needed to be done",
+  },
+  {
+    name: "Kathryn Blake",
+    context: "Water cleanup",
+    quote: "They were very professional, communicating promptly",
+  },
+  {
+    name: "Sandy Newfield",
+    context: "Mold remediation",
+    quote: "explained the entire mold remediation process to me.",
+  },
+];
+const problemSolutions = [
+  {
+    problem: "Water is spreading.",
+    solution:
+      "From burst pipes to flooded basements, we assess affected areas, remove water, and plan structural drying. Call for urgent help.",
+  },
+  {
+    problem: "You’ve noticed mold.",
+    solution:
+      "We discuss the affected areas and the moisture behind the problem, then explain the recommended containment and remediation work.",
+  },
+  {
+    problem: "You’re unsure what comes next.",
+    solution:
+      "Start with a conversation and a free estimate. Understand the recommended work before deciding how to proceed.",
+  },
+];
+
 function HomePage() {
   return (
     <>
@@ -100,16 +149,35 @@ function HomePage() {
               When damage happens, you need a clear next step. Get local help with water removal,
               structural drying, and mold remediation for your home or business.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <ul className="mt-6 grid gap-2 text-sm font-medium text-primary">
+              {[
+                "24/7 emergency help by phone",
+                "An experienced, IICRC-certified owner",
+                "Free estimates before you decide",
+              ].map((reason) => (
+                <li key={reason} className="flex items-center gap-2.5">
+                  <Check size={16} className="shrink-0 text-accent" aria-hidden="true" />
+                  {reason}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <CallButton source="home_hero" />
               <Link to="/" hash="estimate" className={`${btnBase} ${btnOutline}`}>
                 Request a free estimate <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
-            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
+            <Link
+              to="/"
+              hash="reviews"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
+            >
+              <Star size={15} aria-hidden="true" /> Read customer experiences
+            </Link>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
               <span className="inline-flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-[#73a533]" />
-                24/7 emergency services
+                Request an estimate. Decide after discussing the work.
               </span>
               <span className="inline-flex items-center gap-2">
                 <Check size={14} className="text-accent" /> Free estimates
@@ -174,16 +242,14 @@ function HomePage() {
         </ul>
       </section>
 
-      <EstimateSection />
-
       <section className="site-container section-space" aria-labelledby="priority-heading">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">Focused on what your property needs</p>
+            <p className="eyebrow">Restoration for the problems you’re facing</p>
             <h2 id="priority-heading" className="section-heading mt-4 max-w-xl">
-              The right help.
+              Water where it shouldn’t be.
               <br />
-              At a difficult time.
+              Mold you need help with.
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -237,38 +303,99 @@ function HomePage() {
             );
           })}
         </div>
-        <div className="mt-8 border-t border-border pt-8">
-          <p className="eyebrow mb-5">Complete property restoration</p>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {secondaryServices.map((service) => {
-              const Icon = ICONS[service.icon];
-              return (
-                <li key={service.slug} className="service-tile rounded-xl">
-                  <Link
-                    to={service.path}
-                    className="group flex h-full items-center gap-3 rounded-xl p-4 text-sm font-medium text-primary transition-colors hover:bg-white/30"
-                  >
-                    <Icon size={20} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
-                    <span className="flex-1">{service.name}</span>
-                    <ArrowUpRight
-                      size={15}
-                      className="text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+      </section>
+      <section
+        id="reviews"
+        className="calm-section border-y border-border scroll-mt-28"
+        aria-labelledby="reviews-heading"
+      >
+        <div className="site-container section-space">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow">In our customers’ words</p>
+              <h2 id="reviews-heading" className="section-heading mt-4">
+                Clear communication.
+                <br />
+                Care that people notice.
+              </h2>
+            </div>
+            <a
+              href={REVIEW_SOURCE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-arrow"
+            >
+              Read customer reviews <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="mt-9 grid gap-5 md:grid-cols-3">
+            {customerReviews.map((review) => (
+              <figure
+                key={review.name}
+                className="flex flex-col rounded-2xl border border-border bg-white p-6 sm:p-8"
+              >
+                <div className="flex gap-1 text-[#9a6b13]" aria-label="5 out of 5 stars">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star key={star} size={16} fill="currentColor" aria-hidden="true" />
+                  ))}
+                </div>
+                <Quote size={26} className="mt-6 text-accent/30" aria-hidden="true" />
+                <blockquote className="my-4 flex-1 text-lg font-medium leading-relaxed text-primary">
+                  “{review.quote}”
+                </blockquote>
+                <figcaption className="border-t border-border pt-4">
+                  <span className="block text-sm font-semibold text-primary">{review.name}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {review.context} · Review excerpt
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-muted-foreground">
+            Excerpts from customer reviews displayed on IGK’s existing website. Individual
+            experiences vary.
+          </p>
         </div>
       </section>
-
+      <section className="site-container section-space" aria-labelledby="problems-heading">
+        <div className="max-w-2xl">
+          <p className="eyebrow">From a stressful problem to a practical plan</p>
+          <h2 id="problems-heading" className="section-heading mt-4">
+            You don’t have to figure
+            <br />
+            the damage out alone.
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+            Tell us what you’ve noticed. We’ll explain the appropriate next steps for your property.
+          </p>
+        </div>
+        <div className="mt-9 grid gap-5 md:grid-cols-3">
+          {problemSolutions.map((item, index) => (
+            <article
+              key={item.problem}
+              className="rounded-2xl border border-border bg-secondary/30 p-6 sm:p-8"
+            >
+              <span className="text-xs font-semibold tracking-widest text-accent">
+                0{index + 1}
+              </span>
+              <h3 className="mt-4 text-xl font-semibold text-primary">{item.problem}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.solution}</p>
+            </article>
+          ))}
+        </div>
+        <Link to="/" hash="estimate" className="link-arrow mt-7">
+          Talk through your situation <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
+      </section>
       <section className="warm-section" aria-labelledby="about-heading">
         <div className="site-container section-space grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
           <div>
-            <p className="eyebrow">Experience you can speak to</p>
+            <p className="eyebrow">Meet your local restoration professional</p>
             <h2 id="about-heading" className="section-heading mt-4">
-              Professional restoration.
-              <br />A personal approach.
+              Meet Isaac.
+              <br />
+              Your property matters to him.
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
               When your property is damaged, you deserve clear answers. Owner Isaac Khallouf brings
@@ -307,7 +434,74 @@ function HomePage() {
           </aside>
         </div>
       </section>
-
+      <section className="site-container section-space" aria-labelledby="more-services-heading">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow">Help beyond water and mold</p>
+            <h2 id="more-services-heading" className="section-heading mt-4">
+              More ways to care
+              <br />
+              for your property.
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+            Explore the service that fits your situation, then speak with IGK about the work
+            involved.
+          </p>
+        </div>
+        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {secondaryServices.map((service) => {
+            const Icon = ICONS[service.icon];
+            return (
+              <article
+                key={service.slug}
+                className="group overflow-hidden rounded-2xl border border-border bg-white"
+              >
+                <Link to={service.path} className="block h-full">
+                  <img
+                    src={service.heroImage}
+                    alt={service.heroAlt}
+                    width={600}
+                    height={450}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <div className="p-5">
+                    <Icon size={22} className="text-accent" aria-hidden="true" />
+                    <h3 className="mt-3 text-lg font-semibold text-primary">{service.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {service.cardSummary}
+                    </p>
+                    <span className="link-arrow mt-5">
+                      View service <ArrowUpRight size={15} aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+      <section
+        className="calm-section border-y border-border"
+        aria-label="Local, experienced restoration help"
+      >
+        <div className="site-container flex flex-col gap-6 py-9 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-4">
+            <ShieldCheck size={30} className="shrink-0 text-accent" aria-hidden="true" />
+            <div>
+              <h2 className="text-xl font-semibold text-primary">
+                A local owner. A clear conversation.
+              </h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                Ask about your property, the recommended work, and what happens next before making a
+                decision.
+              </p>
+            </div>
+          </div>
+          <CallButton source="home_lower_proof" className="shrink-0" />
+        </div>
+      </section>
       <section className="site-container section-space" aria-labelledby="process-heading">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.5fr] lg:gap-20">
           <div>
@@ -338,12 +532,6 @@ function HomePage() {
           </ol>
         </div>
       </section>
-
-      <CtaBand
-        source="home_midpage"
-        title="Property damage doesn’t have to mean figuring it out alone."
-      />
-
       <section
         className="site-container section-space grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20"
         aria-labelledby="areas-heading"
@@ -381,7 +569,6 @@ function HomePage() {
           ))}
         </ul>
       </section>
-
       <section className="calm-section border-y border-border" aria-labelledby="faq-heading">
         <div className="site-container section-space grid gap-9 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
           <div>
@@ -398,6 +585,8 @@ function HomePage() {
           <FaqList items={homeFaqs} idPrefix="home" />
         </div>
       </section>
+      <EstimateSection />
+      <CtaBand source="home_final" title="Let’s get your property moving forward." />
     </>
   );
 }

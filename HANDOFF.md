@@ -28,7 +28,7 @@ Preview build only. The live domain has not been replaced.
 ## Integrations
 
 - **Estimate form (connected).** Submissions go through `src/lib/estimate.functions.ts`, a server function that posts to the lead-capture endpoint from the server. Success is shown only when that endpoint returns a success status; otherwise the form shows an error with the phone number. Name splits into first/last, ZIP or city fill the location field, and service plus description plus SMS consent go into the notes field. Custom CRM fields for service and description were not registered, so they live in the notes. The actual originating page is included. Client and server validation reject unusable phone numbers; a hidden honeypot rejects basic spam; upstream requests time out after 15 seconds. An HTTP success indicates endpoint acceptance, not proof of CRM contact creation or notification delivery. Confirm those end to end before launch.
-- **Google reviews widget.** Omitted from the public page on purpose. Add a Reviews section and a header anchor once an accessible widget or authentic review feed is supplied.
+- **Customer reviews.** The existing site’s embedded review widget was accessible on December 9, 2026. Three short, attributed excerpts now appear on the homepage with a source link. Aggregate rating/count remains omitted until reconciled with the current listing. Refresh the excerpts if the source changes.
 - **Tracking.** Phone clicks push a `phone_click` event to `window.dataLayer` (source-tagged). Successful form submissions push `form_submit_success`. No tags are installed. A phone click is not a completed call. Add one Tag Manager container if you want these collected.
 
 ## Missing photos and assets
@@ -79,3 +79,11 @@ Preview build only. The live domain has not been replaced.
 - Updated the hero and service pages, colored trust icons, secondary service tiles, blue call buttons, and the shared call-to-action band.
 - Changed the homepage headline and call labels to a more welcoming local-service tone. Content, CRM behavior, URLs and tracking remain unchanged.
 - Code checks are performed; rendered desktop/mobile appearance still requires review in GHL because the local browser preview was blocked.
+
+## Homepage wireframe adaptation — December 9, 2026
+
+- Structure: hero with three reasons and actions → water/mold photo features → attributed customer review excerpts → problems and solutions → Isaac and credentials → additional service photo cards → local reassurance → process and coverage → FAQ → estimate form and final call action.
+- Source for review excerpts: https://backend.leadconnectorhq.com/appengine/reviews/get_widget/BMHjQ7CGtQe3MT4DLHuT (linked from the live site's testimonials section; checked December 9, 2026). Selected comments explicitly describe work performed; personal endorsements from people who did not hire IGK were not used.
+- Portfolio blocks are adapted as service imagery, not presented as verified IGK case studies or before/after results. Replace them with documented project stories when supplied.
+- No invented ratings, response guarantees, or owner portraits. No backend changes. The homepage form remains accessible through hero/mobile anchors and now follows the proof and FAQ sections.
+- Build, TypeScript, lint (six existing warnings), and SSR routes pass. Desktop/mobile visual review in GHL remains pending.

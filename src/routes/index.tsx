@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, BadgeCheck, MapPin, Check, Star } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
-import { BUSINESS } from "@/lib/business";
+import { BUSINESS, ISAAC_PHOTO_URL } from "@/lib/business";
 import { getService, SERVICES } from "@/lib/services";
 import { CallButton } from "@/components/site/call-button";
 import { EstimateSection } from "@/components/site/estimate-section";
@@ -102,61 +102,19 @@ function HomePage() {
       </section>
 
       <section className="site-container editorial-space" aria-labelledby="services-heading">
-        <div className="editorial-heading">
-          <p className="eyebrow">01 / What’s happening at your property?</p>
-          <h2 id="services-heading" className="section-heading">
-            The right help starts
-            <br />
-            with the actual problem.
-          </h2>
-        </div>
-        <div className="service-editorials">
-          {priorityServices.map((service, index) => (
-            <article
-              key={service.slug}
-              className={`service-editorial ${index === 1 ? "service-editorial-mold" : ""}`}
-            >
-              <Link
-                to={service.path}
-                aria-label={`Explore ${service.name}`}
-                className="service-editorial-photo"
-              >
-                <img
-                  src={service.heroImage}
-                  alt={service.heroAlt}
-                  width={1000}
-                  height={750}
-                  loading="lazy"
-                />
-              </Link>
-              <div className="service-editorial-copy">
-                <span className="service-index">
-                  {index === 0 ? "Water / Extraction / Drying" : "Mold / Containment / Cleanup"}
-                </span>
-                <h3>
-                  {index === 0
-                    ? "Water is spreading. Let’s talk now."
-                    : "Noticed mold? Understand the next step."}
-                </h3>
-                <p>
-                  {index === 0
-                    ? "A burst pipe, a leaking appliance, or a flooded basement. IGK assesses the affected areas, removes standing water, and plans structural drying."
-                    : "Visible growth, damp materials, or a problem that keeps returning. We discuss the affected areas and explain the recommended remediation work."}
-                </p>
-                <Link to={service.path} className="link-arrow mt-6">
-                  {service.name} <ArrowUpRight size={17} aria-hidden="true" />
-                </Link>
-                {index === 0 && (
-                  <CallButton
-                    source="home_water_feature"
-                    variant="text"
-                    label="Need urgent help? Call IGK"
-                    className="mt-5 text-sm text-accent"
-                  />
-                )}
-              </div>
-            </article>
-          ))}
+        <p className="eyebrow">Restoration services</p>
+        <h2 id="services-heading" className="section-heading mt-3">What are you seeing?</h2>
+        <div className="mt-7 grid gap-6 md:grid-cols-2">
+          <article className="border-t-2 border-[#25819a] pt-5">
+            <h3 className="text-xl font-semibold text-primary">Standing water or soaked floors</h3>
+            <p className="my-3 max-w-lg text-muted-foreground">After a burst pipe, appliance leak, or basement flood, IGK can remove standing water and assess what needs drying.</p>
+            <CallButton source="home_water_feature" variant="text" className="min-h-11 text-accent" label="Call for water damage help" />
+          </article>
+          <article className="border-t-2 border-[#779a54] pt-5">
+            <h3 className="text-xl font-semibold text-primary">Visible mold or a recurring musty smell</h3>
+            <p className="my-3 max-w-lg text-muted-foreground">Tell us where you’ve noticed it. IGK can assess the moisture and explain whether containment or removal is needed.</p>
+            <Link to="/" hash="estimate" className="link-arrow min-h-11">Request a mold estimate <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </article>
         </div>
       </section>
 
@@ -233,9 +191,7 @@ function HomePage() {
             he finds, discusses the work involved, and helps you make an informed decision.
           </p>
           <div className="owner-byline">
-            <span className="owner-monogram" aria-hidden="true">
-              IK
-            </span>
+            <img src={ISAAC_PHOTO_URL} alt="" loading="lazy" width={72} height={72} className="size-[72px] rounded-full object-cover object-top" />
             <div>
               <p className="font-semibold text-primary">Isaac Khallouf</p>
               <p className="mt-1 text-xs text-muted-foreground">Owner · Huntingdon, Pennsylvania</p>

@@ -110,5 +110,18 @@ This replaces the earlier custom estimate form and supersedes its submission/val
 - Preserved GHL commit 127493a, including the newly supplied Isaac portrait. Homepage now centers the real owner photo with a separate, non-overlapping caption, explicit service heading, and local contact actions.
 - Replaced repeating cards with alternating water/mold editorial features, a customer-reported basement-cleanup story, owner/training columns, compact secondary-service rows, a three-step process, and coverage links. Removed redundant problem/reassurance sections and shortened repeated copy.
 - The customer story paraphrases Sharon Benson's account from the existing review widget, with one short attributed excerpt. It is not presented as an independently documented case study, and no unrelated photograph is labeled as that customer's job. Original review source remains a secondary citation, rather than the main review destination.
-- Native GHL form ID, script, attributes, and workflows remain unchanged. Wrapper spacing is improved. Internal theme and placeholder changes remain pending in GHL: see docs/GHL_FORM_FINISH.md and docs/ghl-form-theme.css. No signed-in form editor is available in the connected browser.
+- Native GHL form ID, script, attributes, and workflows remain unchanged. Wrapper spacing is improved. Internal theme and wording changes were completed in GHL on December 10; see docs/GHL_FORM_FINISH.md for verified state and remaining delivery checks.
 - Dedicated project photography and before/after evidence still need to be supplied before adding a documented project feature.
+
+## Process, coverage, and FAQ simplification
+
+- Shortened process labels and descriptions; reduced the oversized number/header treatments.
+- Replaced fourteen homepage town chips with one quiet coverage line and a service-area link. Full coverage links remain on the dedicated page and footer.
+- Homepage FAQ now uses a centered, narrower layout with the three immediate questions: availability, estimates, coverage.
+
+## Form finish and lead-path audit — December 10, 2026
+
+- Saved and publicly verified the existing native GHL form theme, estimate wording, message placeholder and readable consent text. Field IDs, consent wording and submission behavior are preserved.
+- Removed the repeated estimate heading immediately above the embedded form.
+- Failed vendor embed-script loads now remove the failed script node, allowing a fresh load on a later route instead of permanently skipping retries.
+- GHL on-submit uses `{{ custom_values.company_website_link }}/thank-you`; confirm its resolved domain before launch. Built-in email notification and autoresponder are off; separate workflow delivery and CRM creation still require a controlled test. No test submission or outbound notification was sent.

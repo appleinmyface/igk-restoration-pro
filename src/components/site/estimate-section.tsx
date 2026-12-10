@@ -54,7 +54,7 @@ export function EstimateSection({ service }: { service?: string }) {
           </p>
         </div>
         <div className="native-form-panel surface-panel friendly-panel p-3 sm:p-6">
-          <h3 className="px-3 text-2xl font-semibold text-primary">Request a free estimate</h3>
+          <h3 className="px-3 text-xl font-semibold text-primary">Start with the details.</h3>
           <p className="mb-2 mt-2 px-3 text-sm leading-relaxed text-muted-foreground">
             This starts a conversation with IGK. An appointment is confirmed separately.
           </p>

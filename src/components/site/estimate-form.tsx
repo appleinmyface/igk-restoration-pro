@@ -13,6 +13,8 @@ export function EstimateForm() {
     const script = document.createElement("script");
     script.src = EMBED_SCRIPT;
     script.async = true;
+    // A failed vendor load must not prevent a fresh attempt on the next route.
+    script.addEventListener("error", () => script.remove(), { once: true });
     document.body.appendChild(script);
   }, []);
 

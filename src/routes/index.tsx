@@ -7,7 +7,6 @@ import { HOME_HERO_IMAGE, getService, SERVICES } from "@/lib/services";
 import { CallButton } from "@/components/site/call-button";
 import { EstimateSection } from "@/components/site/estimate-section";
 import { FaqList } from "@/components/site/faq-list";
-import { LOCATIONS } from "@/lib/locations";
 import { CtaBand } from "@/components/site/cta-band";
 import { ICONS } from "@/components/site/service-icons";
 import { btnBase, btnOutline } from "@/components/site/button-styles";
@@ -32,16 +31,16 @@ const secondaryServices = SERVICES.filter(
 
 const processSteps = [
   {
-    title: "Call and describe the problem",
-    body: "Start with a phone call. Tell us what happened, where it is, and whether water or damage is still spreading.",
+    title: "Tell us what happened",
+    body: "Call IGK and describe the damage and your location.",
   },
   {
-    title: "Discuss the response and assessment",
-    body: "We talk through the appropriate response and arrange a property assessment at a time that works for you.",
+    title: "Arrange an assessment",
+    body: "Discuss the response and arrange a property assessment.",
   },
   {
-    title: "Review the recommended work",
-    body: "You get a clear explanation of the restoration work we recommend before you approve anything.",
+    title: "Review the estimate",
+    body: "Understand the recommended work before you approve it.",
   },
 ];
 
@@ -344,11 +343,14 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="site-container editorial-space" aria-labelledby="process-heading">
+      <section
+        className="home-process site-container editorial-space"
+        aria-labelledby="process-heading"
+      >
         <div className="editorial-heading">
-          <p className="eyebrow">04 / From the first conversation</p>
+          <p className="eyebrow">Getting started</p>
           <h2 id="process-heading" className="section-heading">
-            Know what you’re agreeing to.
+            Three steps. A clear plan.
           </h2>
         </div>
         <ol className="editorial-process">
@@ -362,42 +364,28 @@ function HomePage() {
         </ol>
       </section>
 
-      <section className="coverage-editorial" aria-labelledby="areas-heading">
-        <div className="site-container grid gap-8 py-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-          <div>
-            <MapPin size={24} className="text-accent" aria-hidden="true" />
-            <h2 id="areas-heading" className="mt-4 text-2xl font-semibold text-primary">
-              Huntingdon is home.
-              <br />
-              Central Pennsylvania is our community.
-            </h2>
-            <Link to="/service-areas" className="link-arrow mt-5">
-              Check service coverage <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-          <ul className="flex flex-wrap content-start gap-2">
-            {LOCATIONS.map((area) => (
-              <li key={area.slug}>
-                <Link to="/$area" params={{ area: area.slug }} className="coverage-town">
-                  {area.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <aside className="coverage-summary" aria-label="Service coverage">
+        <div className="site-container flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-3 text-sm leading-relaxed text-primary">
+            <MapPin size={20} className="shrink-0 text-accent" aria-hidden="true" />
+            <span>
+              Based in <strong>Huntingdon.</strong> Serving Central Pennsylvania.
+            </span>
+          </p>
+          <Link to="/service-areas" className="link-arrow shrink-0">
+            View service areas <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
-      </section>
+      </aside>
 
-      <section
-        className="site-container editorial-space grid gap-9 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20"
-        aria-labelledby="faq-heading"
-      >
+      <section className="home-faq site-container editorial-space" aria-labelledby="faq-heading">
         <div>
           <p className="eyebrow">Before you reach out</p>
           <h2 id="faq-heading" className="section-heading mt-4">
-            A few practical answers.
+            Before you get started.
           </h2>
         </div>
-        <FaqList items={homeFaqs} idPrefix="home" />
+        <FaqList items={homeFaqs.slice(0, 3)} idPrefix="home" />
       </section>
       <EstimateSection />
       <CtaBand source="home_final" title="Start with a conversation about your property." />

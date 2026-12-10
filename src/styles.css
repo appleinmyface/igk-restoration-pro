@@ -708,3 +708,42 @@
   letter-spacing: -0.025em;
   font-weight: 500;
 }
+
+/* Quieter transition from process to practical answers. */
+.home-process .editorial-heading {
+  margin-bottom: 1.75rem;
+}
+.home-process .section-heading {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+.home-process .editorial-process {
+  gap: 1.75rem;
+}
+.home-process .editorial-process li {
+  border-top-width: 1px;
+}
+.home-process .editorial-process-number {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.home-process .editorial-process h3 {
+  font-size: 1rem;
+  margin-top: 0.6rem;
+}
+.home-process .editorial-process p {
+  margin-top: 0.6rem;
+}
+.coverage-summary {
+  background: #edf5f7;
+  border-block: 1px solid #d5e6ed;
+}
+.home-faq {
+  max-width: 900px;
+}
+.home-faq > div:first-child {
+  margin-bottom: 1.75rem;
+}
+.home-faq .section-heading {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-top: 0.75rem;
+}

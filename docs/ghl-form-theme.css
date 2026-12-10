@@ -1,40 +1,10 @@
-/* Paste into the existing Website Form's Custom CSS in GHL.
-   Form ID: Qz2uo54Os6ieFxPWa930. Do not create a replacement form.
-   These rules belong INSIDE the form builder, not the parent website. */
-:root { color-scheme: light; }
-*, input, textarea, select, button {
-  font-family: Inter, Arial, sans-serif !important;
-  box-sizing: border-box;
-}
-body { background: #ffffff; color: #263341; }
-h1, h2, h3 { color: #15335d !important; font-weight: 650 !important; line-height: 1.25 !important; }
-label { color: #15335d !important; font-size: 14px !important; font-weight: 600 !important; }
-input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="hidden"]), textarea, select {
-  width: 100% !important;
-  min-height: 48px;
-  border: 1px solid #c6d7df !important;
-  border-radius: 10px !important;
-  background: #f7fafb !important;
-  color: #263341 !important;
-  font-size: 16px !important;
-  font-weight: 400 !important;
-  padding: 12px 14px !important;
-}
-textarea { min-height: 110px; }
-input::placeholder, textarea::placeholder { color: #657483 !important; font-weight: 400 !important; opacity: 1; }
-input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
-  outline: 2px solid #096d91 !important;
-  outline-offset: 3px;
-}
-button[type="submit"], input[type="submit"] {
-  min-height: 48px;
-  border-radius: 10px !important;
-  border: none !important;
-  background: #ffac68 !important;
-  color: #102b50 !important;
-  padding: 14px 22px !important;
-  font-size: 15px !important;
-  font-weight: 650 !important;
-}
-input[type="checkbox"], input[type="radio"] { accent-color: #096d91; min-width: 18px; min-height: 18px; }
-a { color: #096d91 !important; text-underline-offset: 3px; }
+/* Saved in the existing GHL Website Form on December 10, 2026. */
+#_builder-form, #_builder-form * {font-family:Inter,Arial,sans-serif!important;}
+#_builder-form label {color:#15335d!important;font-size:14px!important;font-weight:600!important;}
+#_builder-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), #_builder-form textarea {border:1px solid #c6d7df!important;border-radius:10px!important;background:#f7fafb!important;color:#263341!important;font-size:16px!important;font-weight:400!important;padding:12px 14px!important;}
+#_builder-form input::placeholder, #_builder-form textarea::placeholder {font-weight:400!important;color:#657483!important;}
+#_builder-form button {background:#ffac68!important;border:0!important;border-radius:10px!important;min-height:48px;}
+#_builder-form button, #_builder-form button * {color:#102b50!important;font-size:16px!important;font-weight:600!important;line-height:1.4!important;}
+#_builder-form p {line-height:1.6!important;}
+#_builder-form .terms-text-container, #_builder-form .terms-text-container * {font-size:12px!important;font-weight:400!important;color:#52616e!important;}
+#_builder-form a {color:#096d91!important;}

@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, BadgeCheck, ClipboardCheck, MapPin, Check, Star } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, MapPin, Check, Star } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
 import { BUSINESS } from "@/lib/business";
-import { HOME_HERO_IMAGE, getService, SERVICES } from "@/lib/services";
+import { getService, SERVICES } from "@/lib/services";
 import { CallButton } from "@/components/site/call-button";
 import { EstimateSection } from "@/components/site/estimate-section";
 import { FaqList } from "@/components/site/faq-list";
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
       description:
         "Local water damage and mold restoration in Huntingdon, PA. Call (855) 770-6237 for 24/7 emergency help or request a free estimate.",
       path: "/",
-      image: { url: HOME_HERO_IMAGE },
+      image: { url: getService("water-damage-restoration").heroImage },
       schemas: [localBusinessSchema()],
     }),
   component: HomePage,
@@ -78,75 +78,26 @@ const REVIEW_SOURCE =
 function HomePage() {
   return (
     <>
-      <section className="signature-hero" aria-labelledby="home-heading">
-        <div className="site-container signature-hero-grid">
-          <div className="signature-intro">
-            <p className="eyebrow !text-sky-200">Locally owned in Huntingdon, Pennsylvania</p>
-            <h1 id="home-heading">
-              Water Damage &amp;
-              <br />
-              <span>Mold Restoration.</span>
-              <small className="signature-local">in Huntingdon, PA.</small>
-            </h1>
-            <p className="signature-deck">
-              Your home needs help.
-              <br />
-              Start with someone local.
-            </p>
-            <p className="signature-copy">
-              Talk with Isaac and IGK about water damage, mold, and the work your property needs.
-              Serving homes and businesses across Central Pennsylvania.
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+      <section className="response-hero" aria-labelledby="home-heading">
+        <div className="site-container response-layout">
+          <div className="response-intro">
+            <p className="response-location">Huntingdon, PA <span>/</span> Central Pennsylvania</p>
+            <h1 id="home-heading">Water damage?<br /><em>Found mold?</em></h1>
+            <p className="response-deck">Tell us what happened. Isaac and the IGK team can help you understand what needs drying, what needs removing, and what the work will involve.</p>
+            <div className="response-actions">
               <CallButton source="home_hero" />
-              <Link to="/" hash="estimate" className={`${btnBase} ${btnOutline}`}>
-                Request a free estimate <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
+              <Link to="/" hash="estimate" className={`${btnBase} ${btnOutline}`}>Get a free estimate <ArrowUpRight size={16} /></Link>
             </div>
-            <p className="mt-4 text-xs leading-relaxed text-sky-100">
-              24/7 emergency help by phone. Free estimates before you decide.
-            </p>
-            <Link
-              to="/"
-              hash="reviews"
-              className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-sky-200 underline underline-offset-4"
-            >
-              <Star size={15} aria-hidden="true" /> Read about a customer’s experience
-            </Link>
+            <p className="response-note"><span aria-hidden="true" /> 24/7 emergency help by phone</p>
           </div>
-          <figure className="signature-portrait">
-            <img
-              src={HOME_HERO_IMAGE}
-              alt="Isaac Khallouf, owner of IGK Restoration Services"
-              width={900}
-              height={1100}
-              fetchPriority="high"
-              className="signature-portrait-image"
-            />
-            <figcaption>
-              <div>
-                <span className="signature-name">Isaac Khallouf</span>
-                <span className="signature-role">Owner · IGK Restoration Services</span>
-              </div>
-              <BadgeCheck size={30} aria-hidden="true" />
-            </figcaption>
-          </figure>
-        </div>
-        <div className="signature-assurances">
-          <ul className="site-container grid gap-3 py-5 sm:grid-cols-3">
-            <li>
-              <MapPin size={18} aria-hidden="true" />
-              Huntingdon based. Central PA focused.
-            </li>
-            <li>
-              <BadgeCheck size={18} aria-hidden="true" />
-              IICRC-certified owner
-            </li>
-            <li>
-              <ClipboardCheck size={18} aria-hidden="true" />
-              Free estimates. An informed decision.
-            </li>
-          </ul>
+          <div className="response-images" aria-label="Explore restoration services">
+            {priorityServices.map((s, i) => (
+              <Link key={s.slug} to={s.path} className="response-photo">
+                <img src={s.heroImage} alt="" width="800" height="600" fetchPriority={i === 0 ? "high" : "auto"} />
+                <span>{i === 0 ? "Water restoration" : "Mold remediation"} <ArrowUpRight size={18} aria-hidden="true" /></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

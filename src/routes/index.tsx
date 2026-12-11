@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Clock, ClipboardCheck, Building2 } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
-import { SITE_URL } from "@/lib/business";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/business";
 import { CallButton } from "@/components/site/call-button";
 import { EstimateSection } from "@/components/site/estimate-section";
 import { FaqList } from "@/components/site/faq-list";
@@ -17,9 +17,8 @@ const HERO_IMAGE = "/moisture-inspection.webp";
 export const Route = createFileRoute("/")({
   head: () =>
     seoHead({
-      title: "Water Damage & Mold Restoration in Huntingdon, PA | IGK",
-      description:
-        "Local water damage and mold restoration in Huntingdon, PA. Call (855) 770-6237 for 24/7 emergency help or request a free estimate.",
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
       path: "/",
       image: { url: SITE_URL + HERO_IMAGE },
       schemas: [localBusinessSchema()],

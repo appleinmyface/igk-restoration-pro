@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { findLocation } from "@/lib/locations";
 import { seoHead } from "@/lib/seo";
+import { SITE_BRAND_SUFFIX } from "@/lib/business";
 import { CallButton } from "@/components/site/call-button";
 import { EstimateSection } from "@/components/site/estimate-section";
 import { ServiceChoices } from "@/components/site/service-choices";
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/$area")({
   head: ({ loaderData }) =>
     loaderData
       ? seoHead({
-          title: `Restoration Services in ${loaderData.name}, PA | IGK`,
+          title: `Restoration Services in ${loaderData.name}, PA | ${SITE_BRAND_SUFFIX}`,
           description: `Water damage, mold, fire, smoke, odor and crime scene restoration for homes and businesses in ${loaderData.name}, PA. Call IGK for a free estimate.`,
           path: `/${loaderData.slug}`,
         })

@@ -1,4 +1,4 @@
-import { SITE_URL } from "./business";
+import { SITE_BRAND_SUFFIX, SITE_URL } from "./business";
 
 const MEDIA = "https://assets.cdn.filesafe.space/BMHjQ7CGtQe3MT4DLHuT/media/";
 
@@ -52,7 +52,7 @@ export const SERVICES: Service[] = [
     eyebrow: "Water removal and drying",
     intro:
       "Burst pipe or flooded basement? Call our Huntingdon team. We remove standing water and check floors and walls for moisture you can’t see. Tell us your town and whether water is still coming in.",
-    metaTitle: "Water Damage Restoration Huntingdon, PA | IGK",
+    metaTitle: `Water Damage Restoration Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Water damage restoration in Huntingdon, PA: extraction, moisture detection, and structural drying. Call (855) 770-6237 for emergencies or request a free estimate.",
     heroImage: `${MEDIA}69e6be4e92b8c1ad7119ca16.jpeg`,
@@ -127,7 +127,7 @@ export const SERVICES: Service[] = [
     eyebrow: "Moisture assessment and cleanup",
     intro:
       "Spots on the wall or a musty basement? We’ll check for moisture and explain what can be cleaned and what may need removal.",
-    metaTitle: "Mold Remediation Huntingdon, PA | IGK Restoration",
+    metaTitle: `Mold Remediation Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Mold remediation in Huntingdon, PA: moisture assessment, containment, removal, and cleanup. Call (855) 770-6237 or request a free estimate today.",
     heroImage: `${SITE_URL}/moisture-inspection.webp`,
@@ -201,7 +201,7 @@ export const SERVICES: Service[] = [
     eyebrow: "Fire damage cleanup",
     intro:
       "After officials clear the property for entry, we assess fire, smoke and water damage. Call to discuss cleanup and what can be saved.",
-    metaTitle: "Fire Damage Restoration Huntingdon, PA | IGK",
+    metaTitle: `Fire Damage Restoration Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Fire damage restoration in Huntingdon, PA: soot and residue cleanup, odor treatment, and repair planning. Call (855) 770-6237 or request a free estimate.",
     heroImage: `${MEDIA}69e6bebac56ad279084d0d0e.jpeg`,
@@ -274,7 +274,7 @@ export const SERVICES: Service[] = [
     eyebrow: "Smoke and soot removal",
     intro:
       "Soot on the ceiling or a smoke smell in the furniture? We check where smoke traveled and explain which surfaces and fabrics can be cleaned.",
-    metaTitle: "Smoke Restoration Huntingdon, PA | IGK Restoration",
+    metaTitle: `Smoke Restoration Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Smoke restoration in Huntingdon, PA: soot removal, smoke odor treatment, and surface cleaning after fire or smoke exposure. Request a free estimate.",
     heroImage: `${MEDIA}69e6beba38381eafa8fa94d0.jpeg`,
@@ -348,7 +348,7 @@ export const SERVICES: Service[] = [
     eyebrow: "Odor control",
     intro:
       "Pet odors, musty rooms or a smell that returns after cleaning? We look for the source and explain how to treat the materials holding the odor.",
-    metaTitle: "Odor Control Huntingdon, PA | IGK Restoration",
+    metaTitle: `Odor Control Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Odor control in Huntingdon, PA: finding and treating the source of musty, smoke, water, and pet odors. Call (855) 770-6237 or request a free estimate.",
     heroImage: `${MEDIA}69d2dfee84c045c2747453ff.jpg`,
@@ -422,7 +422,7 @@ export const SERVICES: Service[] = [
     eyebrow: "Private restoration services",
     intro:
       "Talk privately with our Huntingdon team. Your town and a way to reach you are enough to start. You don’t need to describe the incident.",
-    metaTitle: "Crime Scene Restoration Huntingdon, PA | IGK",
+    metaTitle: `Crime Scene Restoration Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Discreet crime scene and trauma restoration in Huntingdon, PA. Respectful cleanup, disinfection, and restoration. Call (855) 770-6237 to talk privately.",
     heroImage: `${SITE_URL}/huntingdon.svg`,

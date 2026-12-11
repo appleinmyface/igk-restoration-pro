@@ -3,6 +3,12 @@
 
 export const SITE_URL = "https://igkrestoration.com";
 
+// Site-wide title and description. Every page's metadata derives from these.
+export const SITE_BRAND_SUFFIX = "IGK Restoration";
+export const SITE_TITLE = "IGK Restoration | Water & Mold Damage in Huntingdon, PA";
+export const SITE_DESCRIPTION =
+  "Locally owned water damage and mold restoration in Huntingdon, PA. IICRC-certified owner, free estimates, 24/7 emergency service. Call (855) 770-6237.";
+
 export const ISAAC_PHOTO_URL =
   "https://vibe.filesafe.space/1796748716171425753/attachments/0652c106-21e3-4c8e-8cf8-43f2ca4a7a81.png";
 

@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../lib/business";
 import { reportVibeError } from "../lib/vibe-error-reporting";
 import { SiteHeader } from "../components/site/site-header";
 import { SiteFooter } from "../components/site/site-footer";
@@ -89,12 +90,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "IGK Restoration Services | Huntingdon, PA" },
-      {
-        name: "description",
-        content:
-          "Locally owned water damage, mold, fire, smoke, odor, and crime scene restoration in Huntingdon, PA. Free estimates and 24/7 emergency services.",
-      },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
       { name: "author", content: "IGK Restoration Services" },
       { property: "og:site_name", content: "IGK Restoration Services" },
       { property: "og:type", content: "website" },

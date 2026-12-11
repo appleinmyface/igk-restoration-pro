@@ -151,9 +151,24 @@ test("reviews lead to an estimate without taking visitors away from the landing 
       new Request(`https://igkrestoration.com${path}?gclid=review-test`),
     );
     const html = await response.text();
-    const block = html.match(/<(section|aside) id="reviews"[\s\S]*?<\/\1>/)?.[0];
+    const block =
+      path === "/"
+        ? html.match(/<section id="reviews"[\s\S]*?<\/section>/)?.[0]
+        : html.match(/<section class="landing-intro[\s\S]*?<\/section>/)?.[0];
+    assert.doesNotMatch(html.replace(/<[^>]*>/g, ""), /22\s+Google reviews/i);
+    assert.doesNotMatch(html, /from 22 Google reviews/i);
+    assert.ok(block?.includes('id="reviews"') && block.includes("5.0"), path);
+    if (path !== "/") {
+      const reviewer = path.includes("water-damage")
+        ? "Kathryn Blake"
+        : path.includes("mold-remediation")
+          ? "Sandy Newfield"
+          : null;
+      if (reviewer) assert.ok(block.includes(reviewer), path);
+      else assert.doesNotMatch(html, /Kathryn Blake|Sandy Newfield|Sharon Benson/);
+    }
     assert.ok(block, path);
-    assert.match(html, /href="#reviews"/);
+    if (path === "/") assert.match(html, /href="#reviews"/);
     assert.ok(block.includes(`href="${path}?gclid=review-test#estimate"`), path);
     assert.match(block, /href="tel:/);
     assert.doesNotMatch(block, /href="https?:|target="_blank"/);

@@ -15,7 +15,7 @@ import { CallButton } from "./call-button";
 import { FaqList } from "./faq-list";
 import { ICONS } from "./service-icons";
 import { EstimateForm } from "./estimate-form";
-import { Review, ReviewLink } from "./review";
+import { ServiceRating } from "./review";
 import { ServiceActions } from "./service-actions";
 
 type Props = { service: Service };
@@ -73,13 +73,13 @@ function Opening({ service }: Props) {
           <div className="mt-6">
             <ServiceActions service={service} placement="hero" />
           </div>
-          <ReviewLink />
           {earlyForm && (
             <p className="mt-4 text-sm leading-relaxed text-sky-100">
               Include your town and where you noticed the problem. We’ll contact you to arrange a
               visit.
             </p>
           )}
+          <ServiceRating type={service.review} />
         </div>
         {earlyForm && <RequestPanel service={service} />}
         <div className="landing-trust">
@@ -138,13 +138,10 @@ function Expertise({ service }: Props) {
           )}
         </div>
         <aside
-          id="reviews"
-          tabIndex={-1}
-          aria-label="Customer feedback and owner credentials"
+          aria-label="Meet your restoration professional"
           className="min-w-0 rounded-2xl bg-primary p-6 text-white sm:p-9"
         >
-          <Review type={service.review ?? "basement"} />
-          <div className="mt-5 border-t border-white/25 pt-5">
+          <div>
             <div className="flex items-center gap-4 sm:gap-5">
               <img
                 src={ISAAC_PHOTO_URL}

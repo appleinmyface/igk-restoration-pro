@@ -4,11 +4,10 @@ import { trackEstimateClick } from "@/lib/tracking";
 import { btnBase, btnPrimary } from "./button-styles";
 import { CallButton } from "./call-button";
 
-// Snapshot from IGK’s public Google Maps profile. Keep the count and date together.
+// Snapshot from IGK’s public Google Maps profile. Display the business-wide average with its verification date.
 // Recheck the listing before release; these are excerpts, not a live ratings feed.
 const google = {
   score: "5.0",
-  count: 22,
   checked: "Dec 11, 2026",
 };
 
@@ -40,18 +39,53 @@ function Stars() {
   );
 }
 
+function RatingLine() {
+  return (
+    <>
+      <Stars />
+      <span>{google.score}/5 on Google</span>
+    </>
+  );
+}
+
 export function ReviewLink() {
   return (
     <a
       href="#reviews"
-      aria-label={`Read IGK customer feedback on this page: ${google.score} out of 5 from ${google.count} Google reviews as of ${google.checked}`}
-      className="mt-3 inline-flex min-h-11 items-center gap-2.5 text-sm font-semibold text-white hover:underline underline-offset-4"
+      aria-label={`Read customer reviews on this page. IGK is rated ${google.score} out of 5 on Google as of ${google.checked}.`}
+      className="mt-3 inline-flex min-h-11 flex-wrap items-center gap-x-2.5 text-sm font-semibold text-white underline-offset-4 hover:underline"
     >
-      <Stars />
-      <span>
-        {google.score} · {google.count} Google reviews
-      </span>
+      <RatingLine />
     </a>
+  );
+}
+
+export function ServiceRating({ type }: { type: "water" | "mold" | undefined }) {
+  const entry = type ? reviews[type] : null;
+  return (
+    <div
+      id="reviews"
+      tabIndex={-1}
+      className="mt-5 max-w-md border-l-2 border-sky-300 pl-4 text-white"
+    >
+      <p
+        className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-semibold"
+        aria-label={`IGK’s business rating: ${google.score} out of 5 on Google`}
+      >
+        <RatingLine />
+      </p>
+      {entry && (
+        <figure className="mt-2">
+          <blockquote className="text-base font-medium leading-relaxed">“{entry.quote}”</blockquote>
+          <figcaption className="mt-1 text-sm text-sky-100">
+            {entry.name} · {entry.job}
+          </figcaption>
+        </figure>
+      )}
+      <p className="mt-1 text-xs leading-relaxed text-sky-100">
+        IGK company rating · {google.checked}
+      </p>
+    </div>
   );
 }
 
@@ -80,19 +114,19 @@ export function GoogleReviews() {
         <div>
           <p className="eyebrow">Google reviews</p>
           <h2 id="reviews-heading" className="section-heading mt-3 max-w-sm text-balance">
-            In our customers’ words
+            What customers say about working with IGK
           </h2>
           <div className="mt-5 flex items-center gap-3 text-primary">
             <strong className="text-4xl tracking-tight">
               {google.score}
-              <span className="sr-only"> out of 5</span>
+              <span className="text-xl font-medium">/5</span>
             </strong>
             <span className="rounded-full bg-primary px-3 py-1">
               <Stars />
             </span>
           </div>
           <p className="mt-2 text-sm text-muted-foreground">
-            Based on {google.count} Google reviews as of {google.checked}.
+            IGK’s Google rating as of {google.checked}.
           </p>
         </div>
         <div className="min-w-0">
@@ -106,6 +140,11 @@ export function GoogleReviews() {
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             {(["water", "mold"] as const).map((type) => (
               <figure key={type} className="border-l-2 border-accent pl-4 text-primary">
+                <p className="mb-2 text-sm font-semibold text-accent">
+                  {type === "water"
+                    ? "Communication during cleanup"
+                    : "Understanding the mold removal process"}
+                </p>
                 <blockquote className="text-base font-medium leading-relaxed">
                   “{reviews[type].quote}”
                 </blockquote>

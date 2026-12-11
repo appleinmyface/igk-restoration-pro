@@ -1,138 +1,183 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { BUSINESS } from "@/lib/business";
+import { ArrowUpRight, ChevronDown, MapPin, Menu, X } from "lucide-react";
+import { LOCATIONS } from "@/lib/locations";
 import { SERVICES } from "@/lib/services";
-import { CallButton } from "./call-button";
+import { ICONS } from "./service-icons";
 import { Brand } from "./brand";
+import { CallButton } from "./call-button";
 
-const navLink =
-  "text-[13px] font-medium text-muted-foreground transition-colors hover:text-primary [&.active]:text-primary [&.active]:font-semibold";
+const groups = ["Services", "Service areas"] as const;
+type Group = (typeof groups)[number];
+
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const pathname = useLocation({ select: (location) => location.pathname });
+  const path = useLocation({ select: (location) => location.pathname });
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [mobile, setMobile] = useState(false);
+  const [group, setGroup] = useState<Group | null>(null);
+
+  function close() {
+    setGroup(null);
+    setMobile(false);
+  }
+  useEffect(close, [path]);
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-  useEffect(() => {
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    function dismiss(event: Event) {
+      if (!header.current?.contains(event.target as Node)) close();
+    }
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
     };
-    document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
   }, []);
+
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl">
-      <div className="hidden border-b border-[#1b5271] bg-[#123b5d] sm:block">
-        <div className="site-container flex items-center justify-between py-2 text-[10px] font-medium tracking-wide text-[#e0f1fa]">
-          <span>
-            Huntingdon, PA <span className="mx-2 text-border">/</span> Serving Central Pennsylvania
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-[#73a533]" aria-hidden="true" /> 24/7
-            emergency services
-          </span>
-        </div>
-      </div>
-      <div className="border-b border-border">
-        <div className="site-container flex h-20 items-center justify-between gap-3">
-          <Link to="/" aria-label="IGK Restoration Services home">
-            <Brand />
-          </Link>
-          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-            <DropdownMenu>
-              <DropdownMenuTrigger className={`${navLink} inline-flex items-center gap-1`}>
-                Services <ChevronDown size={13} aria-hidden="true" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-72 rounded-xl p-2 shadow-xl">
-                {SERVICES.map((service) => (
-                  <DropdownMenuItem key={service.slug} asChild>
-                    <Link to={service.path} className="flex justify-between py-3">
-                      {service.name}
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Link to="/about" className={navLink}>
-              Our company
-            </Link>
-            <Link to="/service-areas" className={navLink}>
-              Service areas
-            </Link>
-            <Link to="/contact" className={navLink}>
-              Contact
-            </Link>
-          </nav>
-          <div className="flex items-center gap-2">
-            <CallButton
-              source="header"
-              className="!hidden !min-h-10 !px-3 !py-2 !text-xs sm:!inline-flex sm:!px-4"
-              label={
-                <>
-                  <span className="sm:hidden">Call now</span>
-                  <span className="hidden sm:inline">{BUSINESS.phoneDisplay}</span>
-                </>
-              }
-            />
-            <button
-              type="button"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMenuOpen((v) => !v)}
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-border text-primary lg:hidden"
-            >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-        </div>
-      </div>
-      {menuOpen && (
-        <nav
-          id="mobile-menu"
-          aria-label="Mobile"
-          className="max-h-[calc(100dvh-10rem)] overflow-auto border-b border-border bg-white shadow-xl lg:hidden"
+    <header
+      ref={header}
+      className={`sticky top-0 z-50 border-b border-[#102f4514] text-[#102f45] backdrop-blur-xl ${path === "/" ? "bg-[#f8f5ed]/95" : "bg-background/95"}`}
+      onClick={(event) => {
+        if ((event.target as Element).closest("a")) close();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        if (group) {
+          header.current
+            ?.querySelector<HTMLButtonElement>('button[data-group][aria-expanded="true"]')
+            ?.focus();
+          setGroup(null);
+        } else if (mobile) {
+          toggle.current?.focus();
+          close();
+        }
+      }}
+    >
+      <div className="site-container flex h-[72px] items-center justify-between gap-3 lg:h-[88px]">
+        <Link
+          to="/"
+          aria-label="IGK Restoration Services home"
+          className="flex max-sm:[&_.uppercase]:hidden"
         >
-          <div className="site-container grid gap-1 py-5">
-            <p className="eyebrow mb-2">Restoration services</p>
-            {SERVICES.map((s) => (
-              <Link
-                key={s.slug}
-                to={s.path}
-                onClick={() => setMenuOpen(false)}
-                className="flex justify-between rounded-lg px-2 py-3 text-sm font-medium text-primary hover:bg-secondary"
+          <Brand />
+        </Link>
+        <button
+          ref={toggle}
+          type="button"
+          className="order-last grid size-11 shrink-0 place-items-center rounded-full border border-[#102f4533] lg:hidden"
+          aria-expanded={mobile}
+          aria-controls="primary-menu"
+          aria-label={mobile ? "Close menu" : "Open menu"}
+          onClick={() => {
+            setGroup(null);
+            setMobile(!mobile);
+          }}
+        >
+          {mobile ? <X size={21} /> : <Menu size={21} />}
+        </button>
+        <nav
+          id="primary-menu"
+          aria-label="Primary"
+          className={`${mobile ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-11rem)] overflow-y-auto border-b border-border bg-[#fcfbf7] px-5 py-3 text-sm font-semibold shadow-xl lg:static lg:flex lg:max-h-none lg:items-center lg:gap-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
+        >
+          {groups.map((name, index) => (
+            <div
+              key={name}
+              className="relative"
+              onBlur={(event) => {
+                if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+                  setGroup((current) => (current === name ? null : current));
+                }
+              }}
+            >
+              <button
+                type="button"
+                data-group={name}
+                aria-expanded={group === name}
+                aria-controls={`navigation-${index}`}
+                onClick={() => setGroup(group === name ? null : name)}
+                className="group flex min-h-12 w-full items-center justify-between gap-1.5 rounded-xl px-3 hover:text-accent aria-expanded:bg-[#12645910] aria-expanded:text-[#126459]"
               >
-                {s.name}
-                <ArrowUpRight size={16} />
-              </Link>
-            ))}
-            <div className="mt-3 grid border-t border-border pt-3">
-              {[
-                { to: "/about", label: "Our company" },
-                { to: "/service-areas", label: "Service areas" },
-                { to: "/contact", label: "Contact & free estimates" },
-              ].map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="px-2 py-3 text-sm font-semibold text-primary"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
+                {name}
+                <ChevronDown
+                  size={15}
+                  className="transition-transform group-aria-expanded:rotate-180"
+                />
+              </button>
+              <div
+                hidden={group !== name}
+                id={`navigation-${index}`}
+                className="rounded-2xl bg-white p-2 lg:absolute lg:left-1/2 lg:top-full lg:mt-3 lg:w-[32rem] lg:-translate-x-1/2 lg:border lg:border-border lg:p-4 lg:shadow-[0_18px_48px_-16px_#102f4545]"
+              >
+                {name === "Services" ? (
+                  <div className="grid sm:grid-cols-2">
+                    {SERVICES.map((service) => {
+                      const Icon = ICONS[service.icon];
+                      return (
+                        <Link
+                          key={service.slug}
+                          to={service.path}
+                          className="flex min-h-12 items-center gap-3 rounded-xl p-2 hover:bg-[#edf5f1] aria-[current=page]:bg-[#edf5f1]"
+                        >
+                          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#ebf4f4] text-[#126459]">
+                            <Icon size={18} aria-hidden="true" />
+                          </span>
+                          {service.name}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <>
+                    <Link
+                      to="/service-areas"
+                      className="flex min-h-12 items-center gap-2 rounded-lg bg-[#ebf4f4] px-3 text-[#126459] hover:underline"
+                    >
+                      <MapPin size={17} />
+                      All service areas
+                      <ArrowUpRight className="ml-auto" size={16} />
+                    </Link>
+                    <div className="mt-2 grid grid-cols-2 sm:grid-cols-3">
+                      {LOCATIONS.map((area) => (
+                        <Link
+                          key={area.slug}
+                          to="/$area"
+                          params={{ area: area.slug }}
+                          className="flex min-h-11 items-center rounded-lg px-2 text-[13px] font-medium hover:bg-[#edf5f1] aria-[current=page]:bg-[#edf5f1]"
+                        >
+                          {area.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
-          </div>
+          ))}
+          <Link
+            to="/about"
+            className="flex min-h-12 items-center px-3 hover:text-accent aria-[current=page]:text-accent"
+          >
+            About IGK
+          </Link>
+          <Link
+            to="/contact"
+            className="flex min-h-12 items-center px-3 hover:text-accent aria-[current=page]:text-accent"
+          >
+            Contact
+          </Link>
         </nav>
-      )}
+        <div className="hidden items-center gap-4 sm:ml-auto sm:flex lg:ml-0">
+          <span className="hidden text-xs font-semibold text-[#126459] xl:block">
+            24/7 emergency help
+          </span>
+          <CallButton source="header" className="rounded-full px-4 py-3" />
+        </div>
+      </div>
     </header>
   );
 }

@@ -51,12 +51,12 @@ export const SERVICES: Service[] = [
     h1: "Water Damage Restoration in Central PA",
     eyebrow: "Water removal and drying",
     intro:
-      "Burst pipe or flooded basement? Call our Huntingdon team for water removal and drying. Tell us your town and whether water is still coming in.",
+      "Burst pipe or flooded basement? Call our Huntingdon team. We remove standing water and check floors and walls for moisture you can’t see. Tell us your town and whether water is still coming in.",
     metaTitle: "Water Damage Restoration Huntingdon, PA | IGK",
     metaDescription:
       "Water damage restoration in Huntingdon, PA: extraction, moisture detection, and structural drying. Call (855) 770-6237 for emergencies or request a free estimate.",
-    heroImage: `${SITE_URL}/moisture-inspection.webp`,
-    heroAlt: "A technician checking a water-stained wall with a moisture meter",
+    heroImage: `${MEDIA}69e6be4e92b8c1ad7119ca16.jpeg`,
+    heroAlt: "Standing water across the floor of a home",
     intent: "emergency",
     estimateLabel: "Get a free estimate",
     overviewTitle: "Water can travel beyond the puddle.",

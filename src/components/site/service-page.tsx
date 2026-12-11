@@ -15,7 +15,7 @@ import { CallButton } from "./call-button";
 import { FaqList } from "./faq-list";
 import { ICONS } from "./service-icons";
 import { EstimateForm } from "./estimate-form";
-import { Review } from "./review";
+import { Review, ReviewLink } from "./review";
 import { ServiceActions } from "./service-actions";
 
 type Props = { service: Service };
@@ -73,6 +73,7 @@ function Opening({ service }: Props) {
           <div className="mt-6">
             <ServiceActions service={service} placement="hero" />
           </div>
+          <ReviewLink />
           {earlyForm && (
             <p className="mt-4 text-sm leading-relaxed text-sky-100">
               Include your town and where you noticed the problem. We’ll contact you to arrange a
@@ -101,18 +102,10 @@ function Opening({ service }: Props) {
           </ul>
           {earlyForm && (
             <div className="mt-8 hidden border-t pt-7 lg:block">
-              {service.review ? (
-                <div className="text-primary">
-                  <Review type={service.review} />
-                </div>
-              ) : (
-                <>
-                  <p className="flex items-center gap-2 font-bold text-primary">
-                    <Icon size={20} /> {service.eyebrow}
-                  </p>
-                  <p className="mt-3 max-w-lg leading-relaxed">{service.overview}</p>
-                </>
-              )}
+              <p className="flex items-center gap-2 font-bold text-primary">
+                <Icon size={20} aria-hidden="true" /> {service.eyebrow}
+              </p>
+              <p className="mt-3 max-w-lg leading-relaxed">{service.overview}</p>
             </div>
           )}
         </div>
@@ -129,7 +122,7 @@ function Expertise({ service }: Props) {
         <div>
           <h2 className="section-heading text-balance">{service.overviewTitle}</h2>
           <p
-            className={`mt-4 max-w-xl leading-relaxed ${service.intent === "estimate" && !service.review ? "lg:hidden" : ""}`}
+            className={`mt-4 max-w-xl leading-relaxed ${service.intent === "estimate" ? "lg:hidden" : ""}`}
           >
             {service.overview}
           </p>
@@ -144,36 +137,37 @@ function Expertise({ service }: Props) {
             </ul>
           )}
         </div>
-        <div className="rounded-2xl bg-primary p-6 text-white sm:p-9">
-          {service.review && (
-            <div
-              className={`mb-6 border-b border-white/25 pb-6 ${service.intent === "estimate" ? "lg:hidden" : ""}`}
-            >
-              <Review type={service.review} />
+        <aside
+          id="reviews"
+          tabIndex={-1}
+          aria-label="Customer feedback and owner credentials"
+          className="min-w-0 rounded-2xl bg-primary p-6 text-white sm:p-9"
+        >
+          <Review type={service.review ?? "basement"} />
+          <div className="mt-5 border-t border-white/25 pt-5">
+            <div className="flex items-center gap-4 sm:gap-5">
+              <img
+                src={ISAAC_PHOTO_URL}
+                alt="Isaac Khallouf"
+                className="h-24 w-20 shrink-0 rounded-lg object-cover object-top sm:h-32 sm:w-28"
+                width={112}
+                height={128}
+                loading="lazy"
+              />
+              <div>
+                <p className="text-sm font-medium text-sky-200">Owner &amp; operator</p>
+                <h3 className="mt-1 text-xl font-bold sm:text-2xl">{BUSINESS.owner}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/90">{service.training}</p>
+              </div>
             </div>
-          )}
-          <div className="flex items-center gap-4 sm:gap-5">
-            <img
-              src={ISAAC_PHOTO_URL}
-              alt="Isaac Khallouf"
-              className="h-24 w-20 shrink-0 rounded-lg object-cover object-top sm:h-32 sm:w-28"
-              width={112}
-              height={128}
-              loading="lazy"
-            />
-            <div>
-              <p className="text-sm font-medium text-sky-200">Owner &amp; operator</p>
-              <h3 className="mt-1 text-xl font-bold sm:text-2xl">{BUSINESS.owner}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/90">{service.training}</p>
+            <p className="mt-4 text-sm leading-relaxed text-slate-100">
+              Isaac explains what he finds and what the work would cost before you approve it.
+            </p>
+            <div className="mt-4">
+              <ServiceActions service={service} placement="reviews" />
             </div>
           </div>
-          {!service.review && (
-            <p className="mt-5 leading-relaxed">
-              Isaac will walk you through the assessment and explain what the work involves before
-              you decide.
-            </p>
-          )}
-        </div>
+        </aside>
       </div>
     </section>
   );
@@ -224,8 +218,8 @@ function Costs({ service }: Props) {
           </h2>
           <p className="mt-4 max-w-xl leading-relaxed">{service.cost}</p>
           <p className="mt-4 max-w-xl leading-relaxed">
-            If you plan to file an insurance claim, ask your insurer what documentation they need
-            and what your policy covers.
+            Your estimate explains the work IGK recommends. If you’re filing a claim, ask your
+            insurer what your policy covers and what photos or paperwork they need.
           </p>
           {!earlyForm && (
             <>

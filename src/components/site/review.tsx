@@ -1,4 +1,8 @@
-import { ArrowUpRight, Star } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Star } from "lucide-react";
+import { trackEstimateClick } from "@/lib/tracking";
+import { btnBase, btnPrimary } from "./button-styles";
+import { CallButton } from "./call-button";
 
 // Snapshot from IGK’s public Google Maps profile. Keep the count and date together.
 // Recheck the listing before release; these are excerpts, not a live ratings feed.
@@ -6,7 +10,6 @@ const google = {
   score: "5.0",
   count: 22,
   checked: "Dec 11, 2026",
-  url: "https://www.google.com/maps/place/IGK+Restoration+Services/@40.4850254,-78.008694,17z/data=!4m8!3m7!1s0x44af4142ceb2ab6b:0xd10f19df496d96bc!8m2!3d40.4850254!4d-78.008694!9m1!1b1!16s%2Fg%2F11z2swvg3b?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
 };
 
 const reviews = {
@@ -41,6 +44,7 @@ export function ReviewLink() {
   return (
     <a
       href="#reviews"
+      aria-label={`Read IGK customer feedback on this page: ${google.score} out of 5 from ${google.count} Google reviews as of ${google.checked}`}
       className="mt-3 inline-flex min-h-11 items-center gap-2.5 text-sm font-semibold text-white hover:underline underline-offset-4"
     >
       <Stars />
@@ -51,52 +55,86 @@ export function ReviewLink() {
   );
 }
 
+function Attribution({ type }: { type: keyof typeof reviews }) {
+  const { name, job } = reviews[type];
+  return (
+    <figcaption className="mt-3 text-sm leading-relaxed">
+      <strong>{name}</strong>
+      <span className="mx-2" aria-hidden="true">
+        ·
+      </span>
+      {job}
+    </figcaption>
+  );
+}
+
 export function GoogleReviews() {
   return (
-    <section id="reviews" aria-labelledby="reviews-heading" className="bg-primary text-white">
-      <div className="site-container py-12 lg:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="reviews-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
-              What customers say about IGK
-            </h2>
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <strong className="text-xl">
-                {google.score}
-                <span className="sr-only"> out of 5</span>
-              </strong>
+    <section
+      id="reviews"
+      tabIndex={-1}
+      aria-labelledby="reviews-heading"
+      className="border-y border-border bg-[#f2f7fa]"
+    >
+      <div className="site-container grid gap-7 py-12 lg:grid-cols-[0.8fr_1.4fr] lg:gap-14 lg:py-16">
+        <div>
+          <p className="eyebrow">Google reviews</p>
+          <h2 id="reviews-heading" className="section-heading mt-3 max-w-sm text-balance">
+            In our customers’ words
+          </h2>
+          <div className="mt-5 flex items-center gap-3 text-primary">
+            <strong className="text-4xl tracking-tight">
+              {google.score}
+              <span className="sr-only"> out of 5</span>
+            </strong>
+            <span className="rounded-full bg-primary px-3 py-1">
               <Stars />
-              <span className="text-sm">
-                {google.count} Google reviews · {google.checked}
-              </span>
+            </span>
+          </div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Based on {google.count} Google reviews as of {google.checked}.
+          </p>
+        </div>
+        <div className="min-w-0">
+          <figure className="rounded-2xl bg-primary p-6 text-white sm:p-8">
+            <p className="text-sm font-semibold text-sky-200">After a basement sewage backup</p>
+            <blockquote className="mt-3 text-balance text-2xl font-semibold leading-snug">
+              “{reviews.basement.quote}”
+            </blockquote>
+            <Attribution type="basement" />
+          </figure>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            {(["water", "mold"] as const).map((type) => (
+              <figure key={type} className="border-l-2 border-accent pl-4 text-primary">
+                <blockquote className="text-base font-medium leading-relaxed">
+                  “{reviews[type].quote}”
+                </blockquote>
+                <Attribution type={type} />
+              </figure>
+            ))}
+          </div>
+          <div className="mt-7 border-t border-border pt-5" data-primary-actions="reviews">
+            <p className="mb-3 text-sm text-foreground">
+              We’ll explain the work and the cost before you decide.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Link
+                to="/"
+                search={true}
+                hash="estimate"
+                onClick={() => trackEstimateClick("home_reviews")}
+                className={`${btnBase} ${btnPrimary}`}
+              >
+                Request a free estimate <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <CallButton
+                variant="text"
+                className="min-h-11 text-sm text-primary"
+                source="home_reviews"
+                label="Call for urgent help"
+              />
             </div>
           </div>
-          <a
-            href={google.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-sky-200"
-          >
-            Read reviews on Google <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-        </div>
-        <div className="mt-6 grid divide-y divide-white/20 border-t border-white/25 md:mt-9 md:grid-cols-3 md:divide-x md:divide-y-0 md:pt-8">
-          {[reviews.water, reviews.mold, reviews.basement].map(({ name, job, quote }) => (
-            <figure
-              key={name}
-              className="flex flex-col gap-4 py-6 last:pb-0 md:px-8 md:py-0 md:first:pl-0 md:last:pr-0"
-            >
-              <figcaption className="text-sm font-semibold text-sky-200">
-                {job} <span className="sr-only">review by {name}</span>
-              </figcaption>
-              <blockquote className="text-lg font-medium leading-relaxed tracking-tight lg:text-xl">
-                “{quote}”
-              </blockquote>
-              <p aria-hidden="true" className="mt-auto text-sm font-semibold">
-                {name}
-              </p>
-            </figure>
-          ))}
         </div>
       </div>
     </section>
@@ -104,23 +142,13 @@ export function GoogleReviews() {
 }
 
 export function Review({ type }: { type: keyof typeof reviews }) {
-  const { name, job, quote } = reviews[type];
   return (
-    <figure className="border-l-4 border-[#46afd4] pl-5 sm:pl-8">
-      <blockquote className="text-balance text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
-        “{quote}”
+    <figure className="border-l-4 border-[#46afd4] pl-4 sm:pl-5">
+      <p className="mb-2 text-sm font-semibold">Google review excerpt · {reviews[type].job}</p>
+      <blockquote className="text-balance text-xl font-medium leading-snug sm:text-2xl">
+        “{reviews[type].quote}”
       </blockquote>
-      <figcaption className="mt-4 text-base">
-        <strong>{name}</strong> · {job}
-        <a
-          href={google.url}
-          className="mt-2 block w-fit text-sm underline underline-offset-4 hover:no-underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Read reviews on Google
-        </a>
-      </figcaption>
+      <figcaption className="mt-3 text-sm font-semibold">{reviews[type].name}</figcaption>
     </figure>
   );
 }

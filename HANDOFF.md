@@ -37,7 +37,7 @@ Use the existing paths above as final URLs on the verified production domain onl
 
 1. Export 30 complete days from the actual Ads account, including existing final URLs, spend, click and conversion breakdowns, devices and search terms. GHL displayed sample Ads data. Verify call assets, schedules and after-hours handling. Preserve old destinations for rollback.
 2. GHL shows (855) 770-6237 forwarding to (814) 635-5500 with a 20-second timeout. Test connection and missed calls separately. The published Website Form workflow has an internal SMS labeled Website Chat Widget and signed Ezclick; verify wording and recipients before coordinated tests.
-3. Test water and mold separately with distinct campaign markers. The iframe and direct fallback receive allowlisted attribution parameters and `landing_service`; check what is saved on the actual GHL record. The redirect uses the website custom value (currently www.igkrestoration.com without a scheme) plus /thank-you. Verify the resulting absolute URL, consent, notification and workflow delivery.
+3. Test water and mold separately with distinct campaign markers. The iframe receives allowlisted attribution parameters and `landing_service`; check what is saved on the actual GHL record. The redirect uses the website custom value (currently www.igkrestoration.com without a scheme) plus /thank-you. Verify the resulting absolute URL, consent, notification and workflow delivery.
 4. Validate the actual iframe success message before mapping any conversion. Verify one event per accepted lead and none for failed validation, reloads or direct thank-you visits. Keep contact fields out of analytics. Check real phones and production page speed before switching paid traffic.
 5. Check routing and delivery for the first 48 hours. Weekly, reconcile calls and forms by unique job and service. Compare spend per qualified inquiry and per confirmed booked job after 30 days. Keep unknown attribution separate and report no outcomes instead of zero cost when there are no jobs.
 
@@ -135,3 +135,7 @@ This replaces the earlier custom estimate form and supersedes its submission/val
 - Removed the repeated estimate heading immediately above the embedded form.
 - Failed vendor embed-script loads now remove the failed script node, allowing a fresh load on a later route instead of permanently skipping retries.
 - GHL on-submit uses `{{ custom_values.company_website_link }}/thank-you`; confirm its resolved domain before launch. Built-in email notification and autoresponder are off; separate workflow delivery and CRM creation still require a controlled test. No test submission or outbound notification was sent.
+
+
+## Review and estimate experience — December 11
+The hero rating jumps to on-page feedback on the homepage and all six service pages. Named quotes are labeled by the work reviewed; the Google rating is a dated business-wide snapshot. Do not imply that a general review or stock photo documents a specific project. Review actions lead directly to the same page’s GHL estimate form or call number. The form help disclosure now offers a phone estimate if the embed fails. A request does not confirm an appointment. Keep the December 11 snapshot source above for future checks.

@@ -6,7 +6,7 @@ import { trackEstimateClick } from "@/lib/tracking";
 import { CallButton } from "./call-button";
 import { btnBase, btnOutline, btnOutlineOnDark, btnPrimary } from "./button-styles";
 
-type Placement = "hero" | "mobile" | "closing";
+type Placement = "hero" | "mobile" | "closing" | "reviews";
 
 export function ServiceActions({ service, placement }: { service: Service; placement: Placement }) {
   const mobile = placement === "mobile";

@@ -57,8 +57,8 @@ function HomePage() {
             or mold?
           </h1>
           <p className="response-deck">
-            We remove water, dry your property, and clean up mold. Isaac will explain the work and
-            give you a free estimate before you decide.
+            Isaac Khallouf owns and operates IGK in Huntingdon. We remove water, dry homes and clean
+            up mold. You’ll get a free estimate before you decide on the work.
           </p>
           <div data-primary-actions className="response-actions">
             <CallButton source="home_hero" />

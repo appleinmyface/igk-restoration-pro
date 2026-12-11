@@ -123,7 +123,7 @@ test("ad attribution follows the estimate path without leaking unrelated query f
         /(?:src|href)="(https:\/\/link\.marketingpioneers\.com\/widget\/form\/[^"]+)"/g,
       ),
     ];
-    assert.equal(targets.length, 2);
+    assert.equal(targets.length, 1, "Only the embedded form contacts the CRM");
     for (const [, destination] of targets) {
       const { searchParams } = new URL(destination);
       assert.equal(searchParams.get("utm_source"), "google");
@@ -134,5 +134,32 @@ test("ad attribution follows the estimate path without leaking unrelated query f
     }
     assert.match(html, /href="[^"]*gclid=[^"]+#estimate"/);
     assert.ok(html.includes(`rel="canonical" href="https://igkrestoration.com${path}"`));
+  }
+});
+
+test("reviews lead to an estimate without taking visitors away from the landing page", async () => {
+  for (const path of [
+    "/",
+    "/water-damage-restoration",
+    "/mold-remediation",
+    "/fire-damage-restoration",
+    "/smoke-restoration",
+    "/odor-control",
+    "/crime-scene-restoration",
+  ]) {
+    const response = await server.fetch(
+      new Request(`https://igkrestoration.com${path}?gclid=review-test`),
+    );
+    const html = await response.text();
+    const block = html.match(/<(section|aside) id="reviews"[\s\S]*?<\/\1>/)?.[0];
+    assert.ok(block, path);
+    assert.match(html, /href="#reviews"/);
+    assert.ok(block.includes(`href="${path}?gclid=review-test#estimate"`), path);
+    assert.match(block, /href="tel:/);
+    assert.doesNotMatch(block, /href="https?:|target="_blank"/);
+    assert.doesNotMatch(
+      html,
+      /Read reviews on Google|href="https:\/\/link\.marketingpioneers\.com\/widget\/form/,
+    );
   }
 });

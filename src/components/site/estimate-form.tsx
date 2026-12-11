@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "@tanstack/react-router";
+import { CallButton } from "./call-button";
 import { formDestination, watchForm } from "@/lib/tracking";
 
 const FORM_URL = "https://link.marketingpioneers.com/widget/form/Qz2uo54Os6ieFxPWa930";
@@ -61,18 +62,17 @@ export function EstimateForm({
         data-cookie-consent-provider="auto"
         title="Website Form"
       />
-      <p className="p-4 text-sm leading-relaxed text-muted-foreground">
-        Trouble viewing the form?{" "}
-        <a
-          href={destination}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-accent underline underline-offset-4"
-        >
-          Open the estimate form in a new tab
-        </a>
-        .
-      </p>
+      <details className="mx-4 mb-3 border-t border-border text-sm">
+        <summary className="w-fit cursor-pointer py-3 font-semibold text-accent underline underline-offset-4">
+          Trouble using the form?
+        </summary>
+        <p className="mb-1">You can request the same estimate by phone.</p>
+        <CallButton
+          source={`${service ?? "general"}_form_help`}
+          variant="text"
+          className="min-h-11 text-primary"
+        />
+      </details>
     </div>
   );
 }

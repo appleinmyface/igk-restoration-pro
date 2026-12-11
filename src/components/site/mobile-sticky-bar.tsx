@@ -11,10 +11,17 @@ export function MobileStickyBar() {
   useEffect(() => {
     const main = document.getElementById("main");
     if (!main) return;
-    let groups: Element[] = [];
-    let form: Element | null = null;
+    let pending = 0;
+    const mobile = window.matchMedia("(max-width: 767px)");
     const footer = document.querySelector("footer");
     function update() {
+      pending = 0;
+      if (!mobile.matches || !main) {
+        setBar(null);
+        return;
+      }
+      const groups = Array.from(main.querySelectorAll("[data-primary-actions]"));
+      const form = main.querySelector("#estimate");
       const passed = !groups[0] || groups[0].getBoundingClientRect().bottom < 72;
       const rect = form?.getBoundingClientRect();
       const nearForm = rect && rect.top <= window.innerHeight && rect.bottom > 72;
@@ -24,25 +31,30 @@ export function MobileStickyBar() {
         return rect.top < window.innerHeight && rect.bottom > 72;
       });
       const show = passed && !nearForm && !nearFooter && !visibleActions;
-      setBar(show ? { page: pathname, inline: Boolean(form) } : null);
+      const inline = Boolean(form);
+      setBar((prev) =>
+        !show
+          ? null
+          : prev?.page === pathname && prev.inline === inline
+            ? prev
+            : { page: pathname, inline },
+      );
     }
-    const observer = new IntersectionObserver(update, { rootMargin: "-72px 0px 0px" });
-    // The router can update the URL before the new outlet has mounted.
-    // Rebind when it replaces the previous page's actions and form.
-    function bind() {
-      if (!main) return;
-      observer.disconnect();
-      groups = Array.from(main.querySelectorAll("[data-primary-actions]"));
-      form = main.querySelector("#estimate");
-      for (const el of [...groups, form, footer]) if (el) observer.observe(el);
-      update();
+    // Measure the current outlet after navigation, scroll restoration and iframe resize.
+    // Only measuring intersection changes can miss a jump across the whole hero.
+    function schedule() {
+      if (!pending) pending = requestAnimationFrame(update);
     }
-    const changes = new MutationObserver(bind);
-    changes.observe(main, { childList: true, subtree: true });
-    bind();
+    const resize = new ResizeObserver(schedule);
+    resize.observe(main);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
     return () => {
-      changes.disconnect();
-      observer.disconnect();
+      cancelAnimationFrame(pending);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      resize.disconnect();
     };
   }, [pathname]);
   if (bar?.page !== pathname) return null;

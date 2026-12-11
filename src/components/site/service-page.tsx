@@ -42,7 +42,7 @@ export function ServicePage({ service }: { service: Service }) {
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
               {service.intro}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div data-primary-actions className="mt-8 flex flex-col gap-3 sm:flex-row">
               {!service.emergency && estimateLink}
               <CallButton
                 source={`${service.slug}_hero`}
@@ -80,7 +80,7 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
         </div>
       </section>
-      {hasEstimate && <EstimateSection service={service.name} />}
+      {hasEstimate && <EstimateSection />}
       <section
         className="site-container section-space grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20"
         aria-labelledby="situations-heading"

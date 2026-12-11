@@ -28,10 +28,10 @@ function NotFoundComponent() {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
-            to="/"
+            to="/service-areas"
             className="inline-flex items-center justify-center rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            View service areas
           </Link>
           <a
             href="tel:+18557706237"
@@ -147,7 +147,7 @@ function RootComponent() {
         </a>
         <SiteHeader />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <main id="main" className="flex-1 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-0">
+        <main id="main" className="flex-1">
           <Outlet />
         </main>
         <SiteFooter />

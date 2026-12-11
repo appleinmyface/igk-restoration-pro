@@ -1,16 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, BadgeCheck, MapPin, Check, Star } from "lucide-react";
+import { ArrowRight, MapPin, Clock, ClipboardCheck, Building2 } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
-import { BUSINESS, ISAAC_PHOTO_URL } from "@/lib/business";
-import { SERVICES } from "@/lib/services";
+import { ISAAC_PHOTO_URL, SITE_URL } from "@/lib/business";
 import { CallButton } from "@/components/site/call-button";
 import { EstimateSection } from "@/components/site/estimate-section";
 import { FaqList } from "@/components/site/faq-list";
-import { CtaBand } from "@/components/site/cta-band";
-import { ICONS } from "@/components/site/service-icons";
-import { btnBase } from "@/components/site/button-styles";
+import { ServiceChoices } from "@/components/site/service-choices";
+import { Coverage } from "@/components/site/coverage";
+import { Review } from "@/components/site/review";
+import { btnBase, btnOutlineOnDark } from "@/components/site/button-styles";
 
+const HERO_IMAGE = "/moisture-inspection.webp";
 export const Route = createFileRoute("/")({
   head: () =>
     seoHead({
@@ -18,329 +19,118 @@ export const Route = createFileRoute("/")({
       description:
         "Local water damage and mold restoration in Huntingdon, PA. Call (855) 770-6237 for 24/7 emergency help or request a free estimate.",
       path: "/",
-      image: { url: ISAAC_PHOTO_URL },
+      image: { url: SITE_URL + HERO_IMAGE },
       schemas: [localBusinessSchema()],
     }),
   component: HomePage,
 });
 
-const secondaryServices = SERVICES.filter(
-  (s) => !["water-damage-restoration", "mold-remediation"].includes(s.slug),
-);
-
-const processSteps = [
+const questions = [
   {
-    title: "Tell us what happened",
-    body: "Call IGK and describe the damage and your location.",
+    question: "What should I tell you?",
+    answer:
+      "Start with your town, what you noticed, and when it started. If water is still coming in, tell us when you call. You don’t need to know the cause.",
   },
   {
-    title: "Arrange an assessment",
-    body: "Discuss the response and arrange a property assessment.",
+    question: "Is the estimate free?",
+    answer:
+      "Yes. We’ll explain what we found, what we recommend, and the cost before you decide whether to go ahead.",
   },
   {
-    title: "Review the estimate",
-    body: "Understand the recommended work before you approve it.",
+    question: "When is my visit confirmed?",
+    answer:
+      "Sending a request doesn’t book a visit. We’ll contact you to agree on a date and time. For urgent damage, call us any time.",
   },
 ];
-
-const homeFaqs = [
-  {
-    question: "Are you available 24/7?",
-    answer: `Yes. Emergency services are available 24/7. Call ${BUSINESS.phoneDisplay}. For non-urgent requests, our regular hours are Monday through Saturday, 7:30 AM to 5:00 PM. We are closed Sundays.`,
-  },
-  {
-    question: "Are estimates free?",
-    answer:
-      "Yes. IGK offers free estimates. We'll assess the property and explain the recommended work before you decide.",
-  },
-  {
-    question: "Do you serve my community?",
-    answer:
-      "We serve communities across central Pennsylvania, listed on our service areas page. If your town isn't listed or you're unsure, call us and we'll confirm coverage.",
-  },
-  {
-    question: "Do you work on commercial properties too?",
-    answer:
-      "Yes. IGK serves both residential and commercial property owners. Tell us about the property when you call so we can plan accordingly.",
-  },
-  {
-    question: "Who will I be working with?",
-    answer:
-      "Isaac Khallouf, the owner, is your main point of contact. He has over five years of restoration experience and holds IICRC certifications.",
-  },
-];
-
-// Customer story source checked December 9, 2026; outcomes are attributed to the reviewer.
-const REVIEW_SOURCE =
-  "https://backend.leadconnectorhq.com/appengine/reviews/get_widget/BMHjQ7CGtQe3MT4DLHuT";
-
 function HomePage() {
   return (
     <>
       <section className="response-hero" aria-labelledby="home-heading">
-        <div className="response-portrait">
-          <img
-            src={ISAAC_PHOTO_URL}
-            alt="Isaac Khallouf, owner of IGK Restoration Services"
-            fetchPriority="high"
-          />
-        </div>
         <div className="site-container response-layout">
           <p className="response-location">
-            <MapPin size={17} aria-hidden="true" /> Huntingdon, PA · Central Pennsylvania
+            <MapPin size={17} aria-hidden="true" />
+            Huntingdon, PA · Central Pennsylvania
           </p>
           <h1 id="home-heading">
-            Water damage &amp;
+            Water damage
             <br />
-            mold restoration
+            or mold?
           </h1>
           <p className="response-deck">
-            IGK owner Isaac Khallouf and his team help you figure out what can be saved and explain
-            the work before you approve it.
+            We remove water, dry your property, and clean up mold. Isaac will explain the work and
+            give you a free estimate before you decide.
           </p>
-          <div id="home-actions" className="response-actions">
+          <div data-primary-actions className="response-actions">
             <CallButton source="home_hero" />
-            <Link
-              to="/"
-              hash="estimate"
-              className={`${btnBase} border border-white/75 hover:bg-white hover:text-primary`}
-            >
-              Get a free estimate <ArrowUpRight size={17} aria-hidden="true" />
+            <Link to="/" hash="estimate" className={`${btnBase} ${btnOutlineOnDark}`}>
+              Get a free estimate <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
           <p className="response-note">
-            <span aria-hidden="true" /> 24/7 emergency help by phone
+            <span aria-hidden="true" />
+            24/7 emergency calls
           </p>
         </div>
-      </section>
-
-      <section className="site-container editorial-space" aria-labelledby="services-heading">
-        <p className="eyebrow">Restoration services</p>
-        <h2 id="services-heading" className="section-heading mt-3">
-          What are you seeing?
-        </h2>
-        <div className="mt-7 grid gap-6 md:grid-cols-2">
-          <article className="border-t-2 border-[#25819a] pt-5">
-            <h3 className="text-xl font-semibold text-primary">
-              <Link to="/water-damage-restoration" className="hover:text-accent">
-                Standing water or soaked floors{" "}
-                <ArrowUpRight className="inline text-accent" size={18} aria-hidden="true" />
-              </Link>
-            </h3>
-            <p className="my-3 max-w-lg text-muted-foreground">
-              After a burst pipe, appliance leak, or basement flood, IGK can remove standing water
-              and assess what needs drying.
-            </p>
-            <CallButton
-              source="home_water_feature"
-              variant="text"
-              className="min-h-11 text-accent"
-              label="Call for water damage help"
-            />
-          </article>
-          <article className="border-t-2 border-[#779a54] pt-5">
-            <h3 className="text-xl font-semibold text-primary">
-              <Link to="/mold-remediation" className="hover:text-accent">
-                Visible mold or a recurring musty smell{" "}
-                <ArrowUpRight className="inline text-accent" size={18} aria-hidden="true" />
-              </Link>
-            </h3>
-            <p className="my-3 max-w-lg text-muted-foreground">
-              Tell us where you’ve noticed it. IGK can assess the moisture and explain whether
-              containment or removal is needed.
-            </p>
-            <Link to="/" hash="estimate" className="link-arrow min-h-11">
-              Request a mold estimate <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          </article>
+        <div className="response-photo">
+          <img
+            src={HERO_IMAGE}
+            alt="A technician checking a stained wall with a moisture meter"
+            width={1025}
+            height={625}
+            fetchPriority="high"
+          />
         </div>
       </section>
-
-      <section id="reviews" className="customer-story scroll-mt-28" aria-labelledby="story-heading">
-        <div className="site-container editorial-space grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-          <div>
-            <p className="eyebrow !text-sky-200">02 / A customer’s experience</p>
-            <h2 id="story-heading" className="section-heading !text-white mt-4">
-              An old basement.
-              <br />A sewage backup.
-              <br />
-              Help that followed through.
-            </h2>
-            <p className="mt-5 text-sm leading-relaxed text-sky-100">
-              Sharon Benson described hiring IGK to clean and disinfect a damp stone basement after
-              a sewage backup.
-            </p>
-            <p className="mt-5 text-xs text-sky-200">
-              Customer-reported experience · Basement cleanup
-            </p>
-          </div>
-          <div className="story-detail">
-            <div className="flex gap-1 text-[#ffbd70]" aria-label="5 out of 5 stars">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star key={star} size={18} fill="currentColor" aria-hidden="true" />
-              ))}
-            </div>
-            <blockquote className="story-quote">
-              “He showed up when he said he would, explained everything that needed to be done”
-            </blockquote>
-            <p className="mt-5 text-sm font-semibold text-white">
-              Sharon Benson <span className="font-normal text-sky-200">/ Review excerpt</span>
-            </p>
-            <dl className="story-outcomes">
-              <div>
-                <dt>The situation</dt>
-                <dd>A sewage backup and mold in an older basement.</dd>
-              </div>
-              <div>
-                <dt>Her experience</dt>
-                <dd>
-                  She reported that the work matched Isaac’s explanation and left the basement
-                  cleaner and disinfected.
-                </dd>
-              </div>
-            </dl>
-            <a
-              href={REVIEW_SOURCE}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-xs text-sky-200 underline underline-offset-4"
-            >
-              Read the original customer reviews <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="site-container editorial-space owner-editorial"
-        aria-labelledby="owner-heading"
-      >
-        <div>
-          <p className="eyebrow">03 / The person behind IGK</p>
-          <h2 id="owner-heading" className="section-heading mt-4">
-            A local owner.
-            <br />
-            Someone you can
-            <br />
-            <span className="text-accent">actually talk to.</span>
-          </h2>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">
-            Isaac Khallouf brings over five years of restoration experience to IGK. He explains what
-            he finds, discusses the work involved, and helps you make an informed decision.
-          </p>
-          <div className="owner-byline">
+      <ul className="proof-strip" aria-label="Service details">
+        <li>
+          <Clock />
+          24/7 emergency calls
+        </li>
+        <li>
+          <ClipboardCheck />
+          Free estimates
+        </li>
+        <li>
+          <Building2 />
+          Homes and businesses
+        </li>
+      </ul>
+      <ServiceChoices />
+      <section id="reviews" className="bg-primary text-white">
+        <div className="site-container grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
+          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
             <img
               src={ISAAC_PHOTO_URL}
-              alt=""
+              alt="Isaac Khallouf"
+              className="aspect-[4/5] w-32 rounded-xl object-cover object-top sm:w-44"
               loading="lazy"
-              width={72}
-              height={72}
-              className="size-[72px] rounded-full object-cover object-top"
+              width={176}
+              height={220}
             />
             <div>
-              <p className="font-semibold text-primary">Isaac Khallouf</p>
-              <p className="mt-1 text-xs text-muted-foreground">Owner · Huntingdon, Pennsylvania</p>
+              <p className="text-sm font-semibold text-sky-200">Owner and operator</p>
+              <h2 className="mt-1 text-3xl font-bold">Isaac Khallouf</h2>
+              <p className="mt-3 leading-relaxed text-white/90">
+                Isaac is your point of contact. He’ll show you where the damage extends and explain
+                what can be saved.
+              </p>
+              <Link
+                to="/about"
+                className="mt-5 inline-flex items-center gap-2 font-bold hover:underline"
+              >
+                Meet Isaac <ArrowRight size={17} />
+              </Link>
             </div>
           </div>
-          <Link to="/about" className="link-arrow mt-6">
-            More about Isaac &amp; IGK <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="owner-training">
-          <BadgeCheck size={32} className="text-accent" aria-hidden="true" />
-          <h3 className="mt-5 text-xl font-semibold text-primary">
-            Experience backed by training.
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Isaac’s professional credentials include:
-          </p>
-          <ul className="mt-5 divide-y divide-border">
-            {BUSINESS.certifications.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 py-3 text-sm leading-relaxed text-muted-foreground"
-              >
-                <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
+          <Review type="basement" />
         </div>
       </section>
-
-      <section className="additional-services" aria-labelledby="additional-heading">
-        <div className="site-container grid gap-8 py-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-          <div>
-            <p className="eyebrow">More ways we help</p>
-            <h2 id="additional-heading" className="mt-4 text-2xl font-semibold text-primary">
-              Damage takes different forms.
-              <br />
-              So does the work.
-            </h2>
-          </div>
-          <ul className="grid gap-x-8 sm:grid-cols-2">
-            {secondaryServices.map((service) => {
-              const Icon = ICONS[service.icon];
-              return (
-                <li key={service.slug}>
-                  <Link to={service.path} className="additional-service-link">
-                    <Icon size={20} aria-hidden="true" />
-                    <span>{service.name}</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+      <section className="site-container section-space grid gap-8 md:grid-cols-[1fr_1.45fr]">
+        <h2 className="section-heading">What happens next?</h2>
+        <FaqList items={questions} idPrefix="home" />
       </section>
-
-      <section
-        className="home-process site-container editorial-space"
-        aria-labelledby="process-heading"
-      >
-        <div className="editorial-heading">
-          <p className="eyebrow">Getting started</p>
-          <h2 id="process-heading" className="section-heading">
-            Three steps. A clear plan.
-          </h2>
-        </div>
-        <ol className="editorial-process">
-          {processSteps.map((step, index) => (
-            <li key={step.title}>
-              <span className="editorial-process-number">0{index + 1}</span>
-              <h3 className="mt-4 text-lg font-semibold text-primary">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <aside className="coverage-summary" aria-label="Service coverage">
-        <div className="site-container flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex items-center gap-3 text-sm leading-relaxed text-primary">
-            <MapPin size={20} className="shrink-0 text-accent" aria-hidden="true" />
-            <span>
-              Based in <strong>Huntingdon.</strong> Serving Central Pennsylvania.
-            </span>
-          </p>
-          <Link to="/service-areas" className="link-arrow shrink-0">
-            View service areas <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      </aside>
-
-      <section className="home-faq site-container editorial-space" aria-labelledby="faq-heading">
-        <div>
-          <p className="eyebrow">Before you reach out</p>
-          <h2 id="faq-heading" className="section-heading mt-4">
-            Before you get started.
-          </h2>
-        </div>
-        <FaqList items={homeFaqs.slice(0, 3)} idPrefix="home" />
-      </section>
+      <Coverage />
       <EstimateSection />
-      <CtaBand source="home_final" title="Start with a conversation about your property." />
     </>
   );
 }

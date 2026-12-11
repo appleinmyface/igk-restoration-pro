@@ -45,7 +45,7 @@ export function EstimateForm() {
         data-cookie-consent-provider="auto"
         title="Website Form"
       />
-      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+      <p className="p-4 text-sm leading-relaxed text-muted-foreground">
         Trouble viewing the form?{" "}
         <a
           href={FORM_URL}

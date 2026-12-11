@@ -57,12 +57,8 @@ export function SiteHeader() {
         }
       }}
     >
-      <div className="site-container flex h-[72px] items-center justify-between gap-3 lg:h-[88px]">
-        <Link
-          to="/"
-          aria-label="IGK Restoration Services home"
-          className="flex max-sm:[&_.uppercase]:hidden"
-        >
+      <div className="site-container flex min-h-[72px] items-center justify-between gap-3 lg:min-h-[84px]">
+        <Link to="/" aria-label="IGK Restoration Services home" className="flex min-w-0">
           <Brand />
         </Link>
         <button
@@ -111,7 +107,7 @@ export function SiteHeader() {
               <div
                 hidden={group !== name}
                 id={`navigation-${index}`}
-                className="rounded-2xl bg-white p-2 lg:absolute lg:left-1/2 lg:top-full lg:mt-3 lg:w-[32rem] lg:-translate-x-1/2 lg:border lg:border-border lg:p-4 lg:shadow-[0_18px_48px_-16px_#102f4545]"
+                className="rounded-2xl bg-white p-2 lg:absolute lg:left-1/2 lg:top-full lg:mt-3 lg:max-h-[calc(100dvh-7rem)] lg:overflow-auto lg:w-[32rem] lg:-translate-x-1/2 lg:border lg:border-border lg:p-4 lg:shadow-[0_18px_48px_-16px_#102f4545]"
               >
                 {name === "Services" ? (
                   <div className="grid sm:grid-cols-2">
@@ -141,7 +137,7 @@ export function SiteHeader() {
                       All service areas
                       <ArrowUpRight className="ml-auto" size={16} />
                     </Link>
-                    <div className="mt-2 grid grid-cols-2 sm:grid-cols-3">
+                    <div className="mt-2 grid min-[380px]:grid-cols-2 sm:grid-cols-3">
                       {LOCATIONS.map((area) => (
                         <Link
                           key={area.slug}
@@ -171,7 +167,7 @@ export function SiteHeader() {
             Contact
           </Link>
         </nav>
-        <div className="hidden items-center gap-4 sm:ml-auto sm:flex lg:ml-0">
+        <div className="hidden items-center gap-4 md:ml-auto md:flex lg:ml-0">
           <span className="hidden text-xs font-semibold text-accent xl:block">
             24/7 emergency help
           </span>

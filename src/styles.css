@@ -44,24 +44,24 @@
 :root {
   --radius: 1rem;
   --background: #ffffff;
-  --foreground: #263341;
+  --foreground: #30465d;
   --card: #ffffff;
-  --card-foreground: #263341;
+  --card-foreground: #30465d;
   --popover: #ffffff;
-  --popover-foreground: #263341;
+  --popover-foreground: #30465d;
   --primary: #15356f;
   --primary-foreground: #ffffff;
-  --secondary: #eaf5ff;
+  --secondary: #eaf6fa;
   --secondary-foreground: #15356f;
   --muted: #f6f9fc;
   --muted-foreground: #5b6775;
-  --accent: #096d91;
+  --accent: #086485;
   --accent-foreground: #ffffff;
   --destructive: #be3030;
   --destructive-foreground: #ffffff;
-  --border: #dbe5f0;
+  --border: #cedbe4;
   --input: #cbd3dc;
-  --ring: #096d91;
+  --ring: #086485;
   --flame: #e96831;
   --navy-deep: #0d2038;
 }
@@ -132,17 +132,17 @@
     margin-inline: auto;
   }
   .eyebrow {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     line-height: 1.6;
     font-weight: 700;
-    letter-spacing: 0.19em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent);
   }
   .section-heading {
     font-size: clamp(2rem, 3.4vw, 3.1rem);
     line-height: 1.15;
-    font-weight: 650;
+    font-weight: 700;
     color: var(--primary);
   }
   .surface-panel {
@@ -432,7 +432,7 @@
 .signature-intro h1 {
   margin-top: 1.25rem;
   font-size: clamp(2.5rem, 4.4vw, 4.1rem);
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.05em;
 }
@@ -482,7 +482,7 @@
 }
 .signature-name {
   font-size: 1.2rem;
-  font-weight: 650;
+  font-weight: 700;
 }
 .signature-role {
   margin-top: 0.3rem;
@@ -535,7 +535,7 @@
 .service-index {
   display: block;
   color: #17617c;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -543,7 +543,7 @@
 .service-editorial-copy h3 {
   margin-top: 1rem;
   font-size: clamp(1.6rem, 2.5vw, 2.25rem);
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.15;
   color: #15356f;
 }
@@ -575,7 +575,7 @@
 }
 .story-outcomes dt {
   color: #a7e2ec;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -630,7 +630,7 @@
   flex: 1;
 }
 .additional-service-link:hover {
-  color: #096d91;
+  color: #086485;
 }
 .editorial-process {
   display: grid;
@@ -642,7 +642,7 @@
 }
 .editorial-process-number {
   font-size: 1.75rem;
-  color: #096d91;
+  color: #086485;
   font-family: var(--font-display);
 }
 .coverage-editorial {
@@ -659,7 +659,7 @@
   background: #ffffffc9;
 }
 .coverage-town:hover {
-  border-color: #096d91;
+  border-color: #086485;
   background: #fff;
 }
 @media (min-width: 768px) {
@@ -755,25 +755,25 @@
   color: white;
   background: var(--hero-navy);
 }
-.response-portrait {
+.response-photo {
   position: absolute;
   inset: 0 0 0 auto;
-  width: min(60%, 70rem);
+  width: min(64%, 76rem);
   z-index: -1;
 }
-.response-portrait img {
+.response-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 16%;
+  object-position: 40% 46%;
 }
-.response-portrait::after {
+.response-photo::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--hero-navy), rgb(7 30 60 / 76%) 25%, rgb(7 30 60 / 14%) 51%),
-    linear-gradient(0deg, rgb(7 30 60 / 45%), transparent 45%);
+    linear-gradient(90deg, var(--hero-navy), rgb(7 30 60 / 78%) 27%, rgb(7 30 60 / 16%) 41%),
+    linear-gradient(0deg, rgb(7 30 60 / 48%), transparent 45%);
 }
 .response-layout {
   padding-block: clamp(4rem, 7vw, 7.5rem);
@@ -796,7 +796,7 @@
   margin-block: 1.25rem;
   font-size: clamp(2.5rem, 5.25vw, 4.875rem);
   letter-spacing: -0.052em;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.05;
 }
 .response-deck {
@@ -831,31 +831,42 @@
   border-radius: 50%;
   background: #a5dc67;
 }
+.proof-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 7vw, 8rem);
+  padding: 1.25rem;
+  background: var(--secondary);
+  color: var(--primary);
+  font-weight: 600;
+}
+.proof-strip li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.proof-strip svg {
+  color: var(--accent);
+  width: 1.35rem;
+}
+@media (min-width: 54.01rem) {
+  .response-note {
+    display: none;
+  }
+}
 @media (min-width: 120rem) {
-  .response-portrait {
+  .response-photo {
     right: calc(50% - 60rem);
     mask-image: linear-gradient(90deg, black 80%, transparent);
   }
 }
 @media (max-width: 54rem) {
-  .response-portrait {
-    width: 100%;
-    height: clamp(17rem, 75vw, 25rem);
-    inset: 0 0 auto;
-  }
-  .response-portrait::after {
-    background: linear-gradient(
-      0deg,
-      var(--hero-navy) 0%,
-      rgb(7 30 60 / 80%) 21%,
-      rgb(7 30 60 / 8%) 55%
-    );
-  }
   .response-layout {
-    padding-block: clamp(14rem, 61vw, 20.5rem) 2.5rem;
+    padding-block: 2.5rem 0;
   }
   .response-layout h1 {
-    font-size: clamp(1.875rem, 10vw, 3.75rem);
+    font-size: clamp(2.25rem, 11vw, 3.75rem);
     margin-block: 0.875rem;
   }
   .response-deck {
@@ -864,6 +875,20 @@
   .response-actions {
     margin-top: 1.25rem;
   }
+  .response-photo {
+    position: relative;
+    width: 100%;
+    height: clamp(13rem, 57vw, 23rem);
+  }
+  .response-photo img {
+    object-position: 55% 45%;
+  }
+  .response-photo::after {
+    background: linear-gradient(var(--hero-navy), rgb(7 30 60 / 14%) 38%);
+  }
+  .proof-strip {
+    display: none;
+  }
 }
 @media (max-width: 32rem) {
   .response-actions {
@@ -871,5 +896,24 @@
   }
   .response-note {
     justify-content: center;
+  }
+}
+footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline: 3px solid #15356f;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px white;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
   }
 }

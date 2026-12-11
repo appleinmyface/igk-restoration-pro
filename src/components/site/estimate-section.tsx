@@ -1,63 +1,57 @@
-import { BadgeCheck, Check, MapPin } from "lucide-react";
-import { BUSINESS } from "@/lib/business";
+import { Mail, MapPin } from "lucide-react";
+import { BUSINESS, HOURS } from "@/lib/business";
 import { CallButton } from "./call-button";
 import { EstimateForm } from "./estimate-form";
 
-export function EstimateSection({ service }: { service?: string }) {
+export function EstimateSection({ contact = false, town }: { contact?: boolean; town?: string }) {
+  const Heading = contact ? "h1" : "h2";
   return (
-    <section
-      id="estimate"
-      className="border-y border-border bg-secondary/30 scroll-mt-28"
-      aria-labelledby="estimate-heading"
-    >
-      <div className="site-container grid gap-8 py-12 md:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <div className="lg:pt-4">
-          <p className="eyebrow">A clear next step</p>
-          <h2 id="estimate-heading" className="section-heading mt-4">
-            Request an estimate.
-            <br />
-            Talk with IGK.
-          </h2>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Request a free estimate for {service ? service.toLowerCase() : "your home or business"}.
-            Tell us what you’ve noticed and where you need help.
+    <section className="border-t border-border bg-[#f4f9fc]" aria-labelledby="estimate-heading">
+      <div className="site-container grid items-start gap-8 py-12 md:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="lg:sticky lg:top-32">
+          <p className="eyebrow">
+            {contact ? "Contact IGK" : town ? `Help in ${town}, PA` : "24/7 emergency calls"}
           </p>
-          <ul className="mt-7 space-y-4 text-sm text-primary">
-            <li className="flex gap-3">
-              <MapPin size={19} className="shrink-0 text-accent" />
-              Based in Huntingdon. Serving Central Pennsylvania.
-            </li>
-            <li className="flex gap-3">
-              <BadgeCheck size={19} className="shrink-0 text-accent" />
-              Owner Isaac Khallouf has over five years of restoration experience.
-            </li>
-            <li className="flex gap-3">
-              <Check size={19} className="shrink-0 text-accent" />
-              Discuss the recommended work before deciding.
-            </li>
-          </ul>
-          <div className="mt-8 rounded-xl border border-border bg-white p-5">
-            <p className="font-semibold text-primary">Damage needs urgent attention?</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Call for 24/7 emergency help. Don’t wait for a form response.
-            </p>
-            <CallButton
-              source="estimate_section"
-              variant="text"
-              label={BUSINESS.phoneDisplay}
-              className="mt-4 text-lg text-accent"
-            />
-          </div>
-          <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-            Regular hours: Monday–Saturday, 7:30 AM–5:00 PM. Sunday closed; emergency service
-            available 24/7.
+          <Heading id="estimate-heading" className="section-heading mt-3">
+            Need help now?
+          </Heading>
+          <p className="mt-4 max-w-md text-lg">
+            For urgent damage, call us any time. Don’t wait for a form reply.
           </p>
+          <CallButton
+            source={contact ? "contact_page" : "estimate_section"}
+            className="mt-6 w-full sm:w-auto"
+          />
+          <p className="mt-7 max-w-md">
+            For a free estimate, send your town and a short description. We’ll contact you to
+            arrange a visit.
+          </p>
+          <a
+            href={`mailto:${BUSINESS.email}`}
+            className="mt-4 inline-flex items-center gap-2 font-semibold text-accent hover:underline"
+          >
+            <Mail size={18} aria-hidden="true" />
+            {BUSINESS.email}
+          </a>
+          {contact && (
+            <div className="mt-6 border-t border-border pt-5">
+              <p className="mb-2 flex items-center gap-2 font-semibold text-primary">
+                <MapPin size={18} />
+                {BUSINESS.baseLocation}
+              </p>
+              {HOURS.map((row) => (
+                <p key={row.days}>
+                  {row.days}: {row.time}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
-        <div className="native-form-panel surface-panel friendly-panel p-3 sm:p-6">
-          <h3 className="px-3 text-xl font-semibold text-primary">Start with the details.</h3>
-          <p className="mb-2 mt-2 px-3 text-sm leading-relaxed text-muted-foreground">
-            This starts a conversation with IGK. An appointment is confirmed separately.
-          </p>
+        <div
+          id="estimate"
+          tabIndex={-1}
+          className="min-w-0 rounded-xl border border-border bg-white sm:px-4"
+        >
           <EstimateForm />
         </div>
       </div>

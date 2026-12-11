@@ -11,6 +11,19 @@ import { CallButton } from "./call-button";
 const groups = ["Services", "Service areas"] as const;
 type Group = (typeof groups)[number];
 
+function HomeLink({ className = "" }: { className?: string }) {
+  return (
+    <Link
+      to="/"
+      search={true}
+      activeOptions={{ exact: true, includeSearch: false }}
+      className={`flex min-h-12 min-w-11 shrink-0 items-center justify-center text-sm font-semibold underline-offset-4 hover:text-accent hover:underline aria-[current=page]:text-accent aria-[current=page]:underline ${className}`}
+    >
+      Home
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   const path = useLocation({ select: (location) => location.pathname });
   const header = useRef<HTMLElement>(null);
@@ -43,20 +56,25 @@ export function SiteHeader() {
     return (
       <header className="sticky top-0 z-50 border-b bg-white text-primary">
         <div className="site-container flex min-h-[72px] items-center justify-between gap-3 lg:min-h-[84px]">
-          <Link to="/" aria-label="IGK Restoration Services home" className="min-w-0">
+          <Link
+            to="/"
+            aria-label="IGK Restoration Services home"
+            className="flex min-w-0 max-[420px]:[&>span]:text-base"
+          >
             <Brand />
           </Link>
           <nav
             aria-label="Service information"
-            className="hidden items-center gap-7 text-sm font-semibold lg:flex"
+            className="ml-auto flex items-center gap-7 text-sm font-semibold lg:ml-0"
           >
-            <a href="#process" className="hover:underline">
+            <HomeLink />
+            <a href="#process" className="hidden hover:underline lg:block">
               How it works
             </a>
-            <a href="#coverage" className="hover:underline">
+            <a href="#coverage" className="hidden hover:underline lg:block">
               Service area
             </a>
-            <a href="#questions" className="hover:underline">
+            <a href="#questions" className="hidden hover:underline lg:block">
               FAQs
             </a>
           </nav>
@@ -96,13 +114,18 @@ export function SiteHeader() {
       }}
     >
       <div className="site-container flex min-h-[72px] items-center justify-between gap-3 lg:min-h-[84px]">
-        <Link to="/" aria-label="IGK Restoration Services home" className="flex min-w-0">
+        <Link
+          to="/"
+          aria-label="IGK Restoration Services home"
+          className="flex min-w-0 max-[420px]:[&>span]:text-base"
+        >
           <Brand />
         </Link>
+        <HomeLink className="ml-auto lg:hidden" />
         <button
           ref={toggle}
           type="button"
-          className="order-last grid size-11 shrink-0 place-items-center rounded-full border border-[#102f4533] lg:hidden"
+          className="order-last flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#102f4533] text-sm font-semibold min-[360px]:px-2.5 lg:hidden"
           aria-expanded={mobile}
           aria-controls="primary-menu"
           aria-label={mobile ? "Close menu" : "Open menu"}
@@ -112,12 +135,14 @@ export function SiteHeader() {
           }}
         >
           {mobile ? <X size={21} /> : <Menu size={21} />}
+          <span className="hidden min-[360px]:inline">{mobile ? "Close" : "Menu"}</span>
         </button>
         <nav
           id="primary-menu"
           aria-label="Primary"
           className={`${mobile ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-11rem)] overflow-y-auto border-b border-border bg-white px-5 py-3 text-sm font-semibold shadow-xl lg:static lg:flex lg:max-h-none lg:items-center lg:gap-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
+          <HomeLink className="hidden px-3 lg:flex" />
           {groups.map((name, index) => (
             <div
               key={name}
@@ -205,7 +230,7 @@ export function SiteHeader() {
             Contact
           </Link>
         </nav>
-        <div className="hidden items-center gap-4 md:ml-auto md:flex lg:ml-0">
+        <div className="hidden items-center gap-4 md:flex">
           <span className="hidden text-xs font-semibold text-accent xl:block">
             24/7 emergency help
           </span>

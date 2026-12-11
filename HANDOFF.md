@@ -27,9 +27,19 @@ Preview build only. The live domain has not been replaced.
 
 ## Integrations
 
-- **Estimate form (connected).** Submissions go through `src/lib/estimate.functions.ts`, a server function that posts to the lead-capture endpoint from the server. Success is shown only when that endpoint returns a success status; otherwise the form shows an error with the phone number. Name splits into first/last, ZIP or city fill the location field, and service plus description plus SMS consent go into the notes field. Custom CRM fields for service and description were not registered, so they live in the notes. The actual originating page is included. Client and server validation reject unusable phone numbers; a hidden honeypot rejects basic spam; upstream requests time out after 15 seconds. An HTTP success indicates endpoint acceptance, not proof of CRM contact creation or notification delivery. Confirm those end to end before launch.
+- **Estimate form.** The native Website Form is the public lead path. Legacy server helpers and their mock tests do not verify GHL delivery.
 - **Customer reviews.** The existing site’s embedded review widget was accessible on December 9, 2026. Three short, attributed excerpts now appear on the homepage with a source link. Aggregate rating/count remains omitted until reconciled with the current listing. Refresh the excerpts if the source changes.
-- **Tracking.** Phone clicks push a `phone_click` event to `window.dataLayer` (source-tagged). Successful form submissions push `form_submit_success`. No tags are installed. A phone click is not a completed call. Add one Tag Manager container if you want these collected.
+- **Tracking.** The site queues `phone_click` and `estimate_click` with a placement source. Neither event is a lead. No Google Ads tag or GTM container was added.
+
+## Service landing pages — 11 December 2026
+
+Use the existing paths above as final URLs on the verified production domain only after release. Water and fire prioritize calling. Mold, smoke and odor prioritize an estimate. Trauma offers a private call or minimal callback request. Keep the service data in `src/lib/services.ts`.
+
+1. Export 30 complete days from the actual Ads account, including existing final URLs, spend, click and conversion breakdowns, devices and search terms. GHL displayed sample Ads data. Verify call assets, schedules and after-hours handling. Preserve old destinations for rollback.
+2. GHL shows (855) 770-6237 forwarding to (814) 635-5500 with a 20-second timeout. Test connection and missed calls separately. The published Website Form workflow has an internal SMS labeled Website Chat Widget and signed Ezclick; verify wording and recipients before coordinated tests.
+3. Test water and mold separately with distinct campaign markers. The iframe and direct fallback receive allowlisted attribution parameters and `landing_service`; check what is saved on the actual GHL record. The redirect uses the website custom value (currently www.igkrestoration.com without a scheme) plus /thank-you. Verify the resulting absolute URL, consent, notification and workflow delivery.
+4. Validate the actual iframe success message before mapping any conversion. Verify one event per accepted lead and none for failed validation, reloads or direct thank-you visits. Keep contact fields out of analytics. Check real phones and production page speed before switching paid traffic.
+5. Check routing and delivery for the first 48 hours. Weekly, reconcile calls and forms by unique job and service. Compare spend per qualified inquiry and per confirmed booked job after 30 days. Keep unknown attribution separate and report no outcomes instead of zero cost when there are no jobs.
 
 ## Missing photos and assets
 
@@ -90,11 +100,11 @@ Preview build only. The live domain has not been replaced.
 
 ## Native GHL form — current submission integration
 
-This replaces the earlier custom estimate form and supersedes its submission/validation/tracking notes above. Every estimate location (home, water/mold landing pages, Contact, and all town pages) now embeds the exact owner-supplied Website Form, ID Qz2uo54Os6ieFxPWa930, from https://link.marketingpioneers.com/widget/form/Qz2uo54Os6ieFxPWa930.
+This replaces the earlier custom estimate form and supersedes its submission/validation/tracking notes above. Every estimate location (home, all six service landing pages, Contact, and all town pages) now embeds the exact owner-supplied Website Form, ID Qz2uo54Os6ieFxPWa930, from https://link.marketingpioneers.com/widget/form/Qz2uo54Os6ieFxPWa930.
 
 - Native GHL controls fields, consent, validation, confirmation/redirects, and connected workflows. Change these in GHL's form settings. No custom field/service prefilling is assumed.
 - The vendor form_embed.js script loads once on the client; all supplied data attributes are retained. Initial iframe height is 889px; the vendor script may resize it. A direct form link is available if the embed cannot load.
-- The public form no longer calls the custom LeadConnector tracking endpoint or emits the custom form_submit_success event. Legacy helper modules remain unused by the public form. Phone-click tracking is unchanged.
+- The public form no longer calls the custom LeadConnector tracking endpoint. The site listens for a `ghl-form-submit` array from the exact embedded window and origin, queuing `form_submit_success` once per mount. The simulated event test cannot prove that GHL emits this signal.
 - Check native form submission, confirmation behavior, CRM contact creation, workflow notifications, consent settings, and iframe resizing across client-side navigation in the GHL preview before launch. No live test lead was sent.
 
 ## Color and contrast refresh — December 9, 2026

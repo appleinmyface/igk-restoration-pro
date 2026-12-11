@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Clock, ClipboardCheck, Building2 } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
-import { ISAAC_PHOTO_URL, SITE_URL } from "@/lib/business";
+import { SITE_URL } from "@/lib/business";
 import { CallButton } from "@/components/site/call-button";
 import { EstimateSection } from "@/components/site/estimate-section";
 import { FaqList } from "@/components/site/faq-list";
@@ -10,6 +10,8 @@ import { ServiceChoices } from "@/components/site/service-choices";
 import { Coverage } from "@/components/site/coverage";
 import { GoogleReviews, ReviewLink } from "@/components/site/review";
 import { btnBase, btnOutlineOnDark } from "@/components/site/button-styles";
+
+import { OwnerVideo } from "@/components/site/owner-video";
 
 const HERO_IMAGE = "/moisture-inspection.webp";
 export const Route = createFileRoute("/")({
@@ -98,32 +100,32 @@ function HomePage() {
       </ul>
       <ServiceChoices />
       <GoogleReviews />
-      <section className="site-container section-space grid items-start gap-10 lg:grid-cols-[1fr_1.12fr] lg:gap-16">
-        <div className="flex items-start gap-4 sm:gap-6">
-          <img
-            src={ISAAC_PHOTO_URL}
-            alt="Isaac Khallouf"
-            className="aspect-[4/5] w-24 shrink-0 rounded-xl object-cover object-top sm:w-40"
-            loading="lazy"
-            width={160}
-            height={200}
-          />
-          <div>
-            <p className="text-sm font-semibold text-accent">Owner and operator</p>
-            <h2 className="mt-1 text-2xl font-bold text-primary sm:text-3xl">Isaac Khallouf</h2>
-            <p className="mt-3 leading-relaxed">
-              Isaac will show you where the damage extends, explain what can be saved and walk you
-              through the estimate.
-            </p>
-            <Link
-              to="/about"
-              className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-primary hover:underline"
-            >
-              Meet Isaac <ArrowRight size={17} />
-            </Link>
-          </div>
-        </div>
+      <section
+        aria-labelledby="meet-owner"
+        className="site-container section-space grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
+      >
         <div>
+          <p className="eyebrow">Owner and operator · Huntingdon, PA</p>
+          <h2 id="meet-owner" className="section-heading">
+            Meet Isaac Khallouf
+          </h2>
+          <p className="mt-4 max-w-lg leading-relaxed">
+            Before you invite someone into your home, it helps to know who’s coming. Here’s Isaac,
+            in his own words.
+          </p>
+          <Link
+            to="/"
+            search={true}
+            hash="estimate"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-primary hover:underline"
+          >
+            Request a free estimate <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+        <OwnerVideo />
+      </section>
+      <section className="border-t border-border">
+        <div className="site-container grid gap-3 py-10 lg:grid-cols-2 lg:gap-16">
           <h2 className="mb-4 text-2xl font-bold text-primary sm:text-3xl">What happens next?</h2>
           <FaqList items={questions} idPrefix="home" />
         </div>

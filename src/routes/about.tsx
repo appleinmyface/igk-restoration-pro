@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeCheck } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { BUSINESS, ISAAC_PHOTO_URL } from "@/lib/business";
+import { OwnerVideo } from "@/components/site/owner-video";
 import { Review } from "@/components/site/review";
 import { CallButton } from "@/components/site/call-button";
 import { btnBase, btnOutline } from "@/components/site/button-styles";
@@ -43,14 +44,7 @@ function AboutPage() {
               </Link>
             </div>
           </div>
-          <img
-            src={ISAAC_PHOTO_URL}
-            alt="Isaac Khallouf, owner of IGK Restoration Services"
-            width={600}
-            height={400}
-            fetchPriority="high"
-            className="aspect-[4/3] w-full rounded-xl object-cover object-[center_18%]"
-          />
+          <OwnerVideo priority />
         </div>
       </section>
       <section className="site-container section-space grid items-center gap-10 lg:grid-cols-2 lg:gap-16">

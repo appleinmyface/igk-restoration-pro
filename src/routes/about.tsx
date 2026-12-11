@@ -1,8 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { BadgeCheck, HeartHandshake, MessageSquareText, ShieldCheck } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { BadgeCheck } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { BUSINESS, ISAAC_PHOTO_URL } from "@/lib/business";
-import { CtaBand } from "@/components/site/cta-band";
+import { Review } from "@/components/site/review";
+import { CallButton } from "@/components/site/call-button";
+import { btnBase, btnOutline } from "@/components/site/button-styles";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -16,98 +18,59 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const values = [
-  {
-    icon: MessageSquareText,
-    title: "Clear communication",
-    body: "We explain what we see, what your options are, and why we recommend a particular approach.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Honest recommendations",
-    body: "We recommend the work a property needs, and we tell you when something is not necessary.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Care for your property and household",
-    body: "Restoration is stressful. We take the time to answer questions and keep you informed.",
-  },
-];
-
 function AboutPage() {
   return (
     <>
-      <section className="border-b border-border bg-secondary/50">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-          <p className="eyebrow">About IGK Restoration Services</p>
-          <h1 className="mt-3 text-balance text-4xl font-semibold leading-tight text-primary sm:text-5xl">
-            Honest restoration help from a local owner
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            IGK Restoration Services is locally owned and based in Huntingdon, Pennsylvania. We help
-            residential and commercial property owners through water damage, mold, fire, smoke,
-            odor, and crime scene restoration.
-          </p>
+      <section className="bg-secondary">
+        <div className="site-container grid items-center gap-10 py-12 lg:grid-cols-[1.2fr_1fr] lg:py-16">
+          <div>
+            <p className="eyebrow">IGK owner and operator · Huntingdon, PA</p>
+            <h1 className="page-title">Meet Isaac Khallouf</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed">
+              Isaac has spent more than five years restoring homes and businesses. On your first
+              visit, he’ll ask what happened, check the affected areas, and explain the work and
+              cost before you decide.
+            </p>
+            <div data-primary-actions className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <CallButton source="about_cta" />
+              <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
+                Get a free estimate
+              </Link>
+            </div>
+          </div>
+          <img
+            src={ISAAC_PHOTO_URL}
+            alt="Isaac Khallouf, owner of IGK Restoration Services"
+            width={600}
+            height={400}
+            fetchPriority="high"
+            className="aspect-[4/3] w-full rounded-xl object-cover object-[center_18%]"
+          />
         </div>
       </section>
-
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
-          <h2 className="text-3xl font-semibold text-primary">Our story</h2>
-          <p>
-            IGK Restoration Services was built on years of hands-on experience and a real commitment
-            to helping people through difficult situations. Isaac Khallouf has over five years of
-            restoration experience, and he leads with honest communication, dependable service, and
-            quality workmanship from start to finish.
-          </p>
-          <p>
-            Isaac is certified through the IICRC as a Water Damage Restoration Technician, Fire and
-            Smoke Restoration Technician, Odor Control Technician, and Trauma and Crime Scene
-            Restoration Technician. He also holds a Bloodborne Pathogen license with the
-            Commonwealth of Pennsylvania. That training shapes how we approach every project: with
-            knowledge, professionalism, and care.
+      <section className="site-container section-space grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 className="section-heading">A basement cleanup after a sewage backup</h2>
+          <p className="mt-5 leading-relaxed">
+            Sharon Benson hired IGK to clean and disinfect an older stone basement. She said the
+            work matched what Isaac had explained before he started.
           </p>
         </div>
-        <aside aria-label="Credentials" className="h-fit space-y-6">
-          <div className="overflow-hidden rounded-2xl border border-border shadow-md">
-            <img
-              src={ISAAC_PHOTO_URL}
-              alt="Isaac Khallouf, owner of IGK Restoration Services"
-              width={600}
-              height={400}
-              className="aspect-[4/3] w-full object-cover object-[center_18%]"
-            />
-          </div>
-          <div className="surface-panel p-6">
-            <h2 className="font-display text-lg font-semibold text-primary">Credentials</h2>
-            <ul className="mt-4 divide-y divide-border">
-              {BUSINESS.certifications.map((item) => (
-                <li key={item} className="flex gap-3 py-3 text-sm text-foreground">
-                  <BadgeCheck className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
+        <Review type="basement" />
       </section>
-
-      <section className="border-y border-border bg-secondary/50">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-3xl font-semibold text-primary">How we work with you</h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
-            {values.map((value) => (
-              <li key={value.title} className="surface-panel p-6">
-                <value.icon className="size-6 text-accent" aria-hidden="true" />
-                <h3 className="mt-4 text-xl font-bold text-primary">{value.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{value.body}</p>
+      <section className="bg-[#f4f9fc]">
+        <div className="site-container section-space grid gap-7 lg:grid-cols-[1fr_1.4fr]">
+          <h2 className="section-heading">Isaac’s training</h2>
+          <ul>
+            {BUSINESS.certifications.map((c) => (
+              <li className="flex items-center gap-3 border-b border-border py-4" key={c}>
+                <BadgeCheck className="shrink-0 text-accent" aria-hidden="true" size={21} />
+                {c}
               </li>
             ))}
           </ul>
         </div>
       </section>
-
-      <CtaBand source="about_cta" title="Local expertise. A conversation away." />
     </>
   );
 }

@@ -1,169 +1,173 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Check, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, MapPin } from "lucide-react";
 import type { Service } from "@/lib/services";
+import { SITE_URL } from "@/lib/business";
 import { CallButton } from "./call-button";
 import { FaqList } from "./faq-list";
 import { ICONS } from "./service-icons";
-import { CtaBand } from "./cta-band";
 import { EstimateSection } from "./estimate-section";
-import { BUSINESS } from "@/lib/business";
-import { btnBase, btnOutline, btnPrimary } from "./button-styles";
+import { CtaBand } from "./cta-band";
+import { Review } from "./review";
+import { btnBase, btnOutline } from "./button-styles";
 
 export function ServicePage({ service }: { service: Service }) {
   const Icon = ICONS[service.icon];
-  const hasEstimate = ["water-damage-restoration", "mold-remediation"].includes(service.slug);
-  const estimateLink = (
+  const water = service.path === "/water-damage-restoration";
+  const mold = service.path === "/mold-remediation";
+  const sensitive = service.path === "/crime-scene-restoration";
+  const callFirst = service.emergency || sensitive;
+  const inline = water || mold;
+  const estimate = (
     <Link
-      to={hasEstimate ? service.path : "/contact"}
+      to={inline ? service.path : "/contact"}
       hash="estimate"
-      className={`${btnBase} ${service.emergency ? btnOutline : btnPrimary}`}
+      className={`${btnBase} ${callFirst ? btnOutline : "bg-primary text-white hover:bg-navy-deep"}`}
     >
-      Request a free estimate <ArrowUpRight size={16} aria-hidden="true" />
+      {sensitive ? "Send a request" : "Get a free estimate"}{" "}
+      <ArrowRight size={17} aria-hidden="true" />
     </Link>
   );
   return (
     <>
-      <section className="friendly-hero border-b border-border">
-        <div className="site-container grid gap-10 py-10 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <section className="bg-secondary">
+        <div className="site-container grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-16">
           <div>
-            <Link
-              to="/"
-              className="mb-8 inline-block text-xs text-muted-foreground hover:text-primary"
-            >
-              Home <span className="mx-2">/</span> Restoration services
-            </Link>
             <p className="eyebrow flex items-center gap-2">
-              <Icon size={15} />
+              <Icon size={20} aria-hidden="true" />
               {service.eyebrow}
             </p>
-            <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.12] text-primary sm:text-5xl lg:text-[3.4rem]">
-              {service.h1}
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-              {service.intro}
-            </p>
-            <div data-primary-actions className="mt-8 flex flex-col gap-3 sm:flex-row">
-              {!service.emergency && estimateLink}
+            <h1 className="page-title">{service.h1}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed">{service.intro}</p>
+            {service.path === "/fire-damage-restoration" && (
+              <p className="mt-4 font-bold text-primary">
+                If there’s an active fire or immediate danger, call 911 first.
+              </p>
+            )}
+            <div data-primary-actions className="mt-7 flex flex-col flex-wrap gap-3 sm:flex-row">
+              {!callFirst && estimate}
               <CallButton
                 source={`${service.slug}_hero`}
-                variant={service.emergency ? "primary" : "outline"}
-                label={
-                  service.emergency ? "Call for emergency help" : `Call ${BUSINESS.phoneDisplay}`
-                }
+                variant={callFirst ? "primary" : "outline"}
               />
-              {service.emergency && estimateLink}
+              {callFirst && estimate}
             </div>
-            {service.emergency && (
-              <p className="mt-3 text-sm font-semibold text-primary">{BUSINESS.phoneDisplay}</p>
-            )}
-            <p className="mt-5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              <ShieldCheck size={15} className="text-accent" />
-              {service.emergency
-                ? "24/7 emergency services available by phone"
-                : "Local service · Clear communication · Free estimates"}
+            <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-primary">
+              <MapPin size={17} className="shrink-0" aria-hidden="true" />
+              {water
+                ? "24/7 emergency calls · Serving Central PA"
+                : "Huntingdon, PA · Serving Central Pennsylvania"}
             </p>
           </div>
-          <div className="photo-frame relative">
-            <img
-              src={service.heroImage}
-              alt={service.heroAlt}
-              width={1200}
-              height={1000}
-              fetchPriority="high"
-              className="aspect-[5/4] w-full object-cover lg:aspect-[1/1]"
-            />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/75 to-transparent px-7 pb-7 pt-16">
-              <p className="text-xs font-medium tracking-wide text-white">
-                Care for your property. Clarity for you.
-              </p>
-            </div>
-          </div>
+          <img
+            src={service.heroImage.replace(SITE_URL, "")}
+            alt={service.heroAlt}
+            width={1025}
+            height={625}
+            fetchPriority="high"
+            className={`aspect-[16/10] w-full rounded-xl lg:aspect-[5/4] ${sensitive ? "object-contain" : "object-cover"}`}
+          />
         </div>
       </section>
-      {hasEstimate && <EstimateSection />}
-      <section
-        className="site-container section-space grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20"
-        aria-labelledby="situations-heading"
-      >
+      <section className="site-container section-space grid items-start gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
-          <p className="eyebrow">When to reach out</p>
-          <h2 id="situations-heading" className="section-heading mt-4">
-            Recognize
-            <br />
-            the situation?
+          <h2 className="section-heading">
+            {water
+              ? "Where did the water go?"
+              : mold
+                ? "What does a mold assessment cover?"
+                : sensitive
+                  ? "What to expect when you reach out"
+                  : "What needs to be cleaned or replaced?"}
           </h2>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            You don’t need all the answers before calling. Tell us what you’ve noticed.
-          </p>
-        </div>
-        <ul className="grid content-start gap-x-8 sm:grid-cols-2">
-          {service.situations.map((s) => (
-            <li
-              key={s}
-              className="flex gap-3 border-b border-border py-5 text-sm leading-relaxed text-foreground"
-            >
-              <Check size={16} className="mt-0.5 shrink-0 text-accent" />
-              {s}
-            </li>
+          {service.overview.map((p) => (
+            <p key={p} className="mt-5 max-w-2xl leading-relaxed">
+              {p}
+            </p>
           ))}
-        </ul>
-      </section>
-      <section className="warm-section border-y border-border">
-        <div className="site-container section-space grid gap-10 lg:grid-cols-[1.4fr_0.8fr] lg:gap-20">
+          {mold && (
+            <p className="mt-5 leading-relaxed">
+              Your estimate depends on how much material is affected, how easy it is to reach, and
+              what needs to be contained, cleaned, or removed.
+            </p>
+          )}
+          <Link
+            to="/service-areas"
+            className="mt-6 inline-flex items-center gap-2 font-bold text-accent hover:underline"
+          >
+            Check your service area <ArrowRight size={16} />
+          </Link>
+        </div>
+        {water ? (
+          <figure>
+            <img
+              src="/moisture-inspection.webp"
+              alt="Checking a damp wall with a moisture meter"
+              width={1025}
+              height={625}
+              loading="lazy"
+              className="w-full rounded-xl"
+            />
+            <figcaption className="mt-3 text-sm text-muted-foreground">
+              Moisture readings help us track what still needs drying.
+            </figcaption>
+          </figure>
+        ) : (
           <div>
-            <p className="eyebrow">An informed approach</p>
-            <h2 className="section-heading mt-4">Understand the work ahead.</h2>
-            <div className="mt-6 max-w-2xl space-y-5 text-base leading-[1.8] text-muted-foreground">
-              {service.overview.map((p) => (
-                <p key={p}>{p}</p>
+            <h3 className="text-2xl font-bold text-primary">
+              {sensitive ? "How we can help" : "When to reach out"}
+            </h3>
+            <ul className="mt-3">
+              {service.situations.map((s) => (
+                <li key={s} className="flex gap-3 border-b border-border py-3">
+                  <Check className="mt-1 shrink-0 text-accent" size={18} aria-hidden="true" />
+                  {s}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-          <aside className="surface-panel h-fit p-7">
-            <MapPin size={24} strokeWidth={1.5} className="text-accent" />
-            <h3 className="mt-5 text-xl font-semibold text-primary">Your local restoration team</h3>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{service.areaNote}</p>
-            <Link to="/service-areas" className="link-arrow mt-6">
-              View service areas <ArrowUpRight size={16} />
-            </Link>
-          </aside>
-        </div>
+        )}
       </section>
-      <section className="site-container section-space" aria-labelledby="process-heading">
-        <p className="eyebrow">A clear process</p>
-        <h2 id="process-heading" className="section-heading mt-4">
-          From the first call
-          <br />
-          to the next step.
-        </h2>
-        <ol className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {service.process.map((step, index) => (
-            <li key={step.title} className="flex gap-4 border-t border-border pt-6">
-              <span className="font-display text-lg font-medium text-accent/70">0{index + 1}</span>
-              <div>
-                <h3 className="text-base font-semibold text-primary">{step.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="calm-section border-t border-border">
-        <div className="site-container section-space grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-20">
-          <div>
-            <p className="eyebrow">Helpful answers</p>
-            <h2 className="section-heading mt-4">About this service.</h2>
-            <Link to="/contact" className="link-arrow mt-6">
-              Ask us a question <ArrowRight size={16} />
-            </Link>
+      {inline && (
+        <section className="bg-primary text-white">
+          <div className="site-container py-12">
+            <Review type={water ? "water" : "mold"} />
           </div>
-          <FaqList items={service.faqs} idPrefix={service.slug} />
+        </section>
+      )}
+      <section className="site-container section-space grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <h2 className="section-heading">Common questions</h2>
+          <p className="mt-4 max-w-md leading-relaxed">{service.areaNote}</p>
         </div>
+        <FaqList
+          items={[
+            {
+              question: "What happens from the first call through cleanup?",
+              answer: (
+                <ol className="list-decimal space-y-4 pl-5">
+                  {service.process.map((step) => (
+                    <li key={step.title}>
+                      <strong>{step.title}.</strong> {step.body}
+                    </li>
+                  ))}
+                </ol>
+              ),
+            },
+            ...service.faqs,
+          ]}
+          idPrefix={service.slug}
+        />
       </section>
-      <CtaBand
-        source={`${service.slug}_footer_cta`}
-        title={`Let’s talk about your ${service.name.toLowerCase()}.`}
-      />
+      {inline ? (
+        <EstimateSection />
+      ) : (
+        <CtaBand
+          source={`${service.slug}_footer_cta`}
+          title={sensitive ? "Contact IGK privately" : "Talk through the damage with IGK"}
+        >
+          {estimate}
+        </CtaBand>
+      )}
     </>
   );
 }

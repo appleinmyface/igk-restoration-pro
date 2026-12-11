@@ -3,20 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import server from "../dist/server/server.js";
 
-const pages = [
-  "/",
-  "/water-damage-restoration",
-  "/mold-remediation",
-  "/fire-damage-restoration",
-  "/smoke-restoration",
-  "/odor-control",
-  "/crime-scene-restoration",
-  "/about",
-  "/service-areas",
-  "/contact",
-  "/thank-you",
-  "/privacy-policy",
-  "/terms",
+const towns = [
   "/huntingdon",
   "/hollidaysburg",
   "/tyrone",
@@ -31,6 +18,23 @@ const pages = [
   "/altoona",
   "/mount-union",
   "/orbisonia",
+];
+
+const pages = [
+  "/",
+  "/water-damage-restoration",
+  "/mold-remediation",
+  "/fire-damage-restoration",
+  "/smoke-restoration",
+  "/odor-control",
+  "/crime-scene-restoration",
+  "/about",
+  "/service-areas",
+  "/contact",
+  "/thank-you",
+  "/privacy-policy",
+  "/terms",
+  ...towns,
 ];
 
 test("all site pages render one heading and a working phone link", async () => {
@@ -66,10 +70,12 @@ test("estimate pages use the supplied native GHL form", async () => {
     "/contact",
     "/water-damage-restoration",
     "/mold-remediation",
-    "/huntingdon",
+    ...towns,
   ]) {
     const response = await server.fetch(new Request(`https://igkrestoration.com${path}`));
     const html = await response.text();
+    assert.equal((html.match(/ id="estimate"/g) ?? []).length, 1, path);
+    if (path !== "/contact") assert.ok(html.includes(`href="${path}#estimate"`), path);
     assert.equal((html.match(/ id="inline-Qz2uo54Os6ieFxPWa930"/g) ?? []).length, 1, path);
     assert.match(
       html,
@@ -78,5 +84,20 @@ test("estimate pages use the supplied native GHL form", async () => {
     );
     assert.match(html, /data-cookie-consent="true"/, path);
     assert.doesNotMatch(html, /<form[ >]/, path);
+  }
+});
+
+test("paid landing pages prioritize the appropriate action in the main content", async () => {
+  for (const [path, callFirst] of [
+    ["/water-damage-restoration", true],
+    ["/mold-remediation", false],
+  ]) {
+    const response = await server.fetch(new Request(`https://igkrestoration.com${path}`));
+    const html = await response.text();
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const phone = main.indexOf('href="tel:+18557706237"');
+    const estimate = main.indexOf(`href="${path}#estimate"`);
+    assert.ok(phone >= 0 && estimate >= 0, path);
+    assert.equal(phone < estimate, callFirst, path);
   }
 });

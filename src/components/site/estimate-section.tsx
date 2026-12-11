@@ -6,7 +6,7 @@ import { EstimateForm } from "./estimate-form";
 export function EstimateSection({ contact = false, town }: { contact?: boolean; town?: string }) {
   const Heading = contact ? "h1" : "h2";
   return (
-    <section className="border-t border-border bg-[#f4f9fc]" aria-labelledby="estimate-heading">
+    <section className="bg-[#f4f9fc]" aria-labelledby="estimate-heading">
       <div className="site-container grid items-start gap-8 py-12 md:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-32">
           <p className="eyebrow">

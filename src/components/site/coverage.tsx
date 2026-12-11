@@ -6,21 +6,17 @@ import { BUSINESS } from "@/lib/business";
 export function Coverage({ directory = false }: { directory?: boolean }) {
   const Heading = directory ? "h1" : "h2";
   return (
-    <section className="bg-secondary">
-      <div className="site-container grid items-center gap-6 py-10 md:grid-cols-[1.6fr_1fr] md:py-14">
+    <section className={directory ? "bg-secondary" : "bg-linear-to-b from-secondary to-[#f4f9fc]"}>
+      <div className="site-container grid items-center gap-5 py-8 md:grid-cols-[1.8fr_1fr] md:py-10">
         <div>
           <p className="eyebrow">Service areas</p>
-          <Heading className="section-heading mt-3">
-            Based in Huntingdon.
-            <br />
-            Serving Central Pennsylvania.
-          </Heading>
+          <Heading className="section-heading mt-3">Serving Central Pennsylvania</Heading>
           <p className="mt-4">
-            Don’t see your town?{" "}
+            Based in Huntingdon, PA.{" "}
             <CallButton
               source="coverage_check"
               variant="text"
-              className="text-accent"
+              className="text-accent align-middle"
               label={`Call ${BUSINESS.phoneDisplay}`}
             />{" "}
             to check coverage.
@@ -36,7 +32,7 @@ export function Coverage({ directory = false }: { directory?: boolean }) {
         </div>
         <img
           src="/huntingdon.svg"
-          className="mx-auto w-full max-w-[22rem] max-md:max-w-[14rem]"
+          className="mx-auto w-full max-w-[17rem] max-md:hidden"
           alt=""
           loading={directory ? "eager" : "lazy"}
           width={560}

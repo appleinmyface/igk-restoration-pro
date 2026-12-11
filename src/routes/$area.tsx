@@ -1,10 +1,10 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { findLocation } from "@/lib/locations";
-import { BUSINESS } from "@/lib/business";
-import { SERVICES } from "@/lib/services";
 import { seoHead } from "@/lib/seo";
 import { CallButton } from "@/components/site/call-button";
-import { EstimateForm } from "@/components/site/estimate-form";
+import { EstimateSection } from "@/components/site/estimate-section";
+import { ServiceChoices } from "@/components/site/service-choices";
+import { btnBase, btnOutline } from "@/components/site/button-styles";
 
 export const Route = createFileRoute("/$area")({
   beforeLoad: ({ params }) => {
@@ -37,68 +37,31 @@ function LocationPage() {
   const location = Route.useLoaderData();
   return (
     <>
-      <section className="border-b border-border bg-secondary/40">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-          <Link to="/service-areas" className="font-semibold text-accent hover:underline">
-            All service areas
+      <section className="bg-secondary">
+        <div className="site-container py-12 lg:py-16">
+          <Link to="/service-areas" className="font-bold text-accent hover:underline">
+            ← All service areas
           </Link>
-          <h1 className="mt-4 text-balance text-4xl font-extrabold text-primary sm:text-5xl">
-            Restoration services in {location.name}, PA
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            IGK Restoration Services helps residential and commercial property owners in{" "}
-            {location.name} with water damage, mold, fire, smoke, odor, and trauma cleanup. Based in
-            Huntingdon, we serve your community with clear communication and free estimates.
+          <h1 className="page-title max-w-4xl">Restoration services in {location.name}, PA</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed">
+            We serve homes and businesses in {location.name}. For urgent damage, call any time to
+            check availability.
           </p>
-          <div className="mt-7">
-            <CallButton
-              source={`location_${location.slug}`}
-              label={`Call ${BUSINESS.phoneDisplay}`}
-            />
+          <div data-primary-actions className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <CallButton source={`location_${location.slug}`} />
+            <Link
+              to="/$area"
+              params={{ area: location.slug }}
+              hash="estimate"
+              className={`${btnBase} ${btnOutline}`}
+            >
+              Get a free estimate
+            </Link>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">
-            24/7 emergency services available. Call to discuss the situation and current
-            availability.
-          </p>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-3xl font-semibold text-primary">Help for your home or business</h2>
-        <div className="mt-7 grid gap-5 md:grid-cols-2">
-          {SERVICES.map((service) => (
-            <article key={service.slug} className="surface-panel p-7">
-              <h3 className="text-xl font-bold text-primary">
-                <Link to={service.path} className="hover:underline">
-                  {service.name}
-                </Link>
-              </h3>
-              <p className="mt-3 text-muted-foreground">{service.cardSummary}</p>
-              <Link
-                to={service.path}
-                className="mt-4 inline-block font-semibold text-accent hover:underline"
-              >
-                Learn about {service.name.toLowerCase()} →
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section
-        id="estimate"
-        className="mx-auto grid max-w-6xl scroll-mt-24 gap-10 px-4 pb-16 sm:px-6 md:grid-cols-2"
-      >
-        <div>
-          <h2 className="text-3xl font-semibold text-primary">Request help in {location.name}</h2>
-          <p className="mt-4 text-muted-foreground">
-            Tell us what happened and where the property is located. We will discuss the appropriate
-            assessment and recommended next steps. For urgent damage, call instead of waiting for a
-            form response.
-          </p>
-        </div>
-        <div className="surface-panel p-6">
-          <EstimateForm />
-        </div>
-      </section>
+      <ServiceChoices />
+      <EstimateSection town={location.name} />
     </>
   );
 }

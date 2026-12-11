@@ -7,7 +7,8 @@ export function MobileStickyBar() {
   const pathname = useLocation({ select: (location) => location.pathname });
   const [bar, setBar] = useState<{ page: string; inline: boolean } | null>(null);
   useEffect(() => {
-    const actions = document.querySelector("[data-primary-actions]");
+    const groups = Array.from(document.querySelectorAll("[data-primary-actions]"));
+    const actions = groups[0];
     const form = document.getElementById("estimate");
     const footer = document.querySelector("footer");
     function update() {
@@ -15,11 +16,15 @@ export function MobileStickyBar() {
       const rect = form?.getBoundingClientRect();
       const nearForm = rect && rect.top <= window.innerHeight && rect.bottom > 72;
       const nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
-      const show = passed && !nearForm && !nearFooter;
+      const visibleActions = groups.slice(1).some((group) => {
+        const rect = group.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.bottom > 72;
+      });
+      const show = passed && !nearForm && !nearFooter && !visibleActions;
       setBar(show ? { page: pathname, inline: Boolean(form) } : null);
     }
     const observer = new IntersectionObserver(update, { rootMargin: "-72px 0px 0px" });
-    for (const el of [actions, form, footer]) if (el) observer.observe(el);
+    for (const el of [...groups, form, footer]) if (el) observer.observe(el);
     update();
     return () => observer.disconnect();
   }, [pathname]);

@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 
-type FaqItem = { question: string; answer: string };
+type FaqItem = { question: string; answer: ReactNode };
 
 /** Native details/summary FAQ: crawlable, keyboard accessible, no client JS needed. */
 export function FaqList({ items, idPrefix }: { items: FaqItem[]; idPrefix: string }) {
@@ -15,9 +16,9 @@ export function FaqList({ items, idPrefix }: { items: FaqItem[]; idPrefix: strin
               aria-hidden="true"
             />
           </summary>
-          <p className="mt-4 max-w-2xl pr-6 text-base leading-[1.8] text-muted-foreground">
+          <div className="mt-4 max-w-2xl pr-6 text-base leading-[1.8] text-muted-foreground">
             {item.answer}
-          </p>
+          </div>
         </details>
       ))}
     </div>

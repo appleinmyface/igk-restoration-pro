@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { seoHead } from "@/lib/seo";
-import { BUSINESS } from "@/lib/business";
 import { LOCATIONS } from "@/lib/locations";
-import { CallButton } from "@/components/site/call-button";
+import { Coverage } from "@/components/site/coverage";
 import { btnBase, btnOutline } from "@/components/site/button-styles";
 
 export const Route = createFileRoute("/service-areas")({
@@ -20,53 +19,25 @@ export const Route = createFileRoute("/service-areas")({
 function ServiceAreasPage() {
   return (
     <>
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 md:py-20">
-          <p className="eyebrow">Service areas</p>
-          <h1 className="mt-3 text-balance text-4xl font-semibold leading-tight text-primary sm:text-5xl">
-            Restoration service across central Pennsylvania
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            IGK Restoration Services is based in Huntingdon and serves property owners in the
-            communities below. If your town isn't listed, or you're unsure, call{" "}
-            {BUSINESS.phoneDisplay} and we'll confirm coverage.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-label="Communities served">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Coverage directory />
+      <section className="site-container section-space">
+        <h2 className="section-heading">Find your town</h2>
+        <ul className="my-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {LOCATIONS.map((area) => (
-            <li
-              key={area.slug}
-              className="flex items-center gap-3 surface-panel px-5 py-4 font-semibold text-primary"
-            >
-              <MapPin className="size-5 shrink-0 text-accent" aria-hidden="true" />
-              <Link to="/$area" params={{ area: area.slug }} className="hover:underline">
-                {area.name}, <span className="font-normal text-muted-foreground">PA</span>
+            <li key={area.slug}>
+              <Link
+                to="/$area"
+                params={{ area: area.slug }}
+                className="flex min-h-14 items-center justify-between border-b border-border py-3 text-lg font-semibold text-primary hover:text-accent"
+              >
+                {area.name} <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="border-t border-border bg-secondary/50">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-2xl font-semibold text-primary sm:text-3xl">
-              Don't see your town?
-            </h2>
-            <p className="mt-3 max-w-xl text-muted-foreground">
-              Call us. We'll tell you whether we can help with your property.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <CallButton source="service_areas_cta" label={`Call ${BUSINESS.phoneDisplay}`} />
-            <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
-              Request a Free Estimate
-            </Link>
-          </div>
-        </div>
+        <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
+          Get a free estimate
+        </Link>
       </section>
     </>
   );

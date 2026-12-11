@@ -1,9 +1,6 @@
+import { SITE_URL } from "./business";
+
 const MEDIA = "https://assets.cdn.filesafe.space/BMHjQ7CGtQe3MT4DLHuT/media/";
-
-export const ISAAC_PHOTO_URL =
-  "https://vibe.filesafe.space/1796748716171425753/attachments/0652c106-21e3-4c8e-8cf8-43f2ca4a7a81.png";
-
-export const HOME_HERO_IMAGE = ISAAC_PHOTO_URL;
 
 export type ServicePath =
   | "/water-damage-restoration"
@@ -46,10 +43,10 @@ export const SERVICES: Service[] = [
     name: "Water Damage Restoration",
     icon: "droplets",
     cardSummary: "Burst pipes, leaks, flooded basements, water extraction, and structural drying.",
-    h1: "Water Damage Restoration in Huntingdon, PA",
+    h1: "Water damage in Huntingdon, PA?",
     eyebrow: "Water Damage Restoration",
     intro:
-      "Water moves fast and reaches places you can't see. IGK responds to leaks, burst pipes, and flooded basements across central Pennsylvania, starting with a phone call so you know what to do first.",
+      "Burst pipe or flooded basement? Call and tell us your town, what’s wet, and whether water is still coming in.",
     metaTitle: "Water Damage Restoration Huntingdon, PA | IGK",
     metaDescription:
       "Water damage restoration in Huntingdon, PA: extraction, moisture detection, and structural drying. Call (855) 770-6237 for emergencies or request a free estimate.",
@@ -126,15 +123,15 @@ export const SERVICES: Service[] = [
     name: "Mold Remediation",
     icon: "biohazard",
     cardSummary: "Moisture assessment, containment, removal, and cleanup for visible mold growth.",
-    h1: "Mold Remediation in Huntingdon, PA",
+    h1: "Found mold or a musty smell?",
     eyebrow: "Mold Remediation",
     intro:
-      "Mold grows where moisture lingers. IGK inspects the moisture source and the affected materials, then recommends a plan to remove mold carefully and address the conditions that let it return.",
+      "Tell us where you noticed it. We’ll check for moisture and explain what may need cleaning or removal.",
     metaTitle: "Mold Remediation Huntingdon, PA | IGK Restoration",
     metaDescription:
       "Mold remediation in Huntingdon, PA: moisture assessment, containment, removal, and cleanup. Call (855) 770-6237 or request a free estimate today.",
-    heroImage: `${MEDIA}69e6be4ecc4d90735e032b35.jpeg`,
-    heroAlt: "Mold growth and damaged ceiling materials inside a property",
+    heroImage: `${SITE_URL}/moisture-inspection.webp`,
+    heroAlt: "A technician measuring moisture on a discolored wall",
     emergency: false,
     situations: [
       "Visible growth on walls, ceilings, or around windows",
@@ -205,10 +202,10 @@ export const SERVICES: Service[] = [
     name: "Fire Damage Restoration",
     icon: "flame",
     cardSummary: "Soot and residue cleanup, debris removal, and repair planning after a fire.",
-    h1: "Fire Damage Restoration in Huntingdon, PA",
+    h1: "Cleaning up after a fire",
     eyebrow: "Fire Damage Restoration",
     intro:
-      "After a fire, the damage often reaches well beyond the burned room. IGK helps property owners clean, assess, and plan repairs, with clear explanations at every step.",
+      "Once the building is cleared for entry, we assess damaged materials, remove debris, and help you plan repairs.",
     metaTitle: "Fire Damage Restoration Huntingdon, PA | IGK",
     metaDescription:
       "Fire damage restoration in Huntingdon, PA: soot and residue cleanup, odor treatment, and repair planning. Call (855) 770-6237 or request a free estimate.",
@@ -284,10 +281,10 @@ export const SERVICES: Service[] = [
     name: "Smoke Restoration",
     icon: "cloud",
     cardSummary: "Soot removal, smoke odor treatment, and surface cleaning after smoke exposure.",
-    h1: "Smoke Restoration in Huntingdon, PA",
+    h1: "Soot on the walls or a lingering smoke smell?",
     eyebrow: "Smoke Restoration",
     intro:
-      "Smoke can travel through a home or business and leave residue on surfaces you can't easily see. IGK cleans soot, treats smoke odor, and explains which materials can be restored.",
+      "We check where smoke traveled, clean residue from surfaces, and treat odors in fabrics and furnishings.",
     metaTitle: "Smoke Restoration Huntingdon, PA | IGK Restoration",
     metaDescription:
       "Smoke restoration in Huntingdon, PA: soot removal, smoke odor treatment, and surface cleaning after fire or smoke exposure. Request a free estimate.",
@@ -364,10 +361,10 @@ export const SERVICES: Service[] = [
     name: "Odor Control",
     icon: "wind",
     cardSummary: "Source-based treatment for musty, water, smoke, pet, and persistent odors.",
-    h1: "Odor Control in Huntingdon, PA",
+    h1: "Where is that smell coming from?",
     eyebrow: "Odor Control",
     intro:
-      "Persistent odors usually mean something behind the surface needs attention. IGK finds the source, removes what is holding the odor, and treats the area so the air stays clean.",
+      "We look for the source of persistent pet, smoke, and moisture odors and explain which surfaces or materials need treatment.",
     metaTitle: "Odor Control Huntingdon, PA | IGK Restoration",
     metaDescription:
       "Odor control in Huntingdon, PA: finding and treating the source of musty, smoke, water, and pet odors. Call (855) 770-6237 or request a free estimate.",
@@ -444,15 +441,15 @@ export const SERVICES: Service[] = [
     name: "Crime Scene Restoration",
     icon: "shield",
     cardSummary: "Discreet, respectful cleanup and restoration after traumatic incidents.",
-    h1: "Crime Scene Restoration in Huntingdon, PA",
+    h1: "Discreet help after a traumatic event",
     eyebrow: "Crime Scene & Trauma Restoration",
     intro:
-      "A traumatic event can deeply affect a property and the people in it. IGK provides discreet, respectful cleanup and restoration once the scene has been released, and we take the time to explain each step.",
+      "Once authorities release the property, we can help with cleanup. A town and a way to reach you are enough to start. You don’t need to describe the incident.",
     metaTitle: "Crime Scene Restoration Huntingdon, PA | IGK",
     metaDescription:
       "Discreet crime scene and trauma restoration in Huntingdon, PA. Respectful cleanup, disinfection, and restoration. Call (855) 770-6237 to talk privately.",
-    heroImage: `${MEDIA}69e6bfadcc4d90735e037573.jpeg`,
-    heroAlt: "Restoration technician in protective equipment preparing a room for cleaning",
+    heroImage: `${SITE_URL}/huntingdon.svg`,
+    heroAlt: "Illustration of a home in the hills of central Pennsylvania",
     emergency: false,
     situations: [
       "A death or injury at a home or business",

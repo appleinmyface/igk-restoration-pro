@@ -62,7 +62,7 @@ function HomePage() {
           </p>
           <div data-primary-actions className="response-actions">
             <CallButton source="home_hero" />
-            <Link to="/" hash="estimate" className={`${btnBase} ${btnOutlineOnDark}`}>
+            <Link to="/" search={true} hash="estimate" className={`${btnBase} ${btnOutlineOnDark}`}>
               Get a free estimate <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>

@@ -35,7 +35,7 @@ function ServiceAreasPage() {
             </li>
           ))}
         </ul>
-        <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
+        <Link to="/contact" search={true} hash="estimate" className={`${btnBase} ${btnOutline}`}>
           Get a free estimate
         </Link>
       </section>

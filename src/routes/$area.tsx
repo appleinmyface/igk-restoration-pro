@@ -52,6 +52,7 @@ function LocationPage() {
             <Link
               to="/$area"
               params={{ area: location.slug }}
+              search={true}
               hash="estimate"
               className={`${btnBase} ${btnOutline}`}
             >

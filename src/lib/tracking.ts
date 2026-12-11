@@ -1,21 +1,71 @@
-// Tracking hooks. They only push events to window.dataLayer when the site owner
-// has installed one (for example, a single Tag Manager container). No tags are loaded here.
-// A phone click is recorded as "phone_click". It is not a completed call.
-
+// Queue engagement events for Tag Manager, even when the container loads later.
+// Never copy contact fields, raw query strings or iframe payloads into analytics.
 type TrackingWindow = Window & { dataLayer?: Array<Record<string, unknown>> };
 
-function pushEvent(event: string, params: Record<string, unknown>) {
+function pushEvent(event: string, params: Record<string, string>) {
   if (typeof window === "undefined") return;
   const w = window as TrackingWindow;
-  if (Array.isArray(w.dataLayer)) {
-    w.dataLayer.push({ event, ...params });
-  }
+  const layer = (w.dataLayer ??= []);
+  if (Array.isArray(layer)) layer.push({ event, ...params });
 }
 
 export function trackPhoneClick(source: string) {
   pushEvent("phone_click", { source });
 }
 
-export function trackFormSuccess(form: string) {
-  pushEvent("form_submit_success", { form });
+export function trackEstimateClick(source: string) {
+  pushEvent("estimate_click", { source });
+}
+
+export function trackFormSuccess(form: string, service: string) {
+  pushEvent("form_submit_success", { form, service });
+}
+
+const campaignKeys = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_id",
+  "utm_term",
+  "utm_content",
+  "gclid",
+  "gbraid",
+  "wbraid",
+  "campaignid",
+  "adgroupid",
+  "adid",
+  "matchtype",
+  "device",
+];
+
+export function formDestination(base: string, search: string, service?: string) {
+  const url = new URL(base);
+  const params = new URLSearchParams(search);
+  for (const key of campaignKeys) {
+    const value = params.get(key);
+    if (value && value.length <= 512) url.searchParams.set(key, value);
+  }
+  if (service) url.searchParams.set("landing_service", service);
+  return url.href;
+}
+
+// Fail closed: resizing, field changes, generic messages and thank-you views are not submissions.
+export function watchForm(frame: HTMLIFrameElement, service: string) {
+  const origin = new URL(frame.src).origin;
+  const form = frame.dataset["formId"];
+  function receive(event: MessageEvent) {
+    if (
+      !form ||
+      event.origin !== origin ||
+      !frame.contentWindow ||
+      event.source !== frame.contentWindow
+    )
+      return;
+    const data = event.data;
+    if (!Array.isArray(data) || data[0] !== "ghl-form-submit") return;
+    window.removeEventListener("message", receive);
+    trackFormSuccess(form, service);
+  }
+  window.addEventListener("message", receive);
+  return () => window.removeEventListener("message", receive);
 }

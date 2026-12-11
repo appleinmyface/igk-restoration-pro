@@ -1,173 +1,311 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  ClipboardCheck,
+  House,
+  MapPin,
+  Phone,
+  Search,
+} from "lucide-react";
 import type { Service } from "@/lib/services";
-import { SITE_URL } from "@/lib/business";
+import { BUSINESS, ISAAC_PHOTO_URL, SITE_URL } from "@/lib/business";
 import { CallButton } from "./call-button";
 import { FaqList } from "./faq-list";
 import { ICONS } from "./service-icons";
-import { EstimateSection } from "./estimate-section";
-import { CtaBand } from "./cta-band";
+import { EstimateForm } from "./estimate-form";
 import { Review } from "./review";
-import { btnBase, btnOutline } from "./button-styles";
+import { ServiceActions } from "./service-actions";
 
-export function ServicePage({ service }: { service: Service }) {
-  const Icon = ICONS[service.icon];
-  const water = service.path === "/water-damage-restoration";
-  const mold = service.path === "/mold-remediation";
-  const sensitive = service.path === "/crime-scene-restoration";
-  const callFirst = service.emergency || sensitive;
-  const inline = water || mold;
-  const estimate = (
-    <Link
-      to={inline ? service.path : "/contact"}
-      hash="estimate"
-      className={`${btnBase} ${callFirst ? btnOutline : "bg-primary text-white hover:bg-navy-deep"}`}
-    >
-      {sensitive ? "Send a request" : "Get a free estimate"}{" "}
-      <ArrowRight size={17} aria-hidden="true" />
-    </Link>
-  );
+type Props = { service: Service };
+
+function RequestPanel({ service }: Props) {
   return (
-    <>
-      <section className="bg-secondary">
-        <div className="site-container grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-16">
-          <div>
-            <p className="eyebrow flex items-center gap-2">
-              <Icon size={20} aria-hidden="true" />
-              {service.eyebrow}
-            </p>
-            <h1 className="page-title">{service.h1}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed">{service.intro}</p>
-            {service.path === "/fire-damage-restoration" && (
-              <p className="mt-4 font-bold text-primary">
-                If there’s an active fire or immediate danger, call 911 first.
-              </p>
-            )}
-            <div data-primary-actions className="mt-7 flex flex-col flex-wrap gap-3 sm:flex-row">
-              {!callFirst && estimate}
-              <CallButton
-                source={`${service.slug}_hero`}
-                variant={callFirst ? "primary" : "outline"}
-              />
-              {callFirst && estimate}
-            </div>
-            <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-primary">
-              <MapPin size={17} className="shrink-0" aria-hidden="true" />
-              {water
-                ? "24/7 emergency calls · Serving Central PA"
-                : "Huntingdon, PA · Serving Central Pennsylvania"}
-            </p>
-          </div>
-          <img
-            src={service.heroImage.replace(SITE_URL, "")}
-            alt={service.heroAlt}
-            width={1025}
-            height={625}
-            fetchPriority="high"
-            className={`aspect-[16/10] w-full rounded-xl lg:aspect-[5/4] ${sensitive ? "object-contain" : "object-cover"}`}
-          />
-        </div>
-      </section>
-      <section className="site-container section-space grid items-start gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-        <div>
-          <h2 className="section-heading">
-            {water
-              ? "Where did the water go?"
-              : mold
-                ? "What does a mold assessment cover?"
-                : sensitive
-                  ? "What to expect when you reach out"
-                  : "What needs to be cleaned or replaced?"}
-          </h2>
-          {service.overview.map((p) => (
-            <p key={p} className="mt-5 max-w-2xl leading-relaxed">
-              {p}
-            </p>
-          ))}
-          {mold && (
-            <p className="mt-5 leading-relaxed">
-              Your estimate depends on how much material is affected, how easy it is to reach, and
-              what needs to be contained, cleaned, or removed.
+    <div
+      id="estimate"
+      tabIndex={-1}
+      className="min-w-0 self-start overflow-hidden rounded-2xl border border-border bg-white shadow-[0_16px_48px_-24px_#071e3c55]"
+    >
+      {service.intent === "private" && (
+        <p className="bg-secondary p-5 font-medium text-primary">
+          In “How can we help?”, just enter your town and preferred callback time. Please leave out
+          incident details.
+        </p>
+      )}
+      <EstimateForm service={service.slug} deferred={service.intent !== "estimate"} />
+    </div>
+  );
+}
+
+function Opening({ service }: Props) {
+  const earlyForm = service.intent === "estimate";
+  const discreet = service.intent === "private";
+  const Icon = ICONS[service.icon];
+  return (
+    <section
+      className={`landing-intro ${earlyForm ? "landing-intro--estimate" : ""} ${discreet ? "landing-intro--private" : ""}`}
+      aria-labelledby="service-title"
+    >
+      <div className="landing-scene" aria-hidden="true">
+        <img
+          src={service.heroImage.replace(SITE_URL, "")}
+          alt=""
+          width={1025}
+          height={625}
+          fetchPriority="high"
+        />
+      </div>
+      <div className="landing-grid">
+        <div className="landing-copy">
+          <p className="flex items-center gap-2 text-sm font-semibold text-sky-100">
+            <MapPin size={17} aria-hidden="true" /> Huntingdon, PA · Central Pennsylvania
+          </p>
+          <h1 id="service-title">{service.h1}</h1>
+          <p className="max-w-[32rem] text-base leading-relaxed text-slate-100 sm:text-lg">
+            {service.intro}
+          </p>
+          {service.path === "/fire-damage-restoration" && (
+            <p className="mt-3 font-semibold">
+              If there’s an active fire or immediate danger, call 911 first.
             </p>
           )}
-          <Link
-            to="/service-areas"
-            className="mt-6 inline-flex items-center gap-2 font-bold text-accent hover:underline"
-          >
-            Check your service area <ArrowRight size={16} />
-          </Link>
+          <div className="mt-6">
+            <ServiceActions service={service} placement="hero" />
+          </div>
+          {earlyForm && (
+            <p className="mt-4 text-sm leading-relaxed text-sky-100">
+              Include your town and where you noticed the problem. We’ll contact you to arrange a
+              visit.
+            </p>
+          )}
         </div>
-        {water ? (
-          <figure>
-            <img
-              src="/moisture-inspection.webp"
-              alt="Checking a damp wall with a moisture meter"
-              width={1025}
-              height={625}
-              loading="lazy"
-              className="w-full rounded-xl"
-            />
-            <figcaption className="mt-3 text-sm text-muted-foreground">
-              Moisture readings help us track what still needs drying.
-            </figcaption>
-          </figure>
-        ) : (
-          <div>
-            <h3 className="text-2xl font-bold text-primary">
-              {sensitive ? "How we can help" : "When to reach out"}
-            </h3>
-            <ul className="mt-3">
-              {service.situations.map((s) => (
-                <li key={s} className="flex gap-3 border-b border-border py-3">
-                  <Check className="mt-1 shrink-0 text-accent" size={18} aria-hidden="true" />
-                  {s}
+        {earlyForm && <RequestPanel service={service} />}
+        <div className="landing-trust">
+          <ul
+            className="grid grid-cols-1 gap-4 text-sm font-semibold text-primary min-[480px]:grid-cols-3 sm:text-base"
+            aria-label="About IGK"
+          >
+            <li>
+              <House />
+              Locally owned
+            </li>
+            <li>
+              <BadgeCheck />
+              {service.review === "mold" ? "Free estimates" : "IICRC-certified owner"}
+            </li>
+            <li>
+              <ClipboardCheck />
+              {service.review === "mold" ? "Homes & businesses" : "Free estimates"}
+            </li>
+          </ul>
+          {earlyForm && (
+            <div className="mt-8 hidden border-t pt-7 lg:block">
+              {service.review ? (
+                <div className="text-primary">
+                  <Review type={service.review} />
+                </div>
+              ) : (
+                <>
+                  <p className="flex items-center gap-2 font-bold text-primary">
+                    <Icon size={20} /> {service.eyebrow}
+                  </p>
+                  <p className="mt-3 max-w-lg leading-relaxed">{service.overview}</p>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Expertise({ service }: Props) {
+  const discreet = service.intent === "private";
+  return (
+    <section className="bg-muted">
+      <div className="site-container section-space grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 className="section-heading text-balance">{service.overviewTitle}</h2>
+          <p
+            className={`mt-4 max-w-xl leading-relaxed ${service.intent === "estimate" && !service.review ? "lg:hidden" : ""}`}
+          >
+            {service.overview}
+          </p>
+          {!discreet && (
+            <ul className="mt-6 grid gap-x-5 gap-y-3 sm:grid-cols-2">
+              {service.situations.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-[0.95rem] leading-relaxed">
+                  <Check size={18} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
+                  {item}
                 </li>
               ))}
             </ul>
+          )}
+        </div>
+        <div className="rounded-2xl bg-primary p-6 text-white sm:p-9">
+          {service.review && (
+            <div
+              className={`mb-6 border-b border-white/25 pb-6 ${service.intent === "estimate" ? "lg:hidden" : ""}`}
+            >
+              <Review type={service.review} />
+            </div>
+          )}
+          <div className="flex items-center gap-4 sm:gap-5">
+            <img
+              src={ISAAC_PHOTO_URL}
+              alt="Isaac Khallouf"
+              className="h-24 w-20 shrink-0 rounded-lg object-cover object-top sm:h-32 sm:w-28"
+              width={112}
+              height={128}
+              loading="lazy"
+            />
+            <div>
+              <p className="text-sm font-medium text-sky-200">Owner &amp; operator</p>
+              <h3 className="mt-1 text-xl font-bold sm:text-2xl">{BUSINESS.owner}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/90">{service.training}</p>
+            </div>
+          </div>
+          {!service.review && (
+            <p className="mt-5 leading-relaxed">
+              Isaac will walk you through the assessment and explain what the work involves before
+              you decide.
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const stepIcons = [Phone, Search, ClipboardCheck];
+function Process({ service }: Props) {
+  return (
+    <section id="process" className="site-container section-space">
+      <h2 className="section-heading">
+        {service.intent === "private"
+          ? "At your own pace"
+          : "From first contact to a free estimate"}
+      </h2>
+      <ol className="landing-steps mt-8 grid gap-6 md:grid-cols-3 md:gap-10">
+        {service.process.map(({ title, body }, i) => {
+          const Icon = stepIcons[i] ?? ClipboardCheck;
+          return (
+            <li
+              key={title}
+              className="relative grid grid-cols-[auto_1fr] items-start gap-4 md:block"
+            >
+              <span className="grid size-12 place-items-center rounded-full bg-secondary text-primary">
+                <Icon size={22} aria-hidden="true" />
+              </span>
+              <div className="md:mt-5">
+                <h3 className="text-xl font-bold tracking-tight text-primary">{title}</h3>
+                <p className="mt-2 leading-relaxed">{body}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+function Costs({ service }: Props) {
+  const earlyForm = service.intent === "estimate";
+  const discreet = service.intent === "private";
+  return (
+    <section className="bg-secondary">
+      <div className="site-container grid items-start gap-8 py-12 lg:grid-cols-[1fr_1.12fr] lg:gap-16 lg:py-16">
+        <div className={earlyForm ? "" : "lg:sticky lg:top-32"}>
+          <p className="eyebrow">{service.eyebrow}</p>
+          <h2 className="section-heading mt-3">
+            {discreet ? "Discuss costs privately" : "What affects the cost?"}
+          </h2>
+          <p className="mt-4 max-w-xl leading-relaxed">{service.cost}</p>
+          <p className="mt-4 max-w-xl leading-relaxed">
+            If you plan to file an insurance claim, ask your insurer what documentation they need
+            and what your policy covers.
+          </p>
+          {!earlyForm && (
+            <>
+              <p className="mt-6 font-semibold text-primary">
+                {discreet
+                  ? "Prefer to talk directly?"
+                  : "Need help now? Call rather than waiting for a form reply."}
+              </p>
+              <CallButton source={`${service.slug}_estimate`} className="mt-3" />
+              <p className="mt-5 max-w-md leading-relaxed">
+                {discreet
+                  ? "We’ll contact you to discuss your request."
+                  : "For a free estimate, send your town and a short description. We’ll contact you to arrange a visit."}
+              </p>
+            </>
+          )}
+        </div>
+        {earlyForm ? (
+          <div id="questions">
+            <FaqList items={service.faqs} idPrefix={service.slug} />
+          </div>
+        ) : (
+          <RequestPanel service={service} />
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function ServicePage({ service }: Props) {
+  const earlyForm = service.intent === "estimate";
+  return (
+    <article data-service={service.slug}>
+      <Opening service={service} />
+      <Expertise service={service} />
+      <Process service={service} />
+      <Costs service={service} />
+      <section
+        id="coverage"
+        className={`site-container grid items-start gap-7 py-12 lg:gap-16 lg:py-16 ${earlyForm ? "md:grid-cols-2 md:items-center" : "lg:grid-cols-[1fr_1.12fr]"}`}
+      >
+        <div>
+          <h2 className="section-heading">
+            {earlyForm ? "Do we serve your town?" : "Common questions"}
+          </h2>
+          <p className="mt-4 max-w-lg leading-relaxed">{service.areaNote}</p>
+          <Link
+            to="/service-areas"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-accent hover:underline"
+          >
+            See all service areas <ArrowRight size={17} />
+          </Link>
+        </div>
+        {earlyForm ? (
+          <img
+            src="/huntingdon.svg"
+            alt=""
+            loading="lazy"
+            width={360}
+            height={200}
+            className="hidden max-h-44 justify-self-center md:block"
+          />
+        ) : (
+          <div id="questions">
+            <FaqList items={service.faqs} idPrefix={service.slug} />
           </div>
         )}
       </section>
-      {inline && (
-        <section className="bg-primary text-white">
-          <div className="site-container py-12">
-            <Review type={water ? "water" : "mold"} />
-          </div>
-        </section>
-      )}
-      <section className="site-container section-space grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div>
-          <h2 className="section-heading">Common questions</h2>
-          <p className="mt-4 max-w-md leading-relaxed">{service.areaNote}</p>
+      <section className="bg-primary text-white">
+        <div className="site-container flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
+          <h2 className="text-balance text-2xl font-bold sm:text-3xl">
+            {earlyForm
+              ? "Request your free estimate"
+              : service.intent === "private"
+                ? "Reach out when you’re ready"
+                : "Need help with cleanup?"}
+          </h2>
+          <ServiceActions service={service} placement="closing" />
         </div>
-        <FaqList
-          items={[
-            {
-              question: "What happens from the first call through cleanup?",
-              answer: (
-                <ol className="list-decimal space-y-4 pl-5">
-                  {service.process.map((step) => (
-                    <li key={step.title}>
-                      <strong>{step.title}.</strong> {step.body}
-                    </li>
-                  ))}
-                </ol>
-              ),
-            },
-            ...service.faqs,
-          ]}
-          idPrefix={service.slug}
-        />
       </section>
-      {inline ? (
-        <EstimateSection />
-      ) : (
-        <CtaBand
-          source={`${service.slug}_footer_cta`}
-          title={sensitive ? "Contact IGK privately" : "Talk through the damage with IGK"}
-        >
-          {estimate}
-        </CtaBand>
-      )}
-    </>
+    </article>
   );
 }

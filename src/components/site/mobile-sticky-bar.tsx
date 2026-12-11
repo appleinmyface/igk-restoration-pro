@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
+import { SERVICES } from "@/lib/services";
+import { ServiceActions } from "./service-actions";
 import { CallButton } from "./call-button";
 import { btnOutline, btnBase } from "./button-styles";
 
@@ -29,9 +31,18 @@ export function MobileStickyBar() {
     return () => observer.disconnect();
   }, [pathname]);
   if (bar?.page !== pathname) return null;
+  const landing = SERVICES.find((service) => service.path === pathname);
+  if (landing) {
+    return (
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+        <ServiceActions service={landing} placement="mobile" />
+      </div>
+    );
+  }
   const estimate = (
     <Link
       to={bar.inline ? pathname : "/contact"}
+      search={true}
       hash="estimate"
       className={`${btnBase} ${btnOutline} !px-2 text-sm`}
     >

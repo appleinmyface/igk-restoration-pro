@@ -70,6 +70,10 @@ test("estimate pages use the supplied native GHL form", async () => {
     "/contact",
     "/water-damage-restoration",
     "/mold-remediation",
+    "/fire-damage-restoration",
+    "/smoke-restoration",
+    "/odor-control",
+    "/crime-scene-restoration",
     ...towns,
   ]) {
     const response = await server.fetch(new Request(`https://igkrestoration.com${path}`));
@@ -79,7 +83,7 @@ test("estimate pages use the supplied native GHL form", async () => {
     assert.equal((html.match(/ id="inline-Qz2uo54Os6ieFxPWa930"/g) ?? []).length, 1, path);
     assert.match(
       html,
-      /src="https:\/\/link.marketingpioneers.com\/widget\/form\/Qz2uo54Os6ieFxPWa930"/,
+      /src="https:\/\/link.marketingpioneers.com\/widget\/form\/Qz2uo54Os6ieFxPWa930(?:\?[^"]*)?"/,
       path,
     );
     assert.match(html, /data-cookie-consent="true"/, path);
@@ -91,6 +95,10 @@ test("paid landing pages prioritize the appropriate action in the main content",
   for (const [path, callFirst] of [
     ["/water-damage-restoration", true],
     ["/mold-remediation", false],
+    ["/fire-damage-restoration", true],
+    ["/smoke-restoration", false],
+    ["/odor-control", false],
+    ["/crime-scene-restoration", true],
   ]) {
     const response = await server.fetch(new Request(`https://igkrestoration.com${path}`));
     const html = await response.text();
@@ -99,5 +107,32 @@ test("paid landing pages prioritize the appropriate action in the main content",
     const estimate = main.indexOf(`href="${path}#estimate"`);
     assert.ok(phone >= 0 && estimate >= 0, path);
     assert.equal(phone < estimate, callFirst, path);
+  }
+});
+
+test("ad attribution follows the estimate path without leaking unrelated query fields", async () => {
+  for (const path of ["/water-damage-restoration", "/mold-remediation"]) {
+    const response = await server.fetch(
+      new Request(
+        `https://igkrestoration.com${path}?utm_source=google&utm_campaign=central%20pa&gclid=a%2Bb&notes=omit-me`,
+      ),
+    );
+    const html = (await response.text()).replaceAll("&amp;", "&");
+    const targets = [
+      ...html.matchAll(
+        /(?:src|href)="(https:\/\/link\.marketingpioneers\.com\/widget\/form\/[^"]+)"/g,
+      ),
+    ];
+    assert.equal(targets.length, 2);
+    for (const [, destination] of targets) {
+      const { searchParams } = new URL(destination);
+      assert.equal(searchParams.get("utm_source"), "google");
+      assert.equal(searchParams.get("utm_campaign"), "central pa");
+      assert.equal(searchParams.get("landing_service"), path.slice(1));
+      assert.equal(searchParams.get("gclid"), "a+b");
+      assert.equal(searchParams.has("notes"), false);
+    }
+    assert.match(html, /href="[^"]*gclid=[^"]+#estimate"/);
+    assert.ok(html.includes(`rel="canonical" href="https://igkrestoration.com${path}"`));
   }
 });

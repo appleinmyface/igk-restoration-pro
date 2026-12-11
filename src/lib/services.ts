@@ -28,10 +28,15 @@ export type Service = {
   metaDescription: string;
   heroImage: string;
   heroAlt: string;
-  emergency: boolean;
+  intent: "emergency" | "estimate" | "private";
+  estimateLabel: string;
+  overviewTitle: string;
+  cost: string;
+  training: string;
+  review?: "water" | "mold";
   situations: string[];
-  overview: string[];
-  process: ServiceStep[];
+  overview: string;
+  process: [ServiceStep, ServiceStep, ServiceStep];
   faqs: ServiceFaq[];
   areaNote: string;
 };
@@ -43,16 +48,21 @@ export const SERVICES: Service[] = [
     name: "Water Damage Restoration",
     icon: "droplets",
     cardSummary: "Burst pipes, leaks, flooded basements, water extraction, and structural drying.",
-    h1: "Water damage in Huntingdon, PA?",
-    eyebrow: "Water Damage Restoration",
+    h1: "Water Damage Restoration in Central PA",
+    eyebrow: "Water removal and drying",
     intro:
-      "Burst pipe or flooded basement? Call and tell us your town, what’s wet, and whether water is still coming in.",
+      "Burst pipe or flooded basement? Call our Huntingdon team for water removal and drying. Tell us your town and whether water is still coming in.",
     metaTitle: "Water Damage Restoration Huntingdon, PA | IGK",
     metaDescription:
       "Water damage restoration in Huntingdon, PA: extraction, moisture detection, and structural drying. Call (855) 770-6237 for emergencies or request a free estimate.",
-    heroImage: `${MEDIA}69e6be4e92b8c1ad7119ca16.jpeg`,
-    heroAlt: "Standing water inside a residential property",
-    emergency: true,
+    heroImage: `${SITE_URL}/moisture-inspection.webp`,
+    heroAlt: "A technician checking a water-stained wall with a moisture meter",
+    intent: "emergency",
+    estimateLabel: "Get a free estimate",
+    overviewTitle: "Water can travel beyond the puddle.",
+    cost: "How far the water spread, the materials it reached and how long they need to dry all affect the cost.",
+    training: "IICRC Water Damage Restoration Technician",
+    review: "water",
     situations: [
       "Burst or frozen pipes",
       "Leaking water heaters, washers, or dishwashers",
@@ -61,30 +71,20 @@ export const SERVICES: Service[] = [
       "Sewage backups that need cleaning and disinfecting",
       "Standing water left behind after a storm",
     ],
-    overview: [
-      "Effective water damage restoration starts with removing standing water, then measuring moisture in floors, walls, subfloors, and insulation. Materials that stay wet can swell, warp, or grow mold, so the goal is to dry the structure as well as the visible surfaces.",
-      "We use moisture detection to find where water has traveled, then set drying equipment and check readings over time until materials reach dry standards. We'll explain what can be dried, what must be removed, and what repairs come next.",
-    ],
+    overview:
+      "We check floors, walls and insulation for trapped moisture. After removing standing water, we set up drying equipment and track moisture readings so you know when materials are dry.",
     process: [
       {
-        title: "Call and describe the damage",
-        body: "Tell us what happened, where the water came from, and whether water is still coming in. We can guide you on immediate steps by phone.",
+        title: "Tell us where the water is",
+        body: "Call with your town, the rooms affected and when the leak or flooding started.",
       },
       {
-        title: "Stop the source if it is safe",
-        body: "If you can safely shut off the water supply, do so. Stay clear of standing water near outlets, panels, or appliances.",
+        title: "Trace the moisture",
+        body: "We check the visible damage and use a meter to find moisture below the surface.",
       },
       {
-        title: "Inspect and map moisture",
-        body: "We assess affected areas and use moisture readings to find how far water has traveled, including behind walls and under flooring.",
-      },
-      {
-        title: "Extract and dry",
-        body: "We remove standing water, set drying equipment, and monitor the property until materials are dry.",
-      },
-      {
-        title: "Review the recommended work",
-        body: "We explain what can be saved, what needs removal, and which repairs we recommend, before you approve any further work.",
+        title: "Review the drying plan",
+        body: "We explain what can dry in place, what needs removal and what the work will cost.",
       },
     ],
     faqs: [
@@ -123,16 +123,21 @@ export const SERVICES: Service[] = [
     name: "Mold Remediation",
     icon: "biohazard",
     cardSummary: "Moisture assessment, containment, removal, and cleanup for visible mold growth.",
-    h1: "Found mold or a musty smell?",
-    eyebrow: "Mold Remediation",
+    h1: "Mold Remediation in Central PA",
+    eyebrow: "Moisture assessment and cleanup",
     intro:
-      "Tell us where you noticed it. We’ll check for moisture and explain what may need cleaning or removal.",
+      "Spots on the wall or a musty basement? We’ll check for moisture and explain what can be cleaned and what may need removal.",
     metaTitle: "Mold Remediation Huntingdon, PA | IGK Restoration",
     metaDescription:
       "Mold remediation in Huntingdon, PA: moisture assessment, containment, removal, and cleanup. Call (855) 770-6237 or request a free estimate today.",
     heroImage: `${SITE_URL}/moisture-inspection.webp`,
     heroAlt: "A technician measuring moisture on a discolored wall",
-    emergency: false,
+    intent: "estimate",
+    estimateLabel: "Get my free mold estimate",
+    overviewTitle: "What’s behind the mold?",
+    cost: "The size of the area, access behind walls and the amount of material to contain or remove affect cost. Ask separately about lab testing if you need it.",
+    training: "IICRC Water Damage Restoration Technician",
+    review: "mold",
     situations: [
       "Visible growth on walls, ceilings, or around windows",
       "A musty smell that doesn't go away",
@@ -141,30 +146,20 @@ export const SERVICES: Service[] = [
       "Growth in basements, crawlspaces, attics, or bathrooms",
       "Mold that returned after a previous cleanup",
     ],
-    overview: [
-      "Mold is a moisture problem first. Before removal, we look for the water or humidity source, because cleaning mold without fixing the cause usually leads to regrowth.",
-      "Our approach focuses on containment to limit spread, careful removal of affected materials, cleaning of surfaces, and drying. We explain what we find and what we recommend in plain language. We can't promise mold will never return; controlling moisture is what helps keep it from coming back.",
-    ],
+    overview:
+      "A wall can look clean while the source of moisture remains. We look for leaks or humidity, explain how to isolate the work area and identify materials that need cleaning, drying or removal.",
     process: [
       {
-        title: "Call and describe what you see or smell",
-        body: "Tell us where you've noticed growth or odor, and whether there has been a leak or water event.",
+        title: "Describe what you noticed",
+        body: "Include your town, where the spots or smell appeared and any recent leaks.",
       },
       {
-        title: "Assess the moisture source",
-        body: "We inspect the area and take moisture readings to find the water or humidity problem behind the growth.",
+        title: "Find the moisture source",
+        body: "We inspect visible growth and check nearby materials for moisture.",
       },
       {
-        title: "Contain the work area",
-        body: "We limit the work area with containment measures so debris and spores don't travel into clean parts of the property.",
-      },
-      {
-        title: "Remove, clean, and dry",
-        body: "Affected materials are removed or cleaned based on what the inspection shows, and the area is dried before repairs.",
-      },
-      {
-        title: "Review the recommended work",
-        body: "We go over our findings, the work performed, and any moisture fixes or repairs we recommend for the long term.",
+        title: "Review the cleanup plan",
+        body: "We explain containment, cleaning and removal options before you decide.",
       },
     ],
     faqs: [
@@ -202,16 +197,20 @@ export const SERVICES: Service[] = [
     name: "Fire Damage Restoration",
     icon: "flame",
     cardSummary: "Soot and residue cleanup, debris removal, and repair planning after a fire.",
-    h1: "Cleaning up after a fire",
-    eyebrow: "Fire Damage Restoration",
+    h1: "Fire Damage Restoration in Central PA",
+    eyebrow: "Fire damage cleanup",
     intro:
-      "Once the building is cleared for entry, we assess damaged materials, remove debris, and help you plan repairs.",
+      "After officials clear the property for entry, we assess fire, smoke and water damage. Call to discuss cleanup and what can be saved.",
     metaTitle: "Fire Damage Restoration Huntingdon, PA | IGK",
     metaDescription:
       "Fire damage restoration in Huntingdon, PA: soot and residue cleanup, odor treatment, and repair planning. Call (855) 770-6237 or request a free estimate.",
     heroImage: `${MEDIA}69e6bebac56ad279084d0d0e.jpeg`,
     heroAlt: "Restoration crew cleaning a fire-affected area",
-    emergency: true,
+    intent: "emergency",
+    estimateLabel: "Request a free estimate",
+    overviewTitle: "What can be saved after a fire?",
+    cost: "Debris volume, smoke spread and water damage affect the cleanup estimate. Ask which repairs need a separate quote.",
+    training: "IICRC Fire and Smoke Restoration Technician",
     situations: [
       "Kitchen and cooking fires",
       "Electrical fires in walls, attics, or panels",
@@ -220,30 +219,20 @@ export const SERVICES: Service[] = [
       "Structural damage that needs assessment before rebuilding",
       "Belongings that need cleaning or disposal decisions",
     ],
-    overview: [
-      "Fire damage is more than the burned material. Soot, heat, and water used to put out the fire can damage surfaces, contaminate porous materials, and leave lingering odor. Cleaning has to match the material and the type of residue.",
-      "We start with an assessment of what can be cleaned, what must be removed, and what requires repair. Then we explain the recommended restoration plan so you know what to expect before work begins.",
-    ],
+    overview:
+      "Soot can travel beyond the burned room. We check nearby surfaces and belongings, look for water from firefighting and separate cleanup from repairs that may need another contractor.",
     process: [
       {
-        title: "Call once it's safe to be involved",
-        body: "Please wait until fire officials have cleared the building before we enter. Call us to talk through next steps, even if you're still sorting things out.",
+        title: "Call after clearance",
+        body: "Let us know your town, which rooms were affected and whether officials cleared the property.",
       },
       {
         title: "Assess the damage",
-        body: "We inspect fire, smoke, and water damage and document conditions to inform the plan.",
+        body: "We check for soot, heat damage and water left after firefighting.",
       },
       {
-        title: "Remove damaged materials",
-        body: "We remove materials that cannot be saved and protect areas that can be cleaned.",
-      },
-      {
-        title: "Clean soot and residue",
-        body: "We clean surfaces using methods chosen for each material, including walls, hard surfaces, and contents.",
-      },
-      {
-        title: "Treat odor and review repairs",
-        body: "We address lingering smoke odor and walk you through the recommended repairs and next steps.",
+        title: "Plan the cleanup",
+        body: "Review what can be cleaned, what needs removal and where repairs may be necessary.",
       },
     ],
     faqs: [
@@ -281,16 +270,20 @@ export const SERVICES: Service[] = [
     name: "Smoke Restoration",
     icon: "cloud",
     cardSummary: "Soot removal, smoke odor treatment, and surface cleaning after smoke exposure.",
-    h1: "Soot on the walls or a lingering smoke smell?",
-    eyebrow: "Smoke Restoration",
+    h1: "Smoke & Soot Cleanup in Central PA",
+    eyebrow: "Smoke and soot removal",
     intro:
-      "We check where smoke traveled, clean residue from surfaces, and treat odors in fabrics and furnishings.",
+      "Soot on the ceiling or a smoke smell in the furniture? We check where smoke traveled and explain which surfaces and fabrics can be cleaned.",
     metaTitle: "Smoke Restoration Huntingdon, PA | IGK Restoration",
     metaDescription:
       "Smoke restoration in Huntingdon, PA: soot removal, smoke odor treatment, and surface cleaning after fire or smoke exposure. Request a free estimate.",
     heroImage: `${MEDIA}69e6beba38381eafa8fa94d0.jpeg`,
     heroAlt: "Interior surfaces being assessed after smoke exposure",
-    emergency: false,
+    intent: "estimate",
+    estimateLabel: "Get a smoke cleanup estimate",
+    overviewTitle: "Why does the smell linger?",
+    cost: "The number of affected rooms, type of residue and amount of fabric or furniture to treat determine the scope.",
+    training: "IICRC Fire and Smoke Restoration Technician",
     situations: [
       "Soot on walls, ceilings, and trim",
       "Yellowing or film on painted surfaces",
@@ -299,30 +292,20 @@ export const SERVICES: Service[] = [
       "Smoke carried through the HVAC system",
       "Smoke odor after a fire elsewhere in a multi-unit building",
     ],
-    overview: [
-      "Smoke residue can be oily and acidic, and it bonds to porous materials like drywall, insulation, and fabric. Left in place, it can keep odors active and stain surfaces. The right cleaning method depends on the residue and the surface.",
-      "Our team assesses each area, cleans or removes affected materials, and recommends whether ventilation or HVAC cleaning should be part of the plan. We'll tell you which items can be restored and which may need replacement.",
-    ],
+    overview:
+      "Smoke residue can settle in curtains, upholstery and carpet, even when nearby walls look clean. We check for residue, select cleaning methods for each surface and flag any ventilation issues.",
     process: [
       {
-        title: "Call and describe the smoke exposure",
-        body: "Tell us what caused the smoke, how long the property was exposed, and which rooms are affected.",
+        title: "Describe the smoke",
+        body: "Tell us your town, the source of the smoke and where you still notice it.",
       },
       {
-        title: "Assess surfaces and residue",
-        body: "We check walls, ceilings, contents, and HVAC areas to identify the residue type and the best cleaning approach.",
+        title: "Check the spread",
+        body: "We inspect hard surfaces, furnishings and areas near air vents.",
       },
       {
-        title: "Clean soot from surfaces",
-        body: "We clean with methods selected for each material to limit staining and further damage.",
-      },
-      {
-        title: "Treat smoke odor at the source",
-        body: "We address odor where it is held in materials, rather than covering it with fragrance.",
-      },
-      {
-        title: "Review results and next steps",
-        body: "We explain what was cleaned, what was removed, and what repairs or follow-up work we recommend.",
+        title: "Compare your options",
+        body: "We explain where soot cleaning is enough and what may need odor treatment or replacement.",
       },
     ],
     faqs: [
@@ -361,16 +344,20 @@ export const SERVICES: Service[] = [
     name: "Odor Control",
     icon: "wind",
     cardSummary: "Source-based treatment for musty, water, smoke, pet, and persistent odors.",
-    h1: "Where is that smell coming from?",
-    eyebrow: "Odor Control",
+    h1: "Odor Removal in Central PA",
+    eyebrow: "Odor control",
     intro:
-      "We look for the source of persistent pet, smoke, and moisture odors and explain which surfaces or materials need treatment.",
+      "Pet odors, musty rooms or a smell that returns after cleaning? We look for the source and explain how to treat the materials holding the odor.",
     metaTitle: "Odor Control Huntingdon, PA | IGK Restoration",
     metaDescription:
       "Odor control in Huntingdon, PA: finding and treating the source of musty, smoke, water, and pet odors. Call (855) 770-6237 or request a free estimate.",
     heroImage: `${MEDIA}69d2dfee84c045c2747453ff.jpg`,
     heroAlt: "Interior room inspected for the source of a persistent odor",
-    emergency: false,
+    intent: "estimate",
+    estimateLabel: "Get a free odor estimate",
+    overviewTitle: "Where is the odor coming from?",
+    cost: "Cost depends on where the odor has settled, how easy it is to reach and whether cleaning alone can address it.",
+    training: "IICRC Odor Control Technician",
     situations: [
       "Musty smell in a basement, crawlspace, or closet",
       "Odor after water damage or flooding",
@@ -379,30 +366,20 @@ export const SERVICES: Service[] = [
       "Stale odor in a vacant or closed-up property",
       "Odor from a sewage backup or drain problem",
     ],
-    overview: [
-      "Odor control starts with finding the source. Odors often come from materials that absorbed moisture, smoke, or biological matter. Covering the smell with fragrance alone doesn't remove what caused it.",
-      "Our approach is inspection first, then removal of contaminated materials where needed, cleaning, and deodorizing treatment matched to the source. We explain what we find and whether a moisture problem could bring the odor back.",
-    ],
+    overview:
+      "A smell in the carpet can come from the padding or subfloor beneath it. We check where odors are strongest and look for moisture or trapped residue before recommending treatment.",
     process: [
       {
-        title: "Call and describe the smell",
-        body: "Tell us where the odor is strongest, when it started, and whether there has been water, smoke, or sewage in the property.",
+        title: "Tell us where you notice it",
+        body: "Share your town, when the smell started and which room is worst.",
       },
       {
-        title: "Inspect to locate the source",
-        body: "We check areas where odor is held, such as subfloors, under cabinets, HVAC components, and wall cavities.",
+        title: "Locate the source",
+        body: "We check flooring, cabinets and nearby materials for trapped odor or moisture.",
       },
       {
-        title: "Remove contaminated materials",
-        body: "Materials that hold odor and cannot be cleaned are removed, and we discuss that step with you before continuing.",
-      },
-      {
-        title: "Clean and treat the area",
-        body: "We clean affected surfaces and apply deodorizing treatment matched to the odor source.",
-      },
-      {
-        title: "Verify and recommend follow-up",
-        body: "We review the results with you and recommend any moisture or ventilation fixes that would help keep the odor from returning.",
+        title: "Choose a treatment",
+        body: "We explain what can be cleaned or deodorized and what may need to come out.",
       },
     ],
     faqs: [
@@ -441,16 +418,20 @@ export const SERVICES: Service[] = [
     name: "Crime Scene Restoration",
     icon: "shield",
     cardSummary: "Discreet, respectful cleanup and restoration after traumatic incidents.",
-    h1: "Discreet help after a traumatic event",
-    eyebrow: "Crime Scene & Trauma Restoration",
+    h1: "Discreet Trauma & Crime Scene Cleanup",
+    eyebrow: "Private restoration services",
     intro:
-      "Once authorities release the property, we can help with cleanup. A town and a way to reach you are enough to start. You don’t need to describe the incident.",
+      "Talk privately with our Huntingdon team. Your town and a way to reach you are enough to start. You don’t need to describe the incident.",
     metaTitle: "Crime Scene Restoration Huntingdon, PA | IGK",
     metaDescription:
       "Discreet crime scene and trauma restoration in Huntingdon, PA. Respectful cleanup, disinfection, and restoration. Call (855) 770-6237 to talk privately.",
     heroImage: `${SITE_URL}/huntingdon.svg`,
     heroAlt: "Illustration of a home in the hills of central Pennsylvania",
-    emergency: false,
+    intent: "private",
+    estimateLabel: "Request a callback",
+    overviewTitle: "What happens when you reach out?",
+    cost: "The area involved, materials affected and work required determine the cost. We’ll discuss the estimate with you privately.",
+    training: "IICRC Trauma and Crime Scene Restoration Technician",
     situations: [
       "A death or injury at a home or business",
       "Biohazard cleanup after an incident",
@@ -458,30 +439,20 @@ export const SERVICES: Service[] = [
       "Cleanup after the scene has been released by authorities",
       "Properties that need restoration before they can be used again",
     ],
-    overview: [
-      "We clean, disinfect, and restore affected areas after the scene has been released by law enforcement or other authorities. Work follows established safety protocols for biohazard materials, with care for the people who will use the space afterward.",
-      "Communication is private and respectful. We explain what we will remove, clean, and restore, and we answer your questions at a pace that works for you.",
-    ],
+    overview:
+      "We’ll ask how you prefer to be contacted and whether authorities have released the property. We can explain cleanup and restoration options to families, landlords and business owners.",
     process: [
       {
-        title: "Call when you're ready",
-        body: "You don't need every answer. Tell us what you can, and we'll explain what happens next, plainly and respectfully.",
+        title: "Choose how to reach us",
+        body: "Call when you’re ready or leave your town and a preferred callback time.",
       },
       {
-        title: "Confirm the scene is released",
-        body: "We need confirmation that the scene has been released before work begins.",
+        title: "Confirm access",
+        body: "We confirm that authorities have released the property before arranging an assessment.",
       },
       {
-        title: "Assess the area",
-        body: "We identify which materials are affected and what must be removed for a safe cleanup.",
-      },
-      {
-        title: "Clean, disinfect, and remove",
-        body: "We remove affected materials and clean and disinfect surfaces following biohazard safety protocols.",
-      },
-      {
-        title: "Review restoration steps",
-        body: "We review what was done and what restoration work remains, so you know what to expect.",
+        title: "Review the work privately",
+        body: "We’ll explain the scope, cost and timing and give you time to ask questions.",
       },
     ],
     faqs: [

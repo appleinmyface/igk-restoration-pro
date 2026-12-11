@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, MapPin, Menu, X } from "lucide-react";
+import { BUSINESS } from "@/lib/business";
 import { LOCATIONS } from "@/lib/locations";
 import { SERVICES } from "@/lib/services";
 import { ICONS } from "./service-icons";
@@ -37,6 +38,43 @@ export function SiteHeader() {
     };
   }, []);
 
+  const landing = SERVICES.find((item) => item.path === path);
+  if (landing) {
+    return (
+      <header className="sticky top-0 z-50 border-b bg-white text-primary">
+        <div className="site-container flex min-h-[72px] items-center justify-between gap-3 lg:min-h-[84px]">
+          <Link to="/" aria-label="IGK Restoration Services home" className="min-w-0">
+            <Brand />
+          </Link>
+          <nav
+            aria-label="Service information"
+            className="hidden items-center gap-7 text-sm font-semibold lg:flex"
+          >
+            <a href="#process" className="hover:underline">
+              How it works
+            </a>
+            <a href="#coverage" className="hover:underline">
+              Service area
+            </a>
+            <a href="#questions" className="hover:underline">
+              FAQs
+            </a>
+          </nav>
+          <CallButton
+            source={`${landing.slug}_header`}
+            variant="text"
+            className="min-h-12 shrink-0 text-sm sm:text-base"
+            label={
+              <>
+                <span className="sm:hidden">Call IGK</span>
+                <span className="hidden sm:inline">{BUSINESS.phoneDisplay}</span>
+              </>
+            }
+          />
+        </div>
+      </header>
+    );
+  }
   return (
     <header
       ref={header}

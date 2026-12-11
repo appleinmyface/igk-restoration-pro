@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { estimateRequestSchema } from "../src/lib/estimate-schema.ts";
 import { sendEstimateToCrm } from "../src/lib/estimate.server.ts";
 
+import { watchForm } from "../src/lib/tracking.ts";
+
 const valid = {
   fullName: "Test Customer",
   phone: "(855) 770-6237",
@@ -63,4 +65,35 @@ test("honeypot submission never reaches the CRM", async (t) => {
   });
   assert.equal((await sendEstimateToCrm({ ...valid, website: "spam" })).ok, false);
   assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("only a submission signal from the embedded frame is counted, once and without fields", (t) => {
+  globalThis.window = new EventTarget();
+  const origin = "https://link.marketingpioneers.com";
+  const frame = { src: origin + "/widget/form/abc", dataset: { formId: "abc" }, contentWindow: {} };
+  const stop = watchForm(frame, "mold-remediation");
+  t.after(() => {
+    stop();
+    delete globalThis.window;
+  });
+  const signal = ["ghl-form-submit", { notes: "private" }];
+  const send = (data, overrides = {}) =>
+    window.dispatchEvent(
+      Object.assign(new Event("message"), {
+        origin,
+        source: frame.contentWindow,
+        data,
+        ...overrides,
+      }),
+    );
+  send(signal, { origin: "https://example.org" });
+  send(signal, { source: {} });
+  send(["resize", 888]);
+  send("thank-you");
+  assert.equal(window.dataLayer, undefined);
+  send(signal);
+  send(signal);
+  assert.deepEqual(window.dataLayer, [
+    { event: "form_submit_success", form: "abc", service: "mold-remediation" },
+  ]);
 });

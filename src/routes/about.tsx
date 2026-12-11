@@ -33,7 +33,12 @@ function AboutPage() {
             </p>
             <div data-primary-actions className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <CallButton source="about_cta" />
-              <Link to="/contact" hash="estimate" className={`${btnBase} ${btnOutline}`}>
+              <Link
+                to="/contact"
+                search={true}
+                hash="estimate"
+                className={`${btnBase} ${btnOutline}`}
+              >
                 Get a free estimate
               </Link>
             </div>

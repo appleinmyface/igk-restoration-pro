@@ -28,7 +28,7 @@ Preview build only. The live domain has not been replaced.
 ## Integrations
 
 - **Estimate form.** The native Website Form is the public lead path. Legacy server helpers and their mock tests do not verify GHL delivery.
-- **Customer reviews.** The existing site’s embedded review widget was accessible on December 9, 2026. Three short, attributed excerpts now appear on the homepage with a source link. Aggregate rating/count remains omitted until reconciled with the current listing. Refresh the excerpts if the source changes.
+- **Google reviews.** On December 11, 2026 the public Google Maps profile (https://maps.app.goo.gl/GVpSfRbJjYvJpFeL9) showed 5.0 across 22 reviews. Three short excerpts match IGK’s Google review feed. Check the dated snapshot and quotes in `src/components/site/review.tsx` before launch and monthly. No automatic refresh or rating schema.
 - **Tracking.** The site queues `phone_click` and `estimate_click` with a placement source. Neither event is a lead. No Google Ads tag or GTM container was added.
 
 ## Service landing pages — 11 December 2026

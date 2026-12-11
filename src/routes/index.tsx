@@ -8,7 +8,7 @@ import { EstimateSection } from "@/components/site/estimate-section";
 import { FaqList } from "@/components/site/faq-list";
 import { ServiceChoices } from "@/components/site/service-choices";
 import { Coverage } from "@/components/site/coverage";
-import { Review } from "@/components/site/review";
+import { GoogleReviews, ReviewLink } from "@/components/site/review";
 import { btnBase, btnOutlineOnDark } from "@/components/site/button-styles";
 
 const HERO_IMAGE = "/moisture-inspection.webp";
@@ -66,6 +66,7 @@ function HomePage() {
               Get a free estimate <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
+          <ReviewLink />
           <p className="response-note">
             <span aria-hidden="true" />
             24/7 emergency calls
@@ -96,38 +97,36 @@ function HomePage() {
         </li>
       </ul>
       <ServiceChoices />
-      <section id="reviews" className="bg-primary text-white">
-        <div className="site-container grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-            <img
-              src={ISAAC_PHOTO_URL}
-              alt="Isaac Khallouf"
-              className="aspect-[4/5] w-32 rounded-xl object-cover object-top sm:w-44"
-              loading="lazy"
-              width={176}
-              height={220}
-            />
-            <div>
-              <p className="text-sm font-semibold text-sky-200">Owner and operator</p>
-              <h2 className="mt-1 text-3xl font-bold">Isaac Khallouf</h2>
-              <p className="mt-3 leading-relaxed text-white/90">
-                Isaac is your point of contact. He’ll show you where the damage extends and explain
-                what can be saved.
-              </p>
-              <Link
-                to="/about"
-                className="mt-5 inline-flex items-center gap-2 font-bold hover:underline"
-              >
-                Meet Isaac <ArrowRight size={17} />
-              </Link>
-            </div>
+      <GoogleReviews />
+      <section className="site-container section-space grid items-start gap-10 lg:grid-cols-[1fr_1.12fr] lg:gap-16">
+        <div className="flex items-start gap-4 sm:gap-6">
+          <img
+            src={ISAAC_PHOTO_URL}
+            alt="Isaac Khallouf"
+            className="aspect-[4/5] w-24 shrink-0 rounded-xl object-cover object-top sm:w-40"
+            loading="lazy"
+            width={160}
+            height={200}
+          />
+          <div>
+            <p className="text-sm font-semibold text-accent">Owner and operator</p>
+            <h2 className="mt-1 text-2xl font-bold text-primary sm:text-3xl">Isaac Khallouf</h2>
+            <p className="mt-3 leading-relaxed">
+              Isaac will show you where the damage extends, explain what can be saved and walk you
+              through the estimate.
+            </p>
+            <Link
+              to="/about"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-primary hover:underline"
+            >
+              Meet Isaac <ArrowRight size={17} />
+            </Link>
           </div>
-          <Review type="basement" />
         </div>
-      </section>
-      <section className="site-container section-space grid gap-8 md:grid-cols-[1fr_1.45fr]">
-        <h2 className="section-heading">What happens next?</h2>
-        <FaqList items={questions} idPrefix="home" />
+        <div>
+          <h2 className="mb-4 text-2xl font-bold text-primary sm:text-3xl">What happens next?</h2>
+          <FaqList items={questions} idPrefix="home" />
+        </div>
       </section>
       <Coverage />
       <EstimateSection />

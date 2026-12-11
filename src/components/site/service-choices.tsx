@@ -17,6 +17,7 @@ export function ServiceChoices() {
             <Link
               key={s.slug}
               to={s.path}
+              search={true}
               className={`group flex items-center gap-4 rounded-xl p-5 transition-colors sm:gap-6 sm:p-8 ${water ? "bg-secondary text-primary hover:bg-[#d9eef9]" : "bg-[#eff6e6] text-primary hover:bg-[#e4f1d6]"}`}
             >
               <Icon
@@ -47,6 +48,7 @@ export function ServiceChoices() {
             <Link
               key={s.slug}
               to={s.path}
+              search={true}
               className="flex items-center gap-3 border-b border-border py-4 font-semibold text-primary hover:text-accent"
             >
               <Icon size={20} className="shrink-0 text-accent" aria-hidden="true" />

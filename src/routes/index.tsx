@@ -3,13 +3,13 @@ import { ArrowUpRight, BadgeCheck, MapPin, Check, Star } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
 import { BUSINESS, ISAAC_PHOTO_URL } from "@/lib/business";
-import { getService, SERVICES } from "@/lib/services";
+import { SERVICES } from "@/lib/services";
 import { CallButton } from "@/components/site/call-button";
 import { EstimateSection } from "@/components/site/estimate-section";
 import { FaqList } from "@/components/site/faq-list";
 import { CtaBand } from "@/components/site/cta-band";
 import { ICONS } from "@/components/site/service-icons";
-import { btnBase, btnOutline } from "@/components/site/button-styles";
+import { btnBase } from "@/components/site/button-styles";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -18,13 +18,12 @@ export const Route = createFileRoute("/")({
       description:
         "Local water damage and mold restoration in Huntingdon, PA. Call (855) 770-6237 for 24/7 emergency help or request a free estimate.",
       path: "/",
-      image: { url: getService("water-damage-restoration").heroImage },
+      image: { url: ISAAC_PHOTO_URL },
       schemas: [localBusinessSchema()],
     }),
   component: HomePage,
 });
 
-const priorityServices = [getService("water-damage-restoration"), getService("mold-remediation")];
 const secondaryServices = SERVICES.filter(
   (s) => !["water-damage-restoration", "mold-remediation"].includes(s.slug),
 );
@@ -79,41 +78,80 @@ function HomePage() {
   return (
     <>
       <section className="response-hero" aria-labelledby="home-heading">
+        <div className="response-portrait">
+          <img
+            src={ISAAC_PHOTO_URL}
+            alt="Isaac Khallouf, owner of IGK Restoration Services"
+            fetchPriority="high"
+          />
+        </div>
         <div className="site-container response-layout">
-          <div className="response-intro">
-            <p className="response-location">Huntingdon, PA <span>/</span> Central Pennsylvania</p>
-            <h1 id="home-heading">Water damage?<br /><em>Found mold?</em></h1>
-            <p className="response-deck">Tell us what happened. Isaac and the IGK team can help you understand what needs drying, what needs removing, and what the work will involve.</p>
-            <div className="response-actions">
-              <CallButton source="home_hero" />
-              <Link to="/" hash="estimate" className={`${btnBase} ${btnOutline}`}>Get a free estimate <ArrowUpRight size={16} /></Link>
-            </div>
-            <p className="response-note"><span aria-hidden="true" /> 24/7 emergency help by phone</p>
+          <p className="response-location">
+            <MapPin size={17} aria-hidden="true" /> Huntingdon, PA · Central Pennsylvania
+          </p>
+          <h1 id="home-heading">
+            Water damage &amp;
+            <br />
+            mold restoration
+          </h1>
+          <p className="response-deck">
+            IGK owner Isaac Khallouf and his team help you figure out what can be saved and explain
+            the work before you approve it.
+          </p>
+          <div id="home-actions" className="response-actions">
+            <CallButton source="home_hero" />
+            <Link
+              to="/"
+              hash="estimate"
+              className={`${btnBase} border border-white/75 hover:bg-white hover:text-primary`}
+            >
+              Get a free estimate <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
           </div>
-          <div className="response-images" aria-label="Explore restoration services">
-            {priorityServices.map((s, i) => (
-              <Link key={s.slug} to={s.path} className="response-photo">
-                <img src={s.heroImage} alt="" width="800" height="600" fetchPriority={i === 0 ? "high" : "auto"} />
-                <span>{i === 0 ? "Water restoration" : "Mold remediation"} <ArrowUpRight size={18} aria-hidden="true" /></span>
-              </Link>
-            ))}
-          </div>
+          <p className="response-note">
+            <span aria-hidden="true" /> 24/7 emergency help by phone
+          </p>
         </div>
       </section>
 
       <section className="site-container editorial-space" aria-labelledby="services-heading">
         <p className="eyebrow">Restoration services</p>
-        <h2 id="services-heading" className="section-heading mt-3">What are you seeing?</h2>
+        <h2 id="services-heading" className="section-heading mt-3">
+          What are you seeing?
+        </h2>
         <div className="mt-7 grid gap-6 md:grid-cols-2">
           <article className="border-t-2 border-[#25819a] pt-5">
-            <h3 className="text-xl font-semibold text-primary">Standing water or soaked floors</h3>
-            <p className="my-3 max-w-lg text-muted-foreground">After a burst pipe, appliance leak, or basement flood, IGK can remove standing water and assess what needs drying.</p>
-            <CallButton source="home_water_feature" variant="text" className="min-h-11 text-accent" label="Call for water damage help" />
+            <h3 className="text-xl font-semibold text-primary">
+              <Link to="/water-damage-restoration" className="hover:text-accent">
+                Standing water or soaked floors{" "}
+                <ArrowUpRight className="inline text-accent" size={18} aria-hidden="true" />
+              </Link>
+            </h3>
+            <p className="my-3 max-w-lg text-muted-foreground">
+              After a burst pipe, appliance leak, or basement flood, IGK can remove standing water
+              and assess what needs drying.
+            </p>
+            <CallButton
+              source="home_water_feature"
+              variant="text"
+              className="min-h-11 text-accent"
+              label="Call for water damage help"
+            />
           </article>
           <article className="border-t-2 border-[#779a54] pt-5">
-            <h3 className="text-xl font-semibold text-primary">Visible mold or a recurring musty smell</h3>
-            <p className="my-3 max-w-lg text-muted-foreground">Tell us where you’ve noticed it. IGK can assess the moisture and explain whether containment or removal is needed.</p>
-            <Link to="/" hash="estimate" className="link-arrow min-h-11">Request a mold estimate <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <h3 className="text-xl font-semibold text-primary">
+              <Link to="/mold-remediation" className="hover:text-accent">
+                Visible mold or a recurring musty smell{" "}
+                <ArrowUpRight className="inline text-accent" size={18} aria-hidden="true" />
+              </Link>
+            </h3>
+            <p className="my-3 max-w-lg text-muted-foreground">
+              Tell us where you’ve noticed it. IGK can assess the moisture and explain whether
+              containment or removal is needed.
+            </p>
+            <Link to="/" hash="estimate" className="link-arrow min-h-11">
+              Request a mold estimate <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </article>
         </div>
       </section>
@@ -191,7 +229,14 @@ function HomePage() {
             he finds, discusses the work involved, and helps you make an informed decision.
           </p>
           <div className="owner-byline">
-            <img src={ISAAC_PHOTO_URL} alt="" loading="lazy" width={72} height={72} className="size-[72px] rounded-full object-cover object-top" />
+            <img
+              src={ISAAC_PHOTO_URL}
+              alt=""
+              loading="lazy"
+              width={72}
+              height={72}
+              className="size-[72px] rounded-full object-cover object-top"
+            />
             <div>
               <p className="font-semibold text-primary">Isaac Khallouf</p>
               <p className="mt-1 text-xs text-muted-foreground">Owner · Huntingdon, Pennsylvania</p>

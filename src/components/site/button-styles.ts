@@ -1,7 +1,6 @@
 export const btnBase =
   "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-wait disabled:opacity-60";
-export const btnPrimary =
-  "bg-[#ffac68] text-[#102b50] shadow-[0_6px_20px_-8px_#de762999] hover:bg-[#ffbb84] hover:shadow-md";
+export const btnPrimary = "bg-[#c43e09] text-white shadow-sm hover:bg-[#a33206] hover:shadow-md";
 export const btnAccent = "bg-accent text-accent-foreground shadow-sm hover:bg-accent/90";
 export const btnOutline =
   "border border-border bg-card text-primary hover:border-primary/30 hover:bg-secondary";

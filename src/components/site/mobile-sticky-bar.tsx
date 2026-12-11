@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { CallButton } from "./call-button";
 import { btnOutline, btnBase } from "./button-styles";
@@ -5,6 +6,23 @@ import { btnOutline, btnBase } from "./button-styles";
 /** Mobile-only action bar: Call Now and Free Estimate are always one tap away. */
 export function MobileStickyBar() {
   const pathname = useLocation({ select: (location) => location.pathname });
+  const [heroActionsVisible, setHeroActionsVisible] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== "/" || !("IntersectionObserver" in window)) return;
+    const actions = document.getElementById("home-actions");
+    if (!actions) return;
+    // Account for the sticky mobile header when the call link scrolls out of view.
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeroActionsVisible((entry?.intersectionRatio ?? 0) >= 0.75),
+      { rootMargin: "-72px 0px 0px", threshold: 0.75 },
+    );
+    observer.observe(actions);
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  if (pathname === "/" && heroActionsVisible) return null;
+
   const estimatePath =
     pathname === "/" || pathname === "/water-damage-restoration" || pathname === "/mold-remediation"
       ? pathname

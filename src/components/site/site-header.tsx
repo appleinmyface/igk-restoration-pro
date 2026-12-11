@@ -40,7 +40,7 @@ export function SiteHeader() {
   return (
     <header
       ref={header}
-      className={`sticky top-0 z-50 border-b border-[#102f4514] text-[#102f45] backdrop-blur-xl ${path === "/" ? "bg-[#f8f5ed]/95" : "bg-background/95"}`}
+      className="sticky top-0 z-50 border-b border-border bg-white/95 text-primary backdrop-blur-xl"
       onClick={(event) => {
         if ((event.target as Element).closest("a")) close();
       }}
@@ -82,7 +82,7 @@ export function SiteHeader() {
         <nav
           id="primary-menu"
           aria-label="Primary"
-          className={`${mobile ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-11rem)] overflow-y-auto border-b border-border bg-[#fcfbf7] px-5 py-3 text-sm font-semibold shadow-xl lg:static lg:flex lg:max-h-none lg:items-center lg:gap-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
+          className={`${mobile ? "block" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-11rem)] overflow-y-auto border-b border-border bg-white px-5 py-3 text-sm font-semibold shadow-xl lg:static lg:flex lg:max-h-none lg:items-center lg:gap-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
           {groups.map((name, index) => (
             <div
@@ -100,7 +100,7 @@ export function SiteHeader() {
                 aria-expanded={group === name}
                 aria-controls={`navigation-${index}`}
                 onClick={() => setGroup(group === name ? null : name)}
-                className="group flex min-h-12 w-full items-center justify-between gap-1.5 rounded-xl px-3 hover:text-accent aria-expanded:bg-[#12645910] aria-expanded:text-[#126459]"
+                className="group flex min-h-12 w-full items-center justify-between gap-1.5 rounded-xl px-3 hover:text-accent aria-expanded:bg-secondary aria-expanded:text-accent"
               >
                 {name}
                 <ChevronDown
@@ -121,9 +121,9 @@ export function SiteHeader() {
                         <Link
                           key={service.slug}
                           to={service.path}
-                          className="flex min-h-12 items-center gap-3 rounded-xl p-2 hover:bg-[#edf5f1] aria-[current=page]:bg-[#edf5f1]"
+                          className="flex min-h-12 items-center gap-3 rounded-xl p-2 hover:bg-secondary aria-[current=page]:bg-secondary"
                         >
-                          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#ebf4f4] text-[#126459]">
+                          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-accent">
                             <Icon size={18} aria-hidden="true" />
                           </span>
                           {service.name}
@@ -135,7 +135,7 @@ export function SiteHeader() {
                   <>
                     <Link
                       to="/service-areas"
-                      className="flex min-h-12 items-center gap-2 rounded-lg bg-[#ebf4f4] px-3 text-[#126459] hover:underline"
+                      className="flex min-h-12 items-center gap-2 rounded-lg bg-secondary px-3 text-accent hover:underline"
                     >
                       <MapPin size={17} />
                       All service areas
@@ -147,7 +147,7 @@ export function SiteHeader() {
                           key={area.slug}
                           to="/$area"
                           params={{ area: area.slug }}
-                          className="flex min-h-11 items-center rounded-lg px-2 text-[13px] font-medium hover:bg-[#edf5f1] aria-[current=page]:bg-[#edf5f1]"
+                          className="flex min-h-11 items-center rounded-lg px-2 text-[13px] font-medium hover:bg-secondary aria-[current=page]:bg-secondary"
                         >
                           {area.name}
                         </Link>
@@ -172,10 +172,10 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className="hidden items-center gap-4 sm:ml-auto sm:flex lg:ml-0">
-          <span className="hidden text-xs font-semibold text-[#126459] xl:block">
+          <span className="hidden text-xs font-semibold text-accent xl:block">
             24/7 emergency help
           </span>
-          <CallButton source="header" className="rounded-full px-4 py-3" />
+          <CallButton source="header" className="rounded-xl px-4 py-3" />
         </div>
       </div>
     </header>

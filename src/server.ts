@@ -49,7 +49,18 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const result = await normalizeCatastrophicSsrResponse(response);
+      // Only the known GHL previews: never send a site-wide noindex on production.
+      const host = new URL(request.url).hostname;
+      if (
+        host === "igk-restoration-pro.vibepreview.app" ||
+        host === "preview-1796748716171425753.vibepreview.app"
+      ) {
+        const preview = new Response(result.body, result);
+        preview.headers.set("X-Robots-Tag", "noindex");
+        return preview;
+      }
+      return result;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

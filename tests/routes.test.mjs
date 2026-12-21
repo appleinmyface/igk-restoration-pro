@@ -178,3 +178,73 @@ test("reviews lead to an estimate without taking visitors away from the landing 
     );
   }
 });
+
+test("legacy ad visits reach one clean canonical destination with campaign attribution", async () => {
+  const origin = "https://igkrestoration.com";
+  for (const [from, to] of Object.entries({
+    "/home": "/",
+    "/contact-us": "/contact",
+    "/holidaysburg": "/hollidaysburg",
+    "/smoke-remediation": "/mold-remediation",
+    "/terms-and-conditions": "/terms",
+  })) {
+    const response = await server.fetch(
+      new Request(origin + from + "?utm_campaign=Central%20PA&gclid=a%2Bb&notes=omit"),
+    );
+    assert.equal(response.status, 301);
+    const dest = new URL(response.headers.get("location"), origin);
+    assert.equal(dest.origin + dest.pathname, origin + to);
+    assert.equal(dest.searchParams.get("gclid"), "a+b");
+    assert.equal(dest.searchParams.get("utm_campaign"), "Central PA");
+    assert.equal(dest.searchParams.has("notes"), false);
+    const final = await server.fetch(new Request(dest));
+    assert.equal(final.status, 200);
+    assert.ok((await final.text()).includes(`rel="canonical" href="${origin}${to}"`));
+  }
+});
+
+test("the built sitemap lists exactly the indexable pages and thank-you remains crawlable", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const xml = await readFile(new URL("../dist/client/sitemap.xml", import.meta.url), "utf8");
+  const robots = await readFile(new URL("../dist/client/robots.txt", import.meta.url), "utf8");
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(
+    urls.sort(),
+    pages
+      .filter((p) => p !== "/thank-you")
+      .map((p) => "https://igkrestoration.com" + p)
+      .sort(),
+  );
+  assert.match(robots, /^Sitemap: https:\/\/igkrestoration\.com\/sitemap\.xml$/m);
+  assert.doesNotMatch(robots, /^Disallow:\s*\/(?:thank-you)?\s*$/m);
+  const titles = new Set();
+  for (const p of pages) {
+    const url = "https://igkrestoration.com" + p;
+    const response = await server.fetch(new Request(url));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.has("x-robots-tag"), false);
+    const head = (await response.text()).split("</head>")[0];
+    const canonical = [...head.matchAll(/rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(canonical, [url]);
+    assert.equal(/name="robots" content="[^"]*noindex/.test(head), p === "/thank-you");
+    const title = head.match(/<title>(.*?)<\/title>/)?.[1];
+    assert.ok(title && !titles.has(title), p);
+    titles.add(title);
+  }
+});
+
+test("known preview hosts return noindex without changing the production canonical", async () => {
+  for (const host of [
+    "igk-restoration-pro.vibepreview.app",
+    "preview-1796748716171425753.vibepreview.app",
+  ]) {
+    const r = await server.fetch(new Request(`https://${host}/mold-remediation`));
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get("x-robots-tag"), "noindex");
+    assert.ok(
+      (await r.text()).includes(
+        'rel="canonical" href="https://igkrestoration.com/mold-remediation"',
+      ),
+    );
+  }
+});

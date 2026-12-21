@@ -38,13 +38,25 @@ const campaignKeys = [
   "device",
 ];
 
+function campaignParams(search: string) {
+  const incoming = new URLSearchParams(search);
+  const filtered = new URLSearchParams();
+  for (const key of campaignKeys) {
+    const value = incoming.get(key);
+    if (value && value.length <= 512) filtered.set(key, value);
+  }
+  return filtered;
+}
+
+/** Only forward known campaign keys to the fixed legacy destination. */
+export function campaignSuffix(search: string) {
+  const query = campaignParams(search).toString();
+  return query ? `?${query}` : "";
+}
+
 export function formDestination(base: string, search: string, service?: string) {
   const url = new URL(base);
-  const params = new URLSearchParams(search);
-  for (const key of campaignKeys) {
-    const value = params.get(key);
-    if (value && value.length <= 512) url.searchParams.set(key, value);
-  }
+  for (const [key, value] of campaignParams(search)) url.searchParams.set(key, value);
   if (service) url.searchParams.set("landing_service", service);
   return url.href;
 }

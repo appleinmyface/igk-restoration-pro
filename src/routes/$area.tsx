@@ -1,3 +1,4 @@
+import { campaignSuffix } from "@/lib/tracking";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { findLocation } from "@/lib/locations";
 import { seoHead } from "@/lib/seo";
@@ -8,15 +9,16 @@ import { ServiceChoices } from "@/components/site/service-choices";
 import { btnBase, btnOutline } from "@/components/site/button-styles";
 
 export const Route = createFileRoute("/$area")({
-  beforeLoad: ({ params }) => {
+  beforeLoad: ({ params, location }) => {
     const aliases: Record<string, string> = {
       home: "/",
       holidaysburg: "/hollidaysburg",
       "smoke-remediation": "/mold-remediation",
       "terms-and-conditions": "/terms",
     };
-    const destination = aliases[params.area];
-    if (destination) throw redirect({ href: destination, statusCode: 301 });
+    const destination = Object.hasOwn(aliases, params.area) ? aliases[params.area] : undefined;
+    if (destination)
+      throw redirect({ href: destination + campaignSuffix(location.searchStr), statusCode: 301 });
   },
   loader: ({ params }) => {
     const location = findLocation(params.area);

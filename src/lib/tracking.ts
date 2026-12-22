@@ -38,6 +38,18 @@ const campaignKeys = [
   "device",
 ];
 
+/** Router links carry campaign identifiers, never the full landing-page query. */
+export function campaignSearch(previous: Record<string, unknown>): Record<string, string> {
+  const entries: [string, string][] = [];
+  for (const key of campaignKeys) {
+    const value = previous[key];
+    if (typeof value !== "string" && typeof value !== "number") continue;
+    const text = String(value);
+    if (text && text.length <= 512) entries.push([key, text]);
+  }
+  return Object.fromEntries(entries);
+}
+
 function campaignParams(search: string) {
   const incoming = new URLSearchParams(search);
   const filtered = new URLSearchParams();

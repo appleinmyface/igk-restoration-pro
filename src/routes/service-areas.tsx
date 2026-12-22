@@ -1,3 +1,4 @@
+import { campaignSearch, trackEstimateClick } from "@/lib/tracking";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { seoHead } from "@/lib/seo";
@@ -36,7 +37,7 @@ function ServiceAreasPage() {
                     <Link
                       to="/$area"
                       params={{ area: area.slug }}
-                      search={true}
+                      search={campaignSearch}
                       className="flex min-h-12 items-center justify-between border-b border-border py-2 font-semibold text-accent hover:underline"
                     >
                       {area.name} <ArrowRight size={16} aria-hidden="true" />
@@ -47,7 +48,13 @@ function ServiceAreasPage() {
             </div>
           ))}
         </div>
-        <Link to="/contact" search={true} hash="estimate" className={`${btnBase} ${btnOutline}`}>
+        <Link
+          to="/contact"
+          search={campaignSearch}
+          hash="estimate"
+          onClick={() => trackEstimateClick("area_directory")}
+          className={`${btnBase} ${btnOutline}`}
+        >
           Get a free estimate
         </Link>
       </section>

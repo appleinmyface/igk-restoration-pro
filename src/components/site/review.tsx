@@ -1,6 +1,6 @@
+import { campaignSearch, trackEstimateClick } from "@/lib/tracking";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Star } from "lucide-react";
-import { trackEstimateClick } from "@/lib/tracking";
 import { btnBase, btnPrimary } from "./button-styles";
 import { CallButton } from "./call-button";
 
@@ -159,7 +159,7 @@ export function GoogleReviews() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link
                 to="/"
-                search={true}
+                search={campaignSearch}
                 hash="estimate"
                 onClick={() => trackEstimateClick("home_reviews")}
                 className={`${btnBase} ${btnPrimary}`}

@@ -1,3 +1,4 @@
+import { campaignSearch } from "@/lib/tracking";
 import { Link } from "@tanstack/react-router";
 import { BUSINESS, HOURS } from "@/lib/business";
 import { CallButton } from "./call-button";
@@ -7,7 +8,7 @@ export function SiteFooter() {
     <footer className="bg-navy-deep text-white">
       <div className="site-container grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_1fr]">
         <div>
-          <Link to="/" aria-label="IGK Restoration Services home">
+          <Link search={campaignSearch} to="/" aria-label="IGK Restoration Services home">
             <Brand inverse />
           </Link>
           <div className="mt-4">
@@ -31,15 +32,25 @@ export function SiteFooter() {
           ))}
         </div>
         <nav aria-label="Footer" className="grid content-start gap-3 font-semibold lg:justify-end">
-          <Link to="/service-areas">Service areas</Link>
-          <Link to="/about">About IGK</Link>
-          <Link to="/contact">Contact</Link>
+          <Link search={campaignSearch} to="/service-areas">
+            Service areas
+          </Link>
+          <Link search={campaignSearch} to="/about">
+            About IGK
+          </Link>
+          <Link search={campaignSearch} to="/contact">
+            Contact
+          </Link>
         </nav>
       </div>
       <div className="site-container flex flex-wrap gap-x-6 gap-y-3 border-t border-white/20 py-6 text-sm text-white/85">
         <p className="mr-auto">© {new Date().getFullYear()} IGK Restoration Services</p>
-        <Link to="/privacy-policy">Privacy policy</Link>
-        <Link to="/terms">Terms</Link>
+        <Link search={campaignSearch} to="/privacy-policy">
+          Privacy policy
+        </Link>
+        <Link search={campaignSearch} to="/terms">
+          Terms
+        </Link>
         <a href={BUSINESS.marketingPioneersUrl} target="_blank" rel="noopener noreferrer">
           Website by Marketing Pioneers ↗
         </a>

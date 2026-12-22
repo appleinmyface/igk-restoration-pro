@@ -1,3 +1,4 @@
+import { campaignSearch } from "@/lib/tracking";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CallButton } from "./call-button";
@@ -23,6 +24,7 @@ export function Coverage({ directory = false }: { directory?: boolean }) {
           </p>
           {!directory && (
             <Link
+              search={campaignSearch}
               to="/service-areas"
               className="mt-6 inline-flex items-center gap-2 font-bold text-primary hover:underline"
             >

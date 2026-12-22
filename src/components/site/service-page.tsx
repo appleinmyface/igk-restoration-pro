@@ -1,3 +1,4 @@
+import { campaignSearch } from "@/lib/tracking";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -270,7 +271,7 @@ export function ServicePage({ service }: Props) {
           <p className="mt-4 max-w-lg leading-relaxed">{service.areaNote}</p>
           <Link
             to="/service-areas"
-            search={true}
+            search={campaignSearch}
             className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-accent hover:underline"
           >
             See all service areas <ArrowRight size={17} />
@@ -280,7 +281,7 @@ export function ServicePage({ service }: Props) {
               <Link
                 to="/$area"
                 params={{ area: "huntingdon" }}
-                search={true}
+                search={campaignSearch}
                 className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
               >
                 Arranging a visit in Huntingdon

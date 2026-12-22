@@ -317,3 +317,33 @@ test("related-service answers link to the right page without dropping campaign a
     );
   }
 });
+
+test("homepage handoffs retain paid attribution but drop unrelated query fields", async () => {
+  const response = await server.fetch(
+    new Request(
+      "https://igkrestoration.com/?utm_source=google&gclid=fixture&notes=private-fixture",
+    ),
+  );
+  const html = await response.text();
+  const hrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
+    .map((m) => m[1].replaceAll("&amp;", "&"))
+    .filter((href) => href.startsWith("/"))
+    .map((href) => new URL(href, "https://igkrestoration.com"));
+  for (const path of [
+    "/mold-remediation",
+    "/water-damage-restoration",
+    "/service-areas",
+    "/contact",
+    "/about",
+  ]) {
+    const links = hrefs.filter((url) => url.pathname === path);
+    assert.ok(links.length, path);
+    for (const url of links) {
+      assert.deepEqual(
+        Object.fromEntries(url.searchParams),
+        { utm_source: "google", gclid: "fixture" },
+        url.href,
+      );
+    }
+  }
+});

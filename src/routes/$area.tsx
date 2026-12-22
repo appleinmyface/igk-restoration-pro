@@ -1,4 +1,4 @@
-import { campaignSuffix } from "@/lib/tracking";
+import { campaignSearch, campaignSuffix, trackEstimateClick } from "@/lib/tracking";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { findLocation, LOCATIONS } from "@/lib/locations";
 import { seoHead } from "@/lib/seo";
@@ -49,7 +49,11 @@ function LocationPage() {
     <>
       <section className="bg-secondary">
         <div className="site-container py-12 lg:py-16">
-          <Link to="/service-areas" search={true} className="font-bold text-accent hover:underline">
+          <Link
+            to="/service-areas"
+            search={campaignSearch}
+            className="font-bold text-accent hover:underline"
+          >
             ← All service areas
           </Link>
           <h1 className="page-title max-w-4xl">
@@ -67,8 +71,9 @@ function LocationPage() {
             <Link
               to="/$area"
               params={{ area: location.slug }}
-              search={true}
+              search={campaignSearch}
               hash="estimate"
+              onClick={() => trackEstimateClick(`location_${location.slug}`)}
               className={`${btnBase} ${btnOutline}`}
             >
               Get a free estimate
@@ -98,7 +103,7 @@ function LocationPage() {
               </p>
               <Link
                 to="/about"
-                search={true}
+                search={campaignSearch}
                 className="mt-2 inline-flex min-h-11 items-center font-bold text-accent underline"
               >
                 Meet Isaac and watch his introduction
@@ -119,7 +124,7 @@ function LocationPage() {
                 <Link
                   to="/$area"
                   params={{ area: t.slug }}
-                  search={true}
+                  search={campaignSearch}
                   className="inline-flex min-h-11 items-center text-accent underline"
                 >
                   {t.name}

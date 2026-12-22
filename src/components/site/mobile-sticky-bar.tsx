@@ -1,3 +1,4 @@
+import { campaignSearch, trackEstimateClick } from "@/lib/tracking";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { SERVICES } from "@/lib/services";
@@ -69,8 +70,9 @@ export function MobileStickyBar() {
   const estimate = (
     <Link
       to={bar.inline ? pathname : "/contact"}
-      search={true}
+      search={campaignSearch}
       hash="estimate"
+      onClick={() => trackEstimateClick("mobile_sticky_bar")}
       className={`${btnBase} ${btnOutline} !px-2 text-sm`}
     >
       Free estimate

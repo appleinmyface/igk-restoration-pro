@@ -1,3 +1,4 @@
+import { campaignSearch } from "@/lib/tracking";
 import { Link } from "@tanstack/react-router";
 import type { ServicePath } from "@/lib/services";
 import type { ReactNode } from "react";
@@ -28,7 +29,7 @@ export function FaqList({ items, idPrefix }: { items: FaqItem[]; idPrefix: strin
               <p className="mt-3">
                 <Link
                   to={item.related.path}
-                  search={true}
+                  search={campaignSearch}
                   className="inline-flex min-h-11 items-center font-semibold text-accent underline"
                 >
                   {item.related.label}

@@ -1,3 +1,4 @@
+import { campaignSearch } from "@/lib/tracking";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, MapPin, Menu, X } from "lucide-react";
@@ -15,7 +16,7 @@ function HomeLink({ className = "" }: { className?: string }) {
   return (
     <Link
       to="/"
-      search={true}
+      search={campaignSearch}
       activeOptions={{ exact: true, includeSearch: false }}
       className={`flex min-h-12 min-w-11 shrink-0 items-center justify-center text-sm font-semibold underline-offset-4 hover:text-accent hover:underline aria-[current=page]:text-accent aria-[current=page]:underline ${className}`}
     >
@@ -57,6 +58,7 @@ export function SiteHeader() {
       <header className="sticky top-0 z-50 border-b bg-white text-primary">
         <div className="site-container flex min-h-[72px] items-center justify-between gap-3 lg:min-h-[84px]">
           <Link
+            search={campaignSearch}
             to="/"
             aria-label="IGK Restoration Services home"
             className="flex min-w-0 max-[420px]:[&>span]:text-base"
@@ -115,6 +117,7 @@ export function SiteHeader() {
     >
       <div className="site-container flex min-h-[72px] items-center justify-between gap-3 lg:min-h-[84px]">
         <Link
+          search={campaignSearch}
           to="/"
           aria-label="IGK Restoration Services home"
           className="flex min-w-0 max-[420px]:[&>span]:text-base"
@@ -178,6 +181,7 @@ export function SiteHeader() {
                       const Icon = ICONS[service.icon];
                       return (
                         <Link
+                          search={campaignSearch}
                           key={service.slug}
                           to={service.path}
                           className="flex min-h-12 items-center gap-3 rounded-xl p-2 hover:bg-secondary aria-[current=page]:bg-secondary"
@@ -193,6 +197,7 @@ export function SiteHeader() {
                 ) : (
                   <>
                     <Link
+                      search={campaignSearch}
                       to="/service-areas"
                       className="flex min-h-12 items-center gap-2 rounded-lg bg-secondary px-3 text-accent hover:underline"
                     >
@@ -203,6 +208,7 @@ export function SiteHeader() {
                     <div className="mt-2 grid min-[380px]:grid-cols-2 sm:grid-cols-3">
                       {LOCATIONS.map((area) => (
                         <Link
+                          search={campaignSearch}
                           key={area.slug}
                           to="/$area"
                           params={{ area: area.slug }}
@@ -218,12 +224,14 @@ export function SiteHeader() {
             </div>
           ))}
           <Link
+            search={campaignSearch}
             to="/about"
             className="flex min-h-12 items-center px-3 hover:text-accent aria-[current=page]:text-accent"
           >
             About IGK
           </Link>
           <Link
+            search={campaignSearch}
             to="/contact"
             className="flex min-h-12 items-center px-3 hover:text-accent aria-[current=page]:text-accent"
           >

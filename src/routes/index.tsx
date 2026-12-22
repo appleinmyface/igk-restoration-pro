@@ -1,3 +1,4 @@
+import { campaignSearch, trackEstimateClick } from "@/lib/tracking";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Clock, ClipboardCheck, Building2 } from "lucide-react";
 import { seoHead } from "@/lib/seo";
@@ -63,7 +64,13 @@ function HomePage() {
           </p>
           <div data-primary-actions className="response-actions">
             <CallButton source="home_hero" />
-            <Link to="/" search={true} hash="estimate" className={`${btnBase} ${btnOutlineOnDark}`}>
+            <Link
+              to="/"
+              search={campaignSearch}
+              hash="estimate"
+              onClick={() => trackEstimateClick("home_hero")}
+              className={`${btnBase} ${btnOutlineOnDark}`}
+            >
               Get a free estimate <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
@@ -114,8 +121,9 @@ function HomePage() {
           </p>
           <Link
             to="/"
-            search={true}
+            search={campaignSearch}
             hash="estimate"
+            onClick={() => trackEstimateClick("home_owner")}
             className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-primary hover:underline"
           >
             Request a free estimate <ArrowRight size={17} aria-hidden="true" />

@@ -1,3 +1,4 @@
+import { campaignSearch, trackEstimateClick } from "@/lib/tracking";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeCheck } from "lucide-react";
 import { seoHead } from "@/lib/seo";
@@ -36,8 +37,9 @@ function AboutPage() {
               <CallButton source="about_cta" />
               <Link
                 to="/contact"
-                search={true}
+                search={campaignSearch}
                 hash="estimate"
+                onClick={() => trackEstimateClick("about_hero")}
                 className={`${btnBase} ${btnOutline}`}
               >
                 Get a free estimate
@@ -56,8 +58,9 @@ function AboutPage() {
           </p>
           <Link
             to="/contact"
-            search={true}
+            search={campaignSearch}
             hash="estimate"
+            onClick={() => trackEstimateClick("about_review")}
             className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline"
           >
             Request a visit for your property

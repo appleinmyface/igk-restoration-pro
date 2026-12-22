@@ -139,3 +139,9 @@ This replaces the earlier custom estimate form and supersedes its submission/val
 
 ## Review and estimate experience — December 11
 The homepage rating jumps to the local review section. Service heroes display the dated IGK-wide 5.0/5 Google rating without a public review count. Water and mold show their matching customer excerpt beside the first inquiry action; other services use credentials and no unrelated customer testimonial. Named quotes are labeled by the work reviewed; the Google rating is a dated business-wide snapshot. Do not imply that a general review or stock photo documents a specific project. Review actions lead directly to the same page’s GHL estimate form or call number. The form help disclosure now offers a phone estimate if the embed fails. A request does not confirm an appointment. Keep the December 11 snapshot source above for future checks.
+
+## SEO batch 4 — measurement and local search
+
+- [Lead and job scorecard, source definitions and reconciliation](docs/seo/measurement.md)
+- [Business listing discrepancies, GBP drafts and review/referral templates](docs/seo/local-search.md)
+- Native GHL form retained. Use local fixtures for testing; verify actual submission delivery and phone routing separately. Batch 5 is the release candidate and launch-monitoring handoff.

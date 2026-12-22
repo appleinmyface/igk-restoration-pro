@@ -3,7 +3,14 @@ import assert from "node:assert/strict";
 import { estimateRequestSchema } from "../src/lib/estimate-schema.ts";
 import { sendEstimateToCrm } from "../src/lib/estimate.server.ts";
 
-import { watchForm } from "../src/lib/tracking.ts";
+import {
+  campaignSearch,
+  campaignSuffix,
+  formDestination,
+  trackEstimateClick,
+  trackPhoneClick,
+  watchForm,
+} from "../src/lib/tracking.ts";
 
 const valid = {
   fullName: "Test Customer",
@@ -90,10 +97,70 @@ test("only a submission signal from the embedded frame is counted, once and with
   send(signal, { source: {} });
   send(["resize", 888]);
   send("thank-you");
+  send({ event: "form_submit_success" });
   assert.equal(window.dataLayer, undefined);
   send(signal);
   send(signal);
   assert.deepEqual(window.dataLayer, [
     { event: "form_submit_success", form: "abc", service: "mold-remediation" },
+  ]);
+});
+
+test("paid, profile and untagged visits keep only supported attribution on navigation and on the native form", () => {
+  const base = "https://link.marketingpioneers.com/widget/form/Qz2uo54Os6ieFxPWa930";
+  for (const [input, allowed] of [
+    [
+      "?utm_source=google&utm_medium=cpc&gclid=a%2Bb&email=private@example.org",
+      { utm_source: "google", utm_medium: "cpc", gclid: "a+b" },
+    ],
+    [
+      "?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+      { utm_source: "google", utm_medium: "organic", utm_campaign: "gbp" },
+    ],
+    ["?name=private&notes=private&landing_service=untrusted", {}],
+    ["", {}],
+    ["?utm_content=" + "x".repeat(513) + "&adid=0", { adid: "0" }],
+  ]) {
+    assert.deepEqual(campaignSearch(Object.fromEntries(new URLSearchParams(input))), allowed);
+    assert.deepEqual(Object.fromEntries(new URLSearchParams(campaignSuffix(input))), allowed);
+    const form = new URL(formDestination(base, input, "mold-remediation"));
+    assert.equal(form.origin + form.pathname, base);
+    assert.deepEqual(Object.fromEntries(form.searchParams), {
+      ...allowed,
+      landing_service: "mold-remediation",
+    });
+  }
+  assert.deepEqual(campaignSearch({ campaignid: 123, adid: 0, utm_content: { name: "private" } }), {
+    campaignid: "123",
+    adid: "0",
+  });
+  assert.equal(formDestination(base, ""), base);
+});
+
+test("clicks are engagement only; a detached form cannot report a lead", (t) => {
+  globalThis.window = new EventTarget();
+  t.after(() => {
+    delete globalThis.window;
+  });
+  trackPhoneClick("water_hero");
+  trackEstimateClick("mold_hero");
+  const origin = "https://link.marketingpioneers.com";
+  const frame = {
+    src: origin + "/widget/form/test",
+    dataset: { formId: "test" },
+    contentWindow: {},
+  };
+  const stop = watchForm(frame, "general");
+  stop();
+  window.dispatchEvent(
+    Object.assign(new Event("message"), {
+      origin,
+      source: frame.contentWindow,
+      data: ["ghl-form-submit", { phone: "private" }],
+    }),
+  );
+  assert.deepEqual(window.dataLayer, [
+    { event: "phone_click", source: "water_hero" },
+    { event: "estimate_click", source: "mold_hero" },
   ]);
 });

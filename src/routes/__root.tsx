@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { trackPhoneClick } from "@/lib/tracking";
 import appCss from "../styles.css?url";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../lib/business";
 import { reportVibeError } from "../lib/vibe-error-reporting";
@@ -36,6 +37,7 @@ function NotFoundComponent() {
           </Link>
           <a
             href="tel:+18557706237"
+            onClick={() => trackPhoneClick("not_found")}
             className="inline-flex items-center justify-center rounded-md border border-border bg-card px-5 py-3 font-semibold text-foreground transition-colors hover:bg-secondary"
           >
             Call (855) 770-6237
@@ -75,6 +77,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           </button>
           <a
             href="tel:+18557706237"
+            onClick={() => trackPhoneClick("error_page")}
             className="inline-flex items-center justify-center rounded-md border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
           >
             Call (855) 770-6237

@@ -1,8 +1,8 @@
+import { campaignSearch, trackEstimateClick } from "@/lib/tracking";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import type { Service } from "@/lib/services";
-import { trackEstimateClick } from "@/lib/tracking";
 import { CallButton } from "./call-button";
 import { btnBase, btnOutline, btnOutlineOnDark, btnPrimary } from "./button-styles";
 
@@ -38,7 +38,7 @@ export function ServiceActions({ service, placement }: { service: Service; place
   const estimate = (
     <Link
       to={service.path}
-      search={true}
+      search={campaignSearch}
       hash="estimate"
       onClick={() => trackEstimateClick(source)}
       className={`${btnBase} ${first ? btnPrimary : outline} ${size}`}

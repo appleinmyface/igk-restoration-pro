@@ -12,7 +12,11 @@ export type ServicePath =
 
 export type ServiceIconKey = "droplets" | "biohazard" | "flame" | "cloud" | "wind" | "shield";
 
-export type ServiceFaq = { question: string; answer: string };
+export type ServiceFaq = {
+  question: string;
+  answer: string;
+  related?: { path: ServicePath; label: string };
+};
 export type ServiceStep = { title: string; body: string };
 
 export type Service = {
@@ -89,9 +93,9 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       {
-        question: "Should I call right away for water damage?",
+        question: "What will Isaac check at a water damage assessment?",
         answer:
-          "Yes. Water spreads quickly, and the first hours matter. Call (855) 770-6237. Emergency services are available 24/7.",
+          "He asks when the water appeared, checks which floors and walls it reached, and takes moisture readings. Before work starts, he explains where water extraction is needed and what can dry in place.",
       },
       {
         question: "Is it safe to stay in a home with standing water?",
@@ -164,9 +168,9 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       {
-        question: "Do I need to know what kind of mold it is to request a visit?",
+        question: "What information helps with a mold estimate?",
         answer:
-          "No. Describe what you see or smell and where you noticed it. The visit focuses on the building materials and moisture; identifying a mold species is outside that assessment.",
+          "Your town, the room and what you’ve noticed are enough. Mention any leaks or spots that returned after cleaning. You do not have to identify the type of mold before requesting a visit.",
       },
       {
         question: "Does basement mold removal mean taking out all the drywall?",
@@ -197,11 +201,11 @@ export const SERVICES: Service[] = [
     name: "Fire Damage Restoration",
     icon: "flame",
     cardSummary: "Soot and residue cleanup, debris removal, and repair planning after a fire.",
-    h1: "Fire Damage Restoration in Central PA",
+    h1: "Fire damage cleanup in Huntingdon and Central PA",
     eyebrow: "Fire damage cleanup",
     intro:
-      "After officials clear the property for entry, we assess fire, smoke and water damage. Call to discuss cleanup and what can be saved.",
-    metaTitle: `Fire Damage Restoration Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
+      "After officials clear the property for entry, we assess fire, smoke and water damage. Tell us which rooms were affected. We’ll help you sort out what needs cleaning, what may be salvageable and which repairs need a separate contractor.",
+    metaTitle: `Fire Damage Cleanup in Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Fire damage restoration in Huntingdon, PA: soot and residue cleanup, odor treatment, and repair planning. Call (855) 770-6237 or request a free estimate.",
     heroImage: `${MEDIA}69e6bebac56ad279084d0d0e.jpeg`,
@@ -231,8 +235,8 @@ export const SERVICES: Service[] = [
         body: "We check for soot, heat damage and water left after firefighting.",
       },
       {
-        title: "Plan the cleanup",
-        body: "Review what can be cleaned, what needs removal and where repairs may be necessary.",
+        title: "Separate cleanup from rebuilding",
+        body: "Go over the cleanup estimate with Isaac. Before you approve it, ask him to point out any structural repairs or rebuilding outside that estimate.",
       },
     ],
     faqs: [
@@ -244,7 +248,8 @@ export const SERVICES: Service[] = [
       {
         question: "Do you clean smoke and soot too?",
         answer:
-          "Yes. Smoke and soot are part of most fire jobs. See our smoke restoration page for more detail.",
+          "Yes. If the main problem is soot on walls or a smoke smell in adjoining rooms, we can assess those surfaces and furnishings.",
+        related: { path: "/smoke-restoration", label: "See what smoke and soot cleanup covers" },
       },
       {
         question: "Can you save my belongings?",
@@ -270,18 +275,18 @@ export const SERVICES: Service[] = [
     name: "Smoke Restoration",
     icon: "cloud",
     cardSummary: "Soot removal, smoke odor treatment, and surface cleaning after smoke exposure.",
-    h1: "Smoke & Soot Cleanup in Central PA",
+    h1: "Smoke and soot cleanup in Huntingdon and Central PA",
     eyebrow: "Smoke and soot removal",
     intro:
       "Soot on the ceiling or a smoke smell in the furniture? We check where smoke traveled and explain which surfaces and fabrics can be cleaned.",
-    metaTitle: `Smoke Restoration Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
+    metaTitle: `Smoke Damage & Soot Cleanup in Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Smoke restoration in Huntingdon, PA: soot removal, smoke odor treatment, and surface cleaning after fire or smoke exposure. Request a free estimate.",
     heroImage: `${MEDIA}69e6beba38381eafa8fa94d0.jpeg`,
     heroAlt: "Interior surfaces being assessed after smoke exposure",
     intent: "estimate",
     estimateLabel: "Get a smoke cleanup estimate",
-    overviewTitle: "Why does the smell linger?",
+    overviewTitle: "Where did the smoke settle?",
     cost: "The number of affected rooms, type of residue and amount of fabric or furniture to treat determine the scope.",
     training: "IICRC Fire and Smoke Restoration Technician",
     situations: [
@@ -301,7 +306,7 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Check the spread",
-        body: "We inspect hard surfaces, furnishings and areas near air vents.",
+        body: "We look beyond the room where the smoke started, checking trim, soft furnishings and surfaces near vents for residue.",
       },
       {
         title: "Compare your options",
@@ -325,9 +330,13 @@ export const SERVICES: Service[] = [
           "We look at whether smoke has reached the HVAC system and recommend next steps if it has.",
       },
       {
-        question: "Do you work on smoke damage without a fire at the property?",
+        question: "What if another unit had the fire but mine smells of smoke?",
         answer:
-          "Yes. Smoke from cooking, nearby fires, or other sources can leave residue and odor. Call us to talk through your situation.",
+          "Tell us which rooms smell of smoke and where you see residue. Your unit can be assessed for smoke cleanup even if nothing in it burned. If parts of your property burned too, ask about fire cleanup.",
+        related: {
+          path: "/fire-damage-restoration",
+          label: "When the property also has fire damage",
+        },
       },
       {
         question: "Is the estimate free?",
@@ -344,11 +353,11 @@ export const SERVICES: Service[] = [
     name: "Odor Control",
     icon: "wind",
     cardSummary: "Source-based treatment for musty, water, smoke, pet, and persistent odors.",
-    h1: "Odor Removal in Central PA",
+    h1: "Help with persistent odors in Huntingdon and Central PA",
     eyebrow: "Odor control",
     intro:
       "Pet odors, musty rooms or a smell that returns after cleaning? We look for the source and explain how to treat the materials holding the odor.",
-    metaTitle: `Odor Control Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
+    metaTitle: `Odor Assessment & Treatment in Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Odor control in Huntingdon, PA: finding and treating the source of musty, smoke, water, and pet odors. Call (855) 770-6237 or request a free estimate.",
     heroImage: `${MEDIA}69d2dfee84c045c2747453ff.jpg`,
@@ -367,7 +376,7 @@ export const SERVICES: Service[] = [
       "Odor from a sewage backup or drain problem",
     ],
     overview:
-      "A smell in the carpet can come from the padding or subfloor beneath it. We check where odors are strongest and look for moisture or trapped residue before recommending treatment.",
+      "A room can smell clean for a day and then turn musty again. Knowing whether it returns after rain or is strongest beside one wall helps Isaac decide where to look. The estimate explains which materials he recommends treating and why.",
     process: [
       {
         title: "Tell us where you notice it",
@@ -384,14 +393,15 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       {
-        question: "Can an air freshener or ozone fix the odor?",
+        question: "What if the smell comes back after cleaning?",
         answer:
-          "Air fresheners usually mask odor rather than remove it. We focus on the source, which gives a more reliable result.",
+          "Tell us what you cleaned and how long the odor stayed away. Carpet padding, subfloors or damp materials may still be involved. We can explain the options once we assess the source.",
       },
       {
         question: "Do odors always mean mold?",
         answer:
-          "No. Odors can come from water, sewage, smoke, pets, or stored materials. We inspect to find the cause rather than guessing.",
+          "A musty smell alone does not identify mold. Tell us if the room gets damp or if you also see spots returning on a wall. That helps us decide whether a moisture assessment is the better starting point.",
+        related: { path: "/mold-remediation", label: "See how a mold assessment works" },
       },
       {
         question: "Can you help with a vacant property?",
@@ -418,13 +428,13 @@ export const SERVICES: Service[] = [
     name: "Crime Scene Restoration",
     icon: "shield",
     cardSummary: "Discreet, respectful cleanup and restoration after traumatic incidents.",
-    h1: "Discreet Trauma & Crime Scene Cleanup",
+    h1: "Trauma and crime scene cleanup in Central PA",
     eyebrow: "Private restoration services",
     intro:
       "Talk privately with our Huntingdon team. Your town and a way to reach you are enough to start. You don’t need to describe the incident.",
-    metaTitle: `Crime Scene Restoration Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
+    metaTitle: `Trauma & Crime Scene Cleanup in Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
-      "Discreet crime scene and trauma restoration in Huntingdon, PA. Respectful cleanup, disinfection, and restoration. Call (855) 770-6237 to talk privately.",
+      "Call IGK in Huntingdon at (855) 770-6237 to discuss cleanup after a traumatic event, or request a callback. No incident description is needed to get started.",
     heroImage: `${SITE_URL}/huntingdon.svg`,
     heroAlt: "Illustration of a home in the hills of central Pennsylvania",
     intent: "private",
@@ -440,11 +450,11 @@ export const SERVICES: Service[] = [
       "Properties that need restoration before they can be used again",
     ],
     overview:
-      "We’ll ask how you prefer to be contacted and whether authorities have released the property. We can explain cleanup and restoration options to families, landlords and business owners.",
+      "If you’re calling for a family member, a tenant or your business, you can start by asking how cleanup is arranged. Isaac will ask who can authorize access and whether the property has been released. You don’t need photos or a written account to make that first call.",
     process: [
       {
-        title: "Choose how to reach us",
-        body: "Call when you’re ready or leave your town and a preferred callback time.",
+        title: "Choose a contact person",
+        body: "Tell us whom to call back, the town and a convenient time. Keep incident details out of the form.",
       },
       {
         title: "Confirm access",
@@ -457,9 +467,9 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       {
-        question: "Is the work discreet?",
+        question: "What do I need to put in the callback form?",
         answer:
-          "Yes. We keep communication private and respectful, and we'll discuss how you would like to be contacted.",
+          "Enter your name and phone number. In the description box, your town and preferred callback time are enough. We can discuss access and any questions by phone.",
       },
       {
         question: "Can you start right away?",

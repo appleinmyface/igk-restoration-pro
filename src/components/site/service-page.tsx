@@ -215,8 +215,9 @@ function Costs({ service }: Props) {
           </h2>
           <p className="mt-4 max-w-xl leading-relaxed">{service.cost}</p>
           <p className="mt-4 max-w-xl leading-relaxed">
-            Your estimate explains the work IGK recommends. If you’re filing a claim, ask your
-            insurer what your policy covers and what photos or paperwork they need.
+            {discreet
+              ? "You can ask about access, timing and costs by phone before deciding whether to arrange a visit."
+              : "Your estimate explains the work IGK recommends. If you’re filing a claim, ask your insurer what your policy covers and what photos or paperwork they need."}
           </p>
           {!earlyForm && (
             <>

@@ -1,6 +1,6 @@
 import { campaignSuffix } from "@/lib/tracking";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { findLocation } from "@/lib/locations";
+import { findLocation, LOCATIONS } from "@/lib/locations";
 import { seoHead } from "@/lib/seo";
 import { SITE_BRAND_SUFFIX } from "@/lib/business";
 import { CallButton } from "@/components/site/call-button";
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/$area")({
           description:
             loaderData.slug === "huntingdon"
               ? "Based in Huntingdon, IGK serves local homes, rentals and businesses. Call to check availability for urgent cleanup or arrange a free water or mold estimate."
-              : `Water damage, mold, fire, smoke, odor and crime scene restoration for homes and businesses in ${loaderData.name}, PA. Call IGK for a free estimate.`,
+              : `Restoration for homes and businesses in ${loaderData.name}, ${loaderData.county} County. Call IGK in Huntingdon to check urgent availability or request a free estimate.`,
           path: `/${loaderData.slug}`,
         })
       : { meta: [{ name: "robots", content: "noindex" }] },
@@ -49,7 +49,7 @@ function LocationPage() {
     <>
       <section className="bg-secondary">
         <div className="site-container py-12 lg:py-16">
-          <Link to="/service-areas" className="font-bold text-accent hover:underline">
+          <Link to="/service-areas" search={true} className="font-bold text-accent hover:underline">
             ← All service areas
           </Link>
           <h1 className="page-title max-w-4xl">
@@ -60,7 +60,7 @@ function LocationPage() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed">
             {hometown
               ? "Huntingdon is Isaac Khallouf’s home base. If your house, rental property or business has water damage, call with the property location to check availability. For a mold concern or other non-urgent cleanup, request a free estimate and we’ll arrange a visit."
-              : `We serve homes and businesses in ${location.name}. For urgent damage, call any time to check availability.`}
+              : `Our Huntingdon team serves homes and businesses in ${location.name}, ${location.county} County. If water is still spreading, call with the property location to check availability. For other cleanup, tell us what happened to arrange an estimate.`}
           </p>
           <div data-primary-actions className="mt-6 flex flex-col gap-3 sm:flex-row">
             <CallButton source={`location_${location.slug}`} />
@@ -107,6 +107,28 @@ function LocationPage() {
           </div>
         </section>
       )}
+      <nav
+        aria-label={`Other communities in ${location.county} County`}
+        className="site-container pb-8 pt-6"
+      >
+        <p className="font-semibold text-primary">Elsewhere in {location.county} County</p>
+        <ul className="flex flex-wrap gap-x-6">
+          {LOCATIONS.filter((t) => t.county === location.county && t.slug !== location.slug).map(
+            (t) => (
+              <li key={t.slug}>
+                <Link
+                  to="/$area"
+                  params={{ area: t.slug }}
+                  search={true}
+                  className="inline-flex min-h-11 items-center text-accent underline"
+                >
+                  {t.name}
+                </Link>
+              </li>
+            ),
+          )}
+        </ul>
+      </nav>
       <EstimateSection town={location.name} />
     </>
   );

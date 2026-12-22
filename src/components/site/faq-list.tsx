@@ -1,7 +1,13 @@
+import { Link } from "@tanstack/react-router";
+import type { ServicePath } from "@/lib/services";
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 
-type FaqItem = { question: string; answer: ReactNode };
+type FaqItem = {
+  question: string;
+  answer: ReactNode;
+  related?: { path: ServicePath; label: string };
+};
 
 /** Native details/summary FAQ: crawlable, keyboard accessible, no client JS needed. */
 export function FaqList({ items, idPrefix }: { items: FaqItem[]; idPrefix: string }) {
@@ -18,6 +24,17 @@ export function FaqList({ items, idPrefix }: { items: FaqItem[]; idPrefix: strin
           </summary>
           <div className="mt-4 max-w-2xl pr-6 text-base leading-[1.8] text-muted-foreground">
             {item.answer}
+            {item.related && (
+              <p className="mt-3">
+                <Link
+                  to={item.related.path}
+                  search={true}
+                  className="inline-flex min-h-11 items-center font-semibold text-accent underline"
+                >
+                  {item.related.label}
+                </Link>
+              </p>
+            )}
           </div>
         </details>
       ))}

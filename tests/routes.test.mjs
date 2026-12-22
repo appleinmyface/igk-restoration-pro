@@ -276,3 +276,44 @@ test("campaign visitors can move between Huntingdon coverage and the matching se
     anchor(await renderMain(path), "/huntingdon");
   }
 });
+
+test("every listed town is reachable with campaign tags, the right town heading and an inline estimate", async () => {
+  const origin = "https://igkrestoration.com";
+  const main = async (path) => {
+    const response = await server.fetch(new Request(origin + path + "?gclid=directory"));
+    assert.equal(response.status, 200);
+    return (await response.text()).split("<main")[1].split("</main>")[0];
+  };
+  const directory = await main("/service-areas");
+  for (const town of towns) {
+    assert.ok(directory.includes(`href="${town}?gclid=directory"`), town);
+    const page = await main(town);
+    const name = town.slice(1).replaceAll("-", " ");
+    assert.ok(
+      page
+        .match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1]
+        .toLowerCase()
+        .includes(name),
+      town,
+    );
+    assert.ok(page.includes('href="/service-areas?gclid=directory"'), town);
+    assert.ok(page.includes(`href="${town}?gclid=directory#estimate"`), town);
+  }
+});
+
+test("related-service answers link to the right page without dropping campaign attribution", async () => {
+  for (const [from, to] of [
+    ["fire-damage-restoration", "smoke-restoration"],
+    ["smoke-restoration", "fire-damage-restoration"],
+    ["odor-control", "mold-remediation"],
+  ]) {
+    const r = await server.fetch(new Request(`https://igkrestoration.com/${from}?gclid=faq`));
+    const html = await r.text();
+    assert.ok(
+      [...html.matchAll(/<details\b[^>]*>[\s\S]*?<\/details>/g)].some(([block]) =>
+        block.includes(`href="/${to}?gclid=faq"`),
+      ),
+      from,
+    );
+  }
+});

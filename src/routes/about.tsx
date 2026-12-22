@@ -54,6 +54,14 @@ function AboutPage() {
             Sharon Benson hired IGK to clean and disinfect an older stone basement. She said the
             work matched what Isaac had explained before he started.
           </p>
+          <Link
+            to="/contact"
+            search={true}
+            hash="estimate"
+            className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline"
+          >
+            Request a visit for your property
+          </Link>
         </div>
         <Review type="basement" />
       </section>

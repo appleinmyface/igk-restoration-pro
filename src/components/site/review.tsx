@@ -8,7 +8,7 @@ import { CallButton } from "./call-button";
 // Recheck the listing before release; these are excerpts, not a live ratings feed.
 const google = {
   score: "5.0",
-  checked: "Dec 11, 2026",
+  checked: "Dec 22, 2026",
 };
 
 const reviews = {
@@ -78,7 +78,7 @@ export function ServiceRating({ type }: { type: "water" | "mold" | undefined }) 
         <figure className="mt-2">
           <blockquote className="text-base font-medium leading-relaxed">“{entry.quote}”</blockquote>
           <figcaption className="mt-1 text-sm text-sky-100">
-            {entry.name} · {entry.job}
+            {entry.name} · {entry.job} · Review excerpt
           </figcaption>
         </figure>
       )}

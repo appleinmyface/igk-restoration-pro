@@ -48,18 +48,18 @@ export const SERVICES: Service[] = [
     name: "Water Damage Restoration",
     icon: "droplets",
     cardSummary: "Burst pipes, leaks, flooded basements, water extraction, and structural drying.",
-    h1: "Water Damage Restoration in Central PA",
+    h1: "Water damage cleanup in Huntingdon, PA",
     eyebrow: "Water removal and drying",
     intro:
-      "Burst pipe or flooded basement? Call our Huntingdon team. We remove standing water and check floors and walls for moisture you can’t see. Tell us your town and whether water is still coming in.",
-    metaTitle: `Water Damage Restoration Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
+      "Water in the basement or a pipe burst upstairs? Call IGK any time. Tell us your town and whether water is still coming in so we can discuss the next step.",
+    metaTitle: `Water Damage Restoration in Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
-      "Water damage restoration in Huntingdon, PA: extraction, moisture detection, and structural drying. Call (855) 770-6237 for emergencies or request a free estimate.",
+      "Flooded basement or burst pipe in the Huntingdon area? Call IGK 24/7 at (855) 770-6237 for water extraction and drying. Review a free estimate before work starts.",
     heroImage: `${MEDIA}69e6be4e92b8c1ad7119ca16.jpeg`,
     heroAlt: "Standing water across the floor of a home",
     intent: "emergency",
     estimateLabel: "Get a free estimate",
-    overviewTitle: "Water can travel beyond the puddle.",
+    overviewTitle: "What needs drying after a leak?",
     cost: "How far the water spread, the materials it reached and how long they need to dry all affect the cost.",
     training: "IICRC Water Damage Restoration Technician",
     review: "water",
@@ -72,19 +72,19 @@ export const SERVICES: Service[] = [
       "Standing water left behind after a storm",
     ],
     overview:
-      "We check floors, walls and insulation for trapped moisture. After removing standing water, we set up drying equipment and track moisture readings so you know when materials are dry.",
+      "A basement floor may look dry while the bottom of a wall is still wet. Isaac checks where the water traveled, takes moisture readings, and explains which materials can dry in place. If standing water needs to come out first, that’s part of the estimate.",
     process: [
       {
-        title: "Tell us where the water is",
-        body: "Call with your town, the rooms affected and when the leak or flooding started.",
+        title: "On the phone: tell us what happened",
+        body: "Give us your town, when you noticed the water and which rooms are wet. If you don’t know where it came from, say so. We’ll discuss availability for a visit.",
       },
       {
-        title: "Trace the moisture",
-        body: "We check the visible damage and use a meter to find moisture below the surface.",
+        title: "At the visit: check how far it spread",
+        body: "Isaac checks the affected floors, walls and nearby rooms with a moisture meter, including areas that look dry.",
       },
       {
-        title: "Review the drying plan",
-        body: "We explain what can dry in place, what needs removal and what the work will cost.",
+        title: "Before work: review the estimate",
+        body: "You see the proposed water removal, drying equipment and any materials that need to come out. You decide whether to go ahead.",
       },
     ],
     faqs: [
@@ -123,19 +123,19 @@ export const SERVICES: Service[] = [
     name: "Mold Remediation",
     icon: "biohazard",
     cardSummary: "Moisture assessment, containment, removal, and cleanup for visible mold growth.",
-    h1: "Mold Remediation in Central PA",
+    h1: "Mold remediation in Huntingdon, PA",
     eyebrow: "Moisture assessment and cleanup",
     intro:
-      "Spots on the wall or a musty basement? We’ll check for moisture and explain what can be cleaned and what may need removal.",
-    metaTitle: `Mold Remediation Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
+      "Mold on basement drywall or spots that keep coming back? Request a free estimate. Isaac checks the affected materials and explains what can be cleaned, what may need removal, and why.",
+    metaTitle: `Mold Remediation Estimates in Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
-      "Mold remediation in Huntingdon, PA: moisture assessment, containment, removal, and cleanup. Call (855) 770-6237 or request a free estimate today.",
+      "Request a free mold remediation estimate in Huntingdon, PA. IGK checks visible growth and recurring moisture and explains cleanup or removal before you approve work.",
     heroImage: `${SITE_URL}/moisture-inspection.webp`,
     heroAlt: "A technician measuring moisture on a discolored wall",
     intent: "estimate",
     estimateLabel: "Get my free mold estimate",
-    overviewTitle: "What’s behind the mold?",
-    cost: "The size of the area, access behind walls and the amount of material to contain or remove affect cost. Ask separately about lab testing if you need it.",
+    overviewTitle: "When mold comes back in the same spot",
+    cost: "A patch on an exposed basement wall and growth behind finished drywall can take different amounts of work. Your estimate accounts for access, the area involved and which materials need cleaning or removal.",
     training: "IICRC Water Damage Restoration Technician",
     review: "mold",
     situations: [
@@ -147,36 +147,36 @@ export const SERVICES: Service[] = [
       "Mold that returned after a previous cleanup",
     ],
     overview:
-      "A wall can look clean while the source of moisture remains. We look for leaks or humidity, explain how to isolate the work area and identify materials that need cleaning, drying or removal.",
+      "If spots reappear on the same wall after cleaning, tell Isaac when they came back and whether the area gets wet after rain or a leak. At the visit, he checks the wall and surrounding materials for moisture before recommending a cleanup plan.",
     process: [
       {
-        title: "Describe what you noticed",
-        body: "Include your town, where the spots or smell appeared and any recent leaks.",
+        title: "Tell us where you noticed it",
+        body: "Send your town and the room involved. A description like “spots along the bottom of my basement drywall after a leak” is enough to start.",
       },
       {
-        title: "Find the moisture source",
-        body: "We inspect visible growth and check nearby materials for moisture.",
+        title: "Walk through the affected area",
+        body: "Isaac looks at visible growth, checks for damp materials and asks about past leaks. He’ll explain what he can assess and where access is limited.",
       },
       {
-        title: "Review the cleanup plan",
-        body: "We explain containment, cleaning and removal options before you decide.",
+        title: "Decide what work to approve",
+        body: "Review which areas need to be isolated, what can be cleaned, and what may need removal. You get a free estimate before approving the work.",
       },
     ],
     faqs: [
       {
-        question: "Can you tell me if mold is affecting my health?",
+        question: "Do I need to know what kind of mold it is to request a visit?",
         answer:
-          "We are not medical professionals and can't diagnose health conditions. If you have health concerns, please talk with a doctor. We can describe the conditions we find and the work we recommend.",
+          "No. Describe what you see or smell and where you noticed it. The visit focuses on the building materials and moisture; identifying a mold species is outside that assessment.",
       },
       {
-        question: "Do you hold a mold-specific certification?",
+        question: "Does basement mold removal mean taking out all the drywall?",
         answer:
-          "No. Isaac holds IICRC certifications in water damage, fire and smoke, odor control, and trauma and crime scene restoration. IGK does not claim a mold-specific certification.",
+          "Not necessarily. Isaac checks which materials are affected and explains whether they can be cleaned or need to come out. You can review the proposed removal area before approving it.",
       },
       {
         question: "Do you do mold testing?",
         answer:
-          "Our assessment focuses on moisture, visible growth, and conditions in the building. If you want lab sampling, we can talk through whether it makes sense for your situation. You may also arrange independent testing.",
+          "The free estimate covers a visual and moisture assessment. It does not include laboratory sampling or a lab report.",
       },
       {
         question: "Will the mold come back?",

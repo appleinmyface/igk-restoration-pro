@@ -73,13 +73,13 @@ function Opening({ service }: Props) {
           <div className="mt-6">
             <ServiceActions service={service} placement="hero" />
           </div>
+          <ServiceRating type={service.review} />
           {earlyForm && (
             <p className="mt-4 text-sm leading-relaxed text-sky-100">
               Include your town and where you noticed the problem. We’ll contact you to arrange a
               visit.
             </p>
           )}
-          <ServiceRating type={service.review} />
         </div>
         {earlyForm && <RequestPanel service={service} />}
         <div className="landing-trust">
@@ -260,15 +260,32 @@ export function ServicePage({ service }: Props) {
       >
         <div>
           <h2 className="section-heading">
-            {earlyForm ? "Do we serve your town?" : "Common questions"}
+            {service.review
+              ? "Service area and availability"
+              : earlyForm
+                ? "Do we serve your town?"
+                : "Common questions"}
           </h2>
           <p className="mt-4 max-w-lg leading-relaxed">{service.areaNote}</p>
           <Link
             to="/service-areas"
+            search={true}
             className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-accent hover:underline"
           >
             See all service areas <ArrowRight size={17} />
           </Link>
+          {service.review && (
+            <p>
+              <Link
+                to="/$area"
+                params={{ area: "huntingdon" }}
+                search={true}
+                className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
+              >
+                Arranging a visit in Huntingdon
+              </Link>
+            </p>
+          )}
         </div>
         {earlyForm ? (
           <img

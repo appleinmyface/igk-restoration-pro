@@ -248,3 +248,31 @@ test("known preview hosts return noindex without changing the production canonic
     );
   }
 });
+
+test("campaign visitors can move between Huntingdon coverage and the matching service without losing attribution", async () => {
+  const origin = "https://igkrestoration.com";
+  const query = "?utm_source=google&gclid=coverage-test";
+  const renderMain = async (path) => {
+    const res = await server.fetch(new Request(origin + path + query));
+    assert.equal(res.status, 200);
+    return (await res.text()).split("<main")[1].split("</main>")[0].replaceAll("&amp;", "&");
+  };
+  const town = await renderMain("/huntingdon");
+  const anchor = (html, path) => {
+    const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => new URL(m[1], origin));
+    assert.ok(
+      links.some(
+        (url) =>
+          url.origin === origin &&
+          url.pathname === path &&
+          url.searchParams.get("gclid") === "coverage-test" &&
+          url.searchParams.get("utm_source") === "google",
+      ),
+      path,
+    );
+  };
+  for (const path of ["/water-damage-restoration", "/mold-remediation"]) {
+    anchor(town, path);
+    anchor(await renderMain(path), "/huntingdon");
+  }
+});

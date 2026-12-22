@@ -28,8 +28,14 @@ export const Route = createFileRoute("/$area")({
   head: ({ loaderData }) =>
     loaderData
       ? seoHead({
-          title: `Restoration Services in ${loaderData.name}, PA | ${SITE_BRAND_SUFFIX}`,
-          description: `Water damage, mold, fire, smoke, odor and crime scene restoration for homes and businesses in ${loaderData.name}, PA. Call IGK for a free estimate.`,
+          title:
+            loaderData.slug === "huntingdon"
+              ? "Huntingdon, PA Restoration Service Area | IGK Restoration"
+              : `Restoration Services in ${loaderData.name}, PA | ${SITE_BRAND_SUFFIX}`,
+          description:
+            loaderData.slug === "huntingdon"
+              ? "Based in Huntingdon, IGK serves local homes, rentals and businesses. Call to check availability for urgent cleanup or arrange a free water or mold estimate."
+              : `Water damage, mold, fire, smoke, odor and crime scene restoration for homes and businesses in ${loaderData.name}, PA. Call IGK for a free estimate.`,
           path: `/${loaderData.slug}`,
         })
       : { meta: [{ name: "robots", content: "noindex" }] },
@@ -38,6 +44,7 @@ export const Route = createFileRoute("/$area")({
 
 function LocationPage() {
   const location = Route.useLoaderData();
+  const hometown = location.slug === "huntingdon";
   return (
     <>
       <section className="bg-secondary">
@@ -45,10 +52,15 @@ function LocationPage() {
           <Link to="/service-areas" className="font-bold text-accent hover:underline">
             ← All service areas
           </Link>
-          <h1 className="page-title max-w-4xl">Restoration services in {location.name}, PA</h1>
+          <h1 className="page-title max-w-4xl">
+            {hometown
+              ? "Restoration help for Huntingdon homes and businesses"
+              : `Restoration services in ${location.name}, PA`}
+          </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed">
-            We serve homes and businesses in {location.name}. For urgent damage, call any time to
-            check availability.
+            {hometown
+              ? "Huntingdon is Isaac Khallouf’s home base. If your house, rental property or business has water damage, call with the property location to check availability. For a mold concern or other non-urgent cleanup, request a free estimate and we’ll arrange a visit."
+              : `We serve homes and businesses in ${location.name}. For urgent damage, call any time to check availability.`}
           </p>
           <div data-primary-actions className="mt-6 flex flex-col gap-3 sm:flex-row">
             <CallButton source={`location_${location.slug}`} />
@@ -65,6 +77,36 @@ function LocationPage() {
         </div>
       </section>
       <ServiceChoices />
+      {hometown && (
+        <section className="bg-secondary" aria-labelledby="local-visit-heading">
+          <div className="site-container grid gap-6 py-10 md:grid-cols-2 md:gap-12">
+            <div>
+              <h2 id="local-visit-heading" className="section-heading">
+                Arranging a visit in Huntingdon
+              </h2>
+              <p className="mt-4 max-w-xl leading-relaxed">
+                Tell us which room is affected and whether the problem is still spreading. If you’re
+                arranging access for a tenant or a business, let us know who can meet us at the
+                property.
+              </p>
+            </div>
+            <div className="self-center border-l-2 border-accent pl-5">
+              <p className="font-bold text-primary">Who will assess the damage?</p>
+              <p className="mt-2 max-w-md leading-relaxed">
+                Isaac owns IGK. He’ll explain what he finds and walk you through the estimate before
+                you decide on the work.
+              </p>
+              <Link
+                to="/about"
+                search={true}
+                className="mt-2 inline-flex min-h-11 items-center font-bold text-accent underline"
+              >
+                Meet Isaac and watch his introduction
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
       <EstimateSection town={location.name} />
     </>
   );

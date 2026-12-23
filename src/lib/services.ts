@@ -59,7 +59,7 @@ export const SERVICES: Service[] = [
     metaTitle: `Water Damage Restoration in Huntingdon, PA | ${SITE_BRAND_SUFFIX}`,
     metaDescription:
       "Flooded basement or burst pipe in the Huntingdon area? Call IGK 24/7 at (855) 770-6237 for water extraction and drying. Review a free estimate before work starts.",
-    heroImage: `${MEDIA}69e6be4e92b8c1ad7119ca16.jpeg`,
+    heroImage: `${SITE_URL}/projects/basement-drying-1440.webp`,
     heroAlt: "Standing water across the floor of a home",
     intent: "emergency",
     estimateLabel: "Get a free estimate",

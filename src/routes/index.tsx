@@ -12,9 +12,10 @@ import { Coverage } from "@/components/site/coverage";
 import { GoogleReviews, ReviewLink } from "@/components/site/review";
 import { btnBase, btnOutlineOnDark } from "@/components/site/button-styles";
 
+import { ProjectComparison } from "@/components/site/project-photos";
 import { OwnerVideo } from "@/components/site/owner-video";
 
-const HERO_IMAGE = "/moisture-inspection.webp";
+const HERO_IMAGE = "/projects/basement-wide-1600.webp";
 export const Route = createFileRoute("/")({
   head: () =>
     seoHead({
@@ -53,17 +54,13 @@ function HomePage() {
             <MapPin size={17} aria-hidden="true" />
             Huntingdon, PA · Central Pennsylvania
           </p>
-          <h1 id="home-heading">
-            Water damage
-            <br />
-            or mold?
-          </h1>
+          <h1 id="home-heading">Water damage and mold restoration in Central Pennsylvania.</h1>
           <p className="response-deck">
             Isaac Khallouf owns and operates IGK in Huntingdon. We remove water, dry homes and clean
             up mold. You’ll get a free estimate before you decide on the work.
           </p>
           <div data-primary-actions className="response-actions">
-            <CallButton source="home_hero" />
+            <CallButton source="home_hero" label="Call IGK" />
             <Link
               to="/"
               search={campaignSearch}
@@ -71,7 +68,7 @@ function HomePage() {
               onClick={() => trackEstimateClick("home_hero")}
               className={`${btnBase} ${btnOutlineOnDark}`}
             >
-              Get a free estimate <ArrowRight size={17} aria-hidden="true" />
+              Request a free estimate <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
           <ReviewLink />
@@ -83,9 +80,11 @@ function HomePage() {
         <div className="response-photo">
           <img
             src={HERO_IMAGE}
-            alt="A technician checking a stained wall with a moisture meter"
-            width={1025}
-            height={625}
+            srcSet={`/projects/basement-wide-480.webp 480w, ${HERO_IMAGE} 1600w`}
+            sizes="100vw"
+            alt="Air movers and drying equipment in a basement with exposed wall framing"
+            width={1600}
+            height={1200}
             fetchPriority="high"
           />
         </div>
@@ -105,6 +104,7 @@ function HomePage() {
         </li>
       </ul>
       <ServiceChoices />
+      <ProjectComparison project="ceiling" home />
       <GoogleReviews />
       <section
         aria-labelledby="meet-owner"

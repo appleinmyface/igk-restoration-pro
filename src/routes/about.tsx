@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeCheck } from "lucide-react";
 import { seoHead } from "@/lib/seo";
 import { BUSINESS, ISAAC_PHOTO_URL } from "@/lib/business";
+import { FieldPhoto } from "@/components/site/project-photos";
 import { OwnerVideo } from "@/components/site/owner-video";
 import { Review } from "@/components/site/review";
 import { CallButton } from "@/components/site/call-button";
@@ -47,6 +48,23 @@ function AboutPage() {
             </div>
           </div>
           <OwnerVideo priority />
+        </div>
+      </section>
+      <section className="site-container pt-12" aria-labelledby="crew-at-work">
+        <h2 className="section-heading" id="crew-at-work">
+          On the job with IGK
+        </h2>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          <FieldPhoto
+            photo="crew-kitchen"
+            alt="IGK crew member cleaning the trim above a kitchen window"
+            caption="Cleaning along the window trim in a homeowner’s kitchen."
+          />
+          <FieldPhoto
+            photo="crew-wall"
+            alt="Crew member in protective clothing working on an exposed wall beside a window"
+            caption="Detail work on an exposed interior wall."
+          />
         </div>
       </section>
       <section className="site-container section-space grid items-center gap-10 lg:grid-cols-2 lg:gap-16">

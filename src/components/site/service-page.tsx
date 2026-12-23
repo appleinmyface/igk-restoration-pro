@@ -10,6 +10,7 @@ import {
   Phone,
   Search,
 } from "lucide-react";
+import { ProjectComparison, FieldPhoto } from "./project-photos";
 import type { Service } from "@/lib/services";
 import { BUSINESS, ISAAC_PHOTO_URL, SITE_URL } from "@/lib/business";
 import { CallButton } from "./call-button";
@@ -52,8 +53,14 @@ function Opening({ service }: Props) {
         <img
           src={service.heroImage.replace(SITE_URL, "")}
           alt=""
-          width={1025}
-          height={625}
+          srcSet={
+            service.slug === "water-damage-restoration"
+              ? "/projects/basement-drying-480.webp 480w, /projects/basement-drying-1440.webp 1440w"
+              : undefined
+          }
+          sizes={service.slug === "water-damage-restoration" ? "100vw" : undefined}
+          width={service.slug === "water-damage-restoration" ? 1440 : 1025}
+          height={service.slug === "water-damage-restoration" ? 1080 : 625}
           fetchPriority="high"
         />
       </div>
@@ -75,6 +82,11 @@ function Opening({ service }: Props) {
             <ServiceActions service={service} placement="hero" />
           </div>
           <ServiceRating type={service.review} />
+          {service.slug === "water-damage-restoration" && (
+            <p className="mt-3 text-sm text-sky-100">
+              IGK project photo: air movers around a basement with exposed wall framing.
+            </p>
+          )}
           {earlyForm && (
             <p className="mt-4 text-sm leading-relaxed text-sky-100">
               Include your town and where you noticed the problem. We’ll contact you to arrange a
@@ -253,8 +265,29 @@ export function ServicePage({ service }: Props) {
   return (
     <article data-service={service.slug}>
       <Opening service={service} />
+      {service.slug === "mold-remediation" && <ProjectComparison project="ceiling" />}
       <Expertise service={service} />
       <Process service={service} />
+      {service.slug === "mold-remediation" && <ProjectComparison project="shower" />}
+      {service.slug === "water-damage-restoration" && (
+        <section className="project-band">
+          <div className="site-container project-layout">
+            <div>
+              <p className="eyebrow">Structural drying</p>
+              <h2 className="section-heading mt-3">Drying beneath the floor</h2>
+              <p className="mt-4 max-w-md leading-relaxed">
+                Water can reach spaces you can’t see from inside the room. IGK checks those areas
+                when planning the drying work.
+              </p>
+            </div>
+            <FieldPhoto
+              photo="crawlspace-drying"
+              alt="Blue air movers around wooden supports in a low crawlspace"
+              caption="Air movers set up in a crawlspace during an IGK job."
+            />
+          </div>
+        </section>
+      )}
       <Costs service={service} />
       <section
         id="coverage"

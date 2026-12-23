@@ -386,3 +386,27 @@ test("owner video is opt-in and the release build ships its captions and brand f
   assert.match(captions, /^WEBVTT/);
   assert.match(captions, /-->/);
 });
+
+test("project photos stay on their service pages and comparisons lead to the native estimate", async () => {
+  for (const [path, expected] of Object.entries({
+    "/": ["basement-wide", "wood-ceiling-before", "wood-ceiling-after"],
+    "/mold-remediation": ["wood-ceiling-before", "wood-ceiling-after", "shower-seam-before", "shower-seam-after"],
+    "/water-damage-restoration": ["basement-drying", "crawlspace-drying"],
+    "/about": ["crew-kitchen", "crew-wall"],
+    "/fire-damage-restoration": [],
+  })) {
+    const response = await server.fetch(new Request("https://igkrestoration.com" + path + "?gclid=project"));
+    const html = await response.text();
+    const photos = [...new Set([...html.matchAll(/\/projects\/([a-z-]+)-\d+\.webp/g)].map((m) => m[1]))];
+    assert.deepEqual(photos.sort(), [...expected].sort(), path);
+    for (const asset of new Set(html.match(/\/projects\/[a-z-]+-\d+\.webp/g))) {
+      const bytes = await readFile(new URL("../dist/client" + asset, import.meta.url));
+      assert.equal(bytes.toString("ascii", 8, 12), "WEBP", asset);
+    }
+    if (expected.includes("wood-ceiling-before")) {
+      assert.match(html, /aria-label="Enlarge before photo:/);
+      assert.match(html, /aria-label="Enlarge after photo:/);
+      assert.ok(html.includes('href="' + path + '?gclid=project#estimate"'));
+    }
+  }
+});

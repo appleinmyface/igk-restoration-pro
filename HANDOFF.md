@@ -145,3 +145,7 @@ The homepage rating jumps to the local review section. Service heroes display th
 - [Lead and job scorecard, source definitions and reconciliation](docs/seo/measurement.md)
 - [Business listing discrepancies, GBP drafts and review/referral templates](docs/seo/local-search.md)
 - Native GHL form retained. Use local fixtures for testing; verify actual submission delivery and phone routing separately. Batch 5 is the release candidate and launch-monitoring handoff.
+
+## Final SEO release candidate
+
+[Release results, mobile measurements and rollback](docs/seo/release-candidate.md) · [Launch/day-7/day-28 checks](docs/seo/launch-monitoring.csv). The five repository batches are complete; production cutover and live CRM/phone verification remain separate.

@@ -1,6 +1,7 @@
 // Run after npm run build. These checks exercise the built SSR handler without a live server.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import server from "../dist/server/server.js";
 
 const towns = [
@@ -346,4 +347,42 @@ test("homepage handoffs retain paid attribution but drop unrelated query fields"
       );
     }
   }
+});
+
+test("the estimate widget is eager at the conversion destination and deferred on long entry pages", async () => {
+  for (const [path, loading] of Object.entries({
+    "/": "lazy",
+    "/huntingdon": "lazy",
+    "/water-damage-restoration": "lazy",
+    "/mold-remediation": "eager",
+    "/contact": "eager",
+  })) {
+    const page = await server.fetch(new Request("https://igkrestoration.com" + path));
+    const iframe = (await page.text()).match(/<iframe\b[^>]*>/)?.[0];
+    assert.ok(iframe?.includes('data-form-id="Qz2uo54Os6ieFxPWa930"'), path);
+    assert.ok(iframe.includes('loading="' + loading + '"'), path);
+  }
+});
+
+test("owner video is opt-in and the release build ships its captions and brand fonts", async () => {
+  for (const path of ["/", "/about"]) {
+    const page = await server.fetch(new Request("https://igkrestoration.com" + path));
+    const html = await page.text();
+    const video = html.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
+    assert.ok(video, path);
+    assert.doesNotMatch(video.split(">")[0], /\b(?:src|autoplay)=/i);
+    assert.doesNotMatch(video, /<source\b/);
+    assert.match(video, /<track\b[^>]*src="\/media\/isaac-en.vtt"/);
+    assert.doesNotMatch(html, /fonts\.googleapis\.com/);
+  }
+  const asset = (name) => readFile(new URL("../dist/client/" + name, import.meta.url));
+  for (const family of ["inter", "manrope"]) {
+    assert.equal(
+      (await asset("fonts/" + family + "-latin-wght-normal.woff2")).toString("ascii", 0, 4),
+      "wOF2",
+    );
+  }
+  const captions = (await asset("media/isaac-en.vtt")).toString();
+  assert.match(captions, /^WEBVTT/);
+  assert.match(captions, /-->/);
 });

@@ -52,7 +52,7 @@ export function EstimateSection({ contact = false, town }: { contact?: boolean; 
           tabIndex={-1}
           className="min-w-0 rounded-xl border border-border bg-white sm:px-4"
         >
-          <EstimateForm />
+          <EstimateForm deferred={!contact} />
         </div>
       </div>
     </section>
